@@ -22,6 +22,7 @@ COPY . /app/
 RUN addgroup --system --gid 1001 wintergroup \
     && adduser --system --uid 1001 --ingroup wintergroup --home /home/winteruser winteruser \
     && mkdir -p /home/winteruser /app/staticfiles \
+    && chmod +x /app/entrypoint.sh \
     && chown -R winteruser:wintergroup /home/winteruser /app
 
 # Collect static assets into /app/staticfiles for WhiteNoise serving
@@ -33,5 +34,5 @@ ENV HOME=/home/winteruser
 
 EXPOSE 8000
 
-# Default entrypoint for Railway web service (Railway supplies $PORT dynamically)
-CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn winter_arc.wsgi:application --bind 0.0.0.0:${PORT:-8000} --workers 1 --threads 2 --timeout 60"]
+# Entrypoint script handles migrations and starting Gunicorn
+CMD ["/app/entrypoint.sh"]
