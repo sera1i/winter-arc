@@ -41,13 +41,27 @@ else:
     if not SECRET_KEY or SECRET_KEY in ('unsafe-secret-key', 'replace-me-in-production', 'unsafe-secret-key-development-only'):
         raise ValueError("CRITICAL: A secure DJANGO_SECRET_KEY must be provided when DJANGO_DEBUG=False.")
 
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost', 'arcinwinter.up.railway.app', '.up.railway.app', '.railway.app'])
-for default_host in ['testserver', 'healthcheck.railway.app', 'arcinwinter.up.railway.app', '.up.railway.app', '.railway.app']:
+render_external_hostname = env('RENDER_EXTERNAL_HOSTNAME', default=None)
+
+ALLOWED_HOSTS = env.list(
+    'ALLOWED_HOSTS',
+    default=['127.0.0.1', 'localhost', 'arcinwinter.up.railway.app', '.up.railway.app', '.railway.app', '.onrender.com']
+)
+for default_host in ['testserver', 'healthcheck.railway.app', 'arcinwinter.up.railway.app', '.up.railway.app', '.railway.app', '.onrender.com']:
     if default_host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(default_host)
 
+if render_external_hostname and render_external_hostname not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_external_hostname)
+
 # Canonical Site URL Configuration (Source of truth for SEO, canonical URLs, sitemaps, OG, JSON-LD)
-_default_site_url = 'https://arcinwinter.up.railway.app' if not DEBUG else 'http://127.0.0.1:8000'
+if render_external_hostname:
+    _default_site_url = f'https://{render_external_hostname}'
+elif not DEBUG:
+    _default_site_url = 'https://arcinwinter.up.railway.app'
+else:
+    _default_site_url = 'http://127.0.0.1:8000'
+
 SITE_URL = env('DJANGO_SITE_URL', default=_default_site_url).strip().rstrip('/')
 if not DEBUG and SITE_URL.startswith('http://'):
     SITE_URL = 'https://' + SITE_URL[7:]
@@ -237,8 +251,18 @@ CORS_ALLOWED_ORIGINS = env.list(
 )
 CSRF_TRUSTED_ORIGINS = env.list(
     'CSRF_TRUSTED_ORIGINS',
-    default=['http://localhost:8000', 'http://127.0.0.1:8000', 'https://*.up.railway.app', 'https://arcinwinter.up.railway.app']
+    default=['http://localhost:8000', 'http://127.0.0.1:8000', 'https://*.up.railway.app', 'https://arcinwinter.up.railway.app', 'https://*.onrender.com']
 )
+for default_csrf in ['https://*.up.railway.app', 'https://arcinwinter.up.railway.app', 'https://*.onrender.com']:
+    if default_csrf not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(default_csrf)
+
+if render_external_hostname:
+    render_origin = f'https://{render_external_hostname}'
+    if render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_origin)
+    if render_origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(render_origin)
 
 
 REST_FRAMEWORK = {
