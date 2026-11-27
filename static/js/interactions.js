@@ -170,7 +170,74 @@
             document.querySelectorAll(barSelector).forEach(function (el) {
                 el.style.width = sync.goal.progress + '%';
             });
+            const ringSelector = goalId ? `[data-sync="goal-progress-ring"][data-goal-id="${goalId}"], [data-sync="goal-progress-ring"]:not([data-goal-id])` : '[data-sync="goal-progress-ring"]';
+            document.querySelectorAll(ringSelector).forEach(function (el) {
+                const offset = 163.36 - (163.36 * sync.goal.progress / 100);
+                el.style.strokeDashoffset = offset;
+                el.style.setProperty('--ring-offset', offset);
+            });
         }
+    }
+
+    // Shared helper for updating .wa-complete-btn pills without wiping SVG icons
+    function setCompleteButtonState(button, isDone, doneLabel, pendingLabel) {
+        if (!button) return;
+        if (button.classList.contains('wa-complete-btn')) {
+            button.classList.toggle('wa-complete-btn--done', isDone);
+            button.classList.toggle('wa-complete-btn--pending', !isDone);
+        }
+        const labelSpan = button.querySelector('span:not(.wa-checkbox-indicator)');
+        if (labelSpan) {
+            labelSpan.textContent = isDone ? doneLabel : pendingLabel;
+        } else if (!button.querySelector('svg') && !button.querySelector('.wa-checkbox-indicator')) {
+            button.textContent = isDone ? doneLabel : pendingLabel;
+        }
+    }
+
+    function refreshGoalsPageSummary() {
+        const cards = document.querySelectorAll('[data-goal-card]');
+        if (!cards.length) return;
+        let completedGoals = 0;
+        let progressSum = 0;
+        let doneMilestones = 0;
+        let totalMilestones = 0;
+
+        cards.forEach(function (card) {
+            const goalBtn = card.querySelector('form[action*="/complete/"] button');
+            if (goalBtn && (goalBtn.classList.contains('wa-complete-btn--done') || goalBtn.textContent.includes('Completed'))) {
+                completedGoals += 1;
+            }
+            const pctEl = card.querySelector('[data-sync="goal-progress-text"]');
+            if (pctEl) {
+                progressSum += parseInt(pctEl.textContent, 10) || 0;
+            }
+            const mButtons = card.querySelectorAll('form[action*="/milestones/"] button');
+            totalMilestones += mButtons.length;
+            mButtons.forEach(function (mb) {
+                const ind = mb.querySelector('.wa-checkbox-indicator');
+                if (mb.classList.contains('bg-emerald-600') || mb.classList.contains('wa-complete-btn--done') || (ind && ind.classList.contains('is-completed'))) {
+                    doneMilestones += 1;
+                }
+            });
+            const mCountEl = card.querySelector('[data-goal-milestones]');
+            if (mCountEl && mButtons.length > 0) {
+                let cardDone = 0;
+                mButtons.forEach(function (mb) {
+                    const ind = mb.querySelector('.wa-checkbox-indicator');
+                    if (mb.classList.contains('bg-emerald-600') || mb.classList.contains('wa-complete-btn--done') || (ind && ind.classList.contains('is-completed'))) {
+                        cardDone += 1;
+                    }
+                });
+                mCountEl.textContent = cardDone + ' of ' + mButtons.length + ' milestones';
+            }
+        });
+
+        const completedTile = document.querySelector('[data-goals-summary="completed"]');
+        if (completedTile) completedTile.textContent = completedGoals;
+        const avgTile = document.querySelector('[data-goals-summary="avg-progress"]');
+        if (avgTile) avgTile.textContent = Math.round(progressSum / cards.length) + '%';
+        const msTile = document.querySelector('[data-goals-summary="milestones-done"]');
+        if (msTile) msTile.textContent = doneMilestones + ' / ' + totalMilestones;
     }
 
     // Expose for testing if window exists
@@ -188,13 +255,13 @@
         if (!actionUrl) return;
 
         const tStart = performance.now();
-        const indicator = button.querySelector('.wa-checkbox-indicator') || button;
-        const wasCompleted = indicator.classList.contains('is-completed') || actionUrl.includes('/uncomplete/');
+        const indicator = button.querySelector('.wa-checkbox-indicator');
+        const wasCompleted = button.classList.contains('wa-complete-btn--done') || (indicator && indicator.classList.contains('is-completed')) || actionUrl.includes('/uncomplete/');
         const willBeCompleted = !wasCompleted;
         const csrfToken = getCsrfToken();
 
         // Find parent row to update text style
-        const taskRow = form.closest('.task-row') || form.closest('li') || form.closest('[data-task-id]');
+        const taskRow = form.closest('.task-row') || form.closest('li') || form.closest('[data-task-id]') || form.closest('div.p-4');
         const titleLink = taskRow ? taskRow.querySelector('a[href*="/tasks/"]') : null;
 
         // TRUE OPTIMISTIC UI: apply visual state changes immediately (<5ms in same frame)
@@ -202,29 +269,22 @@
         button.setAttribute('aria-busy', 'true');
         button.disabled = true;
 
-        if (willBeCompleted) {
-            indicator.classList.add('is-completed');
-            indicator.textContent = '✓';
-            indicator.classList.remove('text-transparent');
-            indicator.classList.add('text-bone');
-            button.setAttribute('title', 'Mark pending');
-            button.setAttribute('aria-label', 'Undo completion');
-            if (titleLink) {
-                titleLink.classList.add('line-through', 'text-ice/50');
-                titleLink.classList.remove('text-bone');
+        function applyTaskButtonVisual(done) {
+            if (indicator) {
+                indicator.classList.toggle('is-completed', done);
+                indicator.textContent = '✓';
+                indicator.classList.toggle('text-transparent', !done);
+                indicator.classList.toggle('text-bone', done);
             }
-        } else {
-            indicator.classList.remove('is-completed');
-            indicator.textContent = '✓';
-            indicator.classList.add('text-transparent');
-            indicator.classList.remove('text-bone');
-            button.setAttribute('title', 'Mark complete');
-            button.setAttribute('aria-label', 'Complete task');
+            setCompleteButtonState(button, done, 'Completed ✓', 'Mark Complete');
+            button.setAttribute('title', done ? 'Click to mark pending' : 'Mark task complete');
+            button.setAttribute('aria-label', done ? 'Undo completion' : 'Complete task');
             if (titleLink) {
-                titleLink.classList.remove('line-through', 'text-ice/50');
-                titleLink.classList.add('text-bone');
+                titleLink.classList.toggle('line-through', done);
+                titleLink.classList.toggle('text-slate-500', done);
             }
         }
+        applyTaskButtonVisual(willBeCompleted);
 
         const tOptimistic = performance.now();
         window.__wa_last_interaction = {
@@ -278,30 +338,7 @@
             button.dataset.loading = 'false';
             button.removeAttribute('aria-busy');
             button.disabled = false;
-
-            if (wasCompleted) {
-                indicator.classList.add('is-completed');
-                indicator.textContent = '✓';
-                indicator.classList.remove('text-transparent');
-                indicator.classList.add('text-bone');
-                button.setAttribute('title', 'Mark pending');
-                button.setAttribute('aria-label', 'Undo completion');
-                if (titleLink) {
-                    titleLink.classList.add('line-through', 'text-ice/50');
-                    titleLink.classList.remove('text-bone');
-                }
-            } else {
-                indicator.classList.remove('is-completed');
-                indicator.textContent = '✓';
-                indicator.classList.add('text-transparent');
-                indicator.classList.remove('text-bone');
-                button.setAttribute('title', 'Mark complete');
-                button.setAttribute('aria-label', 'Complete task');
-                if (titleLink) {
-                    titleLink.classList.remove('line-through', 'text-ice/50');
-                    titleLink.classList.add('text-bone');
-                }
-            }
+            applyTaskButtonVisual(wasCompleted);
             showToast('Could not update task. Please try again.');
         });
     }
@@ -425,11 +462,11 @@
         if (!actionUrl) return;
 
         const tStart = performance.now();
-        const indicator = button.querySelector('.wa-checkbox-indicator') || button;
-        const wasCompleted = indicator.classList.contains('is-completed');
+        const indicator = button.querySelector('.wa-checkbox-indicator');
+        const wasCompleted = (indicator && indicator.classList.contains('is-completed')) || button.classList.contains('bg-emerald-600') || button.classList.contains('wa-complete-btn--done');
         const willBeCompleted = !wasCompleted;
         const milestoneRow = form.closest('.task-row') || form.closest('li') || form.closest('div');
-        const titleSpan = milestoneRow ? milestoneRow.querySelector('span.text-sm') : null;
+        const titleSpan = milestoneRow ? milestoneRow.querySelector('span.truncate, span.text-sm') : null;
         const csrfToken = getCsrfToken();
 
         // TRUE OPTIMISTIC UI: apply visual changes immediately
@@ -437,25 +474,28 @@
         button.setAttribute('aria-busy', 'true');
         button.disabled = true;
 
-        if (willBeCompleted) {
-            indicator.classList.add('is-completed');
-            indicator.textContent = '✓';
-            indicator.classList.remove('text-transparent');
-            indicator.classList.add('text-bone');
-            if (titleSpan) {
-                titleSpan.classList.add('line-through', 'text-ice/50');
-                titleSpan.classList.remove('text-bone');
+        function applyMilestoneVisual(done) {
+            if (indicator) {
+                indicator.classList.toggle('is-completed', done);
+                indicator.textContent = '✓';
+                indicator.classList.toggle('text-transparent', !done);
+                indicator.classList.toggle('text-bone', done);
+            } else {
+                // Circle SVG toggle button (e.g. on /goals/ card)
+                button.classList.toggle('bg-emerald-600', done);
+                button.classList.toggle('border-emerald-600', done);
+                button.classList.toggle('text-white', done);
+                button.classList.toggle('bg-slate-100', !done);
+                button.classList.toggle('border-slate-400', !done);
+                button.classList.toggle('text-slate-500', !done);
             }
-        } else {
-            indicator.classList.remove('is-completed');
-            indicator.textContent = '✓';
-            indicator.classList.add('text-transparent');
-            indicator.classList.remove('text-bone');
+            setCompleteButtonState(button, done, 'Completed', 'Mark Complete');
             if (titleSpan) {
-                titleSpan.classList.remove('line-through', 'text-ice/50');
-                titleSpan.classList.add('text-bone');
+                titleSpan.classList.toggle('line-through', done);
+                titleSpan.classList.toggle('text-slate-500', done);
             }
         }
+        applyMilestoneVisual(willBeCompleted);
 
         const tOptimistic = performance.now();
         window.__wa_last_interaction = {
@@ -504,31 +544,14 @@
             if (data.sync) {
                 applySyncState(data.sync);
             }
+            refreshGoalsPageSummary();
         })
         .catch(function (err) {
             button.dataset.loading = 'false';
             button.removeAttribute('aria-busy');
             button.disabled = false;
-
-            if (wasCompleted) {
-                indicator.classList.add('is-completed');
-                indicator.textContent = '✓';
-                indicator.classList.remove('text-transparent');
-                indicator.classList.add('text-bone');
-                if (titleSpan) {
-                    titleSpan.classList.add('line-through', 'text-ice/50');
-                    titleSpan.classList.remove('text-bone');
-                }
-            } else {
-                indicator.classList.remove('is-completed');
-                indicator.textContent = '✓';
-                indicator.classList.add('text-transparent');
-                indicator.classList.remove('text-bone');
-                if (titleSpan) {
-                    titleSpan.classList.remove('line-through', 'text-ice/50');
-                    titleSpan.classList.add('text-bone');
-                }
-            }
+            applyMilestoneVisual(wasCompleted);
+            refreshGoalsPageSummary();
             showToast('Could not update checkpoint. Please try again.');
         });
     }
@@ -546,8 +569,11 @@
 
         const tStart = performance.now();
         const origText = button.textContent;
-        const wasCompleted = origText.includes('Reopen');
+        const wasCompleted = button.classList.contains('wa-complete-btn--done') || origText.includes('Reopen') || origText.includes('Completed');
         const willBeCompleted = !wasCompleted;
+        const isDetailBtn = origText.includes('Reopen') || origText.includes('Goal Complete');
+        const doneLabel = isDetailBtn ? 'Goal Completed ✓ (Reopen)' : 'Completed ✓';
+        const pendingLabel = isDetailBtn ? 'Mark Goal Complete ✓' : 'Mark Complete';
         const csrfToken = getCsrfToken();
 
         // TRUE OPTIMISTIC UI: apply visual state changes immediately
@@ -555,11 +581,8 @@
         button.setAttribute('aria-busy', 'true');
         button.disabled = true;
 
-        if (willBeCompleted) {
-            button.textContent = 'Reopen Goal';
-        } else {
-            button.textContent = 'Fulfill Goal';
-        }
+        setCompleteButtonState(button, willBeCompleted, doneLabel, pendingLabel);
+        refreshGoalsPageSummary();
 
         const tOptimistic = performance.now();
         window.__wa_last_interaction = {
@@ -593,18 +616,16 @@
             button.removeAttribute('aria-busy');
             button.disabled = false;
 
-            if (data.is_completed) {
-                button.textContent = 'Reopen Goal';
-            } else {
-                button.textContent = 'Fulfill Goal';
-            }
+            setCompleteButtonState(button, !!data.is_completed, doneLabel, pendingLabel);
+            refreshGoalsPageSummary();
 
             if (data.sync) {
                 applySyncState(data.sync);
             }
         })
         .catch(function (err) {
-            button.textContent = origText;
+            setCompleteButtonState(button, wasCompleted, doneLabel, pendingLabel);
+            refreshGoalsPageSummary();
             button.dataset.loading = 'false';
             button.removeAttribute('aria-busy');
             button.disabled = false;

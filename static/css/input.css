@@ -2071,3 +2071,358 @@ html:has(#wa-scrolly-track) {
 #wa-scrolly-viewport .wa-scene .sm\:mb-14 {
   margin-bottom: 1.25rem !important;
 }
+
+/* ============================================================
+   POST-LOGIN GLASSY GRADIENT BUTTONS & COMPLETION CONTROLS
+   ============================================================ */
+.app-shell-canvas button:not([disabled]),
+.app-shell-canvas a[class*="rounded-xl"],
+.app-shell-canvas .btn-primary,
+.app-shell-canvas .btn-secondary,
+#app-sidebar .theme-toggle-btn,
+#app-sidebar button[type="submit"],
+#app-sidebar a[class*="rounded-xl"] {
+  position: relative;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms ease,
+              background 220ms ease,
+              border-color 180ms ease,
+              color 160ms ease;
+}
+
+.app-shell-canvas button:not([disabled]):hover,
+.app-shell-canvas a[class*="rounded-xl"]:hover,
+.app-shell-canvas .btn-primary:hover,
+.app-shell-canvas .btn-secondary:hover,
+#app-sidebar .theme-toggle-btn:hover,
+#app-sidebar button[type="submit"]:hover,
+#app-sidebar a[class*="rounded-xl"]:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 20px -4px rgba(15, 23, 42, 0.18);
+}
+
+.app-shell-canvas button:not([disabled]):active,
+.app-shell-canvas a[class*="rounded-xl"]:active,
+.app-shell-canvas .btn-primary:active,
+.app-shell-canvas .btn-secondary:active,
+#app-sidebar .theme-toggle-btn:active,
+#app-sidebar button[type="submit"]:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Dark / Primary action buttons inside app shell */
+.app-shell-canvas a[class*="bg-[#101114]"],
+.app-shell-canvas button[class*="bg-[#101114]"] {
+  background: linear-gradient(135deg, rgba(16, 17, 20, 0.92), rgba(51, 65, 85, 0.88)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.app-shell-canvas a[class*="bg-[#101114]"]:hover,
+.app-shell-canvas button[class*="bg-[#101114]"]:hover {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(79, 70, 229, 0.88)) !important;
+  border-color: rgba(129, 140, 248, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 24px -6px rgba(79, 70, 229, 0.38);
+}
+
+.app-shell-canvas .btn-primary {
+  background: linear-gradient(135deg, rgba(179, 21, 27, 0.92), rgba(225, 29, 72, 0.86));
+  border-radius: 0.75rem;
+  border-color: rgba(251, 113, 133, 0.45);
+}
+.app-shell-canvas .btn-primary:hover {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.96), rgba(244, 63, 94, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px -6px rgba(225, 29, 72, 0.42);
+}
+
+.app-shell-canvas .btn-secondary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(241, 245, 249, 0.65));
+  border-radius: 0.75rem;
+  color: #0f172a;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+.app-shell-canvas .btn-secondary:hover {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(224, 231, 255, 0.82));
+  border-color: rgba(99, 102, 241, 0.5);
+  color: #0f172a;
+}
+
+/* Clear, unmistakable completion buttons */
+.wa-complete-btn,
+.app-shell-canvas .wa-habit-btn,
+.app-shell-canvas .wa-checkbox-btn.wa-complete-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: auto !important;
+  height: auto !important;
+  min-width: max-content !important;
+  min-height: 36px;
+  padding: 0.45rem 1rem !important;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.wa-complete-btn::after,
+.app-shell-canvas .wa-habit-btn::after,
+.app-shell-canvas a[class*="bg-[#101114]"]::after,
+.app-shell-canvas button[class*="bg-[#101114]"]::after,
+.app-shell-canvas .btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.wa-complete-btn:hover::after,
+.app-shell-canvas .wa-habit-btn:hover::after,
+.app-shell-canvas a[class*="bg-[#101114]"]:hover::after,
+.app-shell-canvas button[class*="bg-[#101114]"]:hover::after,
+.app-shell-canvas .btn-primary:hover::after {
+  transform: translateX(120%);
+}
+.app-shell-canvas a[class*="bg-[#101114]"],
+.app-shell-canvas button[class*="bg-[#101114]"],
+.app-shell-canvas .btn-primary {
+  overflow: hidden;
+}
+.wa-complete-btn .wa-checkbox-indicator {
+  width: auto !important;
+  height: auto !important;
+  border: none !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* Attractive Glassy Milestone Orb Button on /goals/ */
+.app-shell-canvas .wa-milestone-orb {
+  position: relative;
+  overflow: hidden;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms ease,
+              background 220ms ease,
+              border-color 180ms ease,
+              color 180ms ease;
+}
+.app-shell-canvas .wa-milestone-orb:not(.bg-emerald-600) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.85)) !important;
+  border: 2px solid rgba(56, 189, 248, 0.65) !important;
+  color: #0284c7 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 6px rgba(14, 165, 233, 0.16);
+}
+.app-shell-canvas .wa-milestone-orb:not(.bg-emerald-600):hover {
+  transform: scale(1.14) translateY(-1px);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
+  border-color: rgba(125, 211, 252, 0.9) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -2px rgba(14, 165, 233, 0.5);
+}
+.app-shell-canvas .wa-milestone-orb.bg-emerald-600 {
+  background: linear-gradient(135deg, #10b981, #0d9488) !important;
+  border: 2px solid rgba(52, 211, 153, 0.85) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(16, 185, 129, 0.42);
+}
+.app-shell-canvas .wa-milestone-orb.bg-emerald-600:hover {
+  transform: scale(1.12) translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.55);
+}
+html[data-theme="dark"] .app-shell-canvas .wa-milestone-orb:not(.bg-emerald-600) {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 58, 138, 0.65)) !important;
+  border-color: rgba(56, 189, 248, 0.55) !important;
+  color: #7dd3fc !important;
+}
+
+.wa-complete-btn--pending,
+.app-shell-canvas .wa-habit-btn-pending {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(224, 242, 254, 0.82)) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+}
+.wa-complete-btn--pending:hover,
+.app-shell-canvas .wa-habit-btn-pending:hover {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.94), rgba(79, 70, 229, 0.92)) !important;
+  color: #ffffff !important;
+  border-color: rgba(125, 211, 252, 0.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 22px -5px rgba(14, 165, 233, 0.42) !important;
+}
+
+.wa-complete-btn--done,
+.app-shell-canvas .wa-habit-btn-completed {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(20, 184, 166, 0.24)) !important;
+  color: #065f46 !important;
+  border: 1px solid rgba(16, 185, 129, 0.5) !important;
+}
+.wa-complete-btn--done:hover,
+.app-shell-canvas .wa-habit-btn-completed:hover {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.92), rgba(13, 148, 136, 0.92)) !important;
+  color: #ffffff !important;
+  border-color: rgba(52, 211, 153, 0.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px -5px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Dark theme adjustments for glassy buttons */
+html[data-theme="dark"] .app-shell-canvas .btn-secondary {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.78));
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+html[data-theme="dark"] .app-shell-canvas .btn-secondary:hover {
+  background: linear-gradient(135deg, rgba(51, 65, 85, 0.85), rgba(49, 46, 129, 0.65));
+  color: #ffffff;
+}
+html[data-theme="dark"] .wa-complete-btn--pending,
+html[data-theme="dark"] .app-shell-canvas .wa-habit-btn-pending {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(30, 58, 138, 0.62)) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}
+html[data-theme="dark"] .wa-complete-btn--done,
+html[data-theme="dark"] .app-shell-canvas .wa-habit-btn-completed {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.72), rgba(17, 94, 89, 0.72)) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+/* ============================================================
+   GLOBAL POST-LOGIN SELECT & WCAG AA+ FONT CONTRAST
+   ============================================================ */
+.app-shell-canvas select {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+.app-shell-canvas select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.app-shell-canvas .text-slate-600,
+.app-shell-canvas .text-slate-500,
+.app-shell-canvas .text-slate-400 {
+  color: #334155 !important;
+}
+.app-shell-canvas .text-slate-700 {
+  color: #1e293b !important;
+}
+
+html[data-theme="dark"] .app-shell-canvas {
+  --bg-primary: #0f172a;
+  --bg-secondary: #172033;
+  --surface: #1e293b;
+  --surface-elevated: #172033;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #cbd5e1;
+  --border: rgba(148, 163, 184, 0.28);
+  --card-inset-bg: #172033;
+  --card-inset-border: rgba(148, 163, 184, 0.25);
+  --input-bg: #1e293b;
+  --input-border: rgba(148, 163, 184, 0.35);
+  --task-row-bg: #172033;
+  --task-row-hover-bg: #1e293b;
+  --task-row-border: rgba(148, 163, 184, 0.25);
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-slate-200 {
+  background-color: #334155 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .border-slate-400,
+html[data-theme="dark"] .app-shell-canvas .border-slate-300 {
+  border-color: #64748b !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-white,
+html[data-theme="dark"] .app-shell-canvas .bg-ink,
+html[data-theme="dark"] .app-shell-canvas [class*="bg-ink/"] {
+  background-color: #1e293b !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-slate-50,
+html[data-theme="dark"] .app-shell-canvas .bg-slate-100,
+html[data-theme="dark"] .app-shell-canvas [class*="bg-[#EDF2F7]"],
+html[data-theme="dark"] .app-shell-canvas .bg-surface-elevated,
+html[data-theme="dark"] .app-shell-canvas [class*="bg-steel/"] {
+  background-color: #172033 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-slate-900,
+html[data-theme="dark"] .app-shell-canvas .text-slate-800,
+html[data-theme="dark"] .app-shell-canvas .text-bone,
+html[data-theme="dark"] .app-shell-canvas .page-title,
+html[data-theme="dark"] .app-shell-canvas .section-heading,
+html[data-theme="dark"] .app-shell-canvas .wa-empty-title {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-slate-700,
+html[data-theme="dark"] .app-shell-canvas .text-slate-600,
+html[data-theme="dark"] .app-shell-canvas .text-slate-500,
+html[data-theme="dark"] .app-shell-canvas .text-slate-400,
+html[data-theme="dark"] .app-shell-canvas .text-ice,
+html[data-theme="dark"] .app-shell-canvas [class*="text-ice/"],
+html[data-theme="dark"] .app-shell-canvas .wa-label,
+html[data-theme="dark"] .app-shell-canvas .wa-help-text,
+html[data-theme="dark"] .app-shell-canvas .wa-empty-body,
+html[data-theme="dark"] .app-shell-canvas .section-eyebrow,
+html[data-theme="dark"] .app-shell-canvas .wa-back-link,
+html[data-theme="dark"] .app-shell-canvas .btn-ghost {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-emerald-700,
+html[data-theme="dark"] .app-shell-canvas .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-sky-700,
+html[data-theme="dark"] .app-shell-canvas .text-sky-800 {
+  color: #7dd3fc !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-rose-700,
+html[data-theme="dark"] .app-shell-canvas .text-crimson,
+html[data-theme="dark"] .app-shell-canvas [class*="text-[#991B1B]"],
+html[data-theme="dark"] .app-shell-canvas .wa-field-error {
+  color: #fda4af !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.55) !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-rose-50 {
+  background-color: rgba(136, 19, 55, 0.45) !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-sky-50 {
+  background-color: rgba(12, 74, 110, 0.5) !important;
+}
+html[data-theme="dark"] .app-shell-canvas [class*="border-slate-"],
+html[data-theme="dark"] .app-shell-canvas [class*="border-steel/"] {
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+html[data-theme="dark"] .app-shell-canvas input,
+html[data-theme="dark"] .app-shell-canvas textarea,
+html[data-theme="dark"] .app-shell-canvas select {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
+html[data-theme="dark"] .app-shell-canvas input::placeholder,
+html[data-theme="dark"] .app-shell-canvas textarea::placeholder {
+  color: #94a3b8 !important;
+}

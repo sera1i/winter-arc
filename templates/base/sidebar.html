@@ -88,7 +88,7 @@
                 <div class="text-xl font-sans font-semibold text-white tracking-tight truncate">
                     {{ request.user.profile.display_name|default:request.user.username }}
                 </div>
-                <div class="text-xs text-zinc-400 truncate mt-0.5">
+                <div class="text-xs text-zinc-200 truncate mt-0.5">
                     {{ request.user.email|default:"90-Day Watch" }}
                 </div>
             </div>
@@ -97,39 +97,39 @@
         <!-- Primary Navigation -->
         <nav class="space-y-1" aria-label="Main navigation">
             <a href="{% url 'dashboard' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.view_name == 'dashboard' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.view_name == 'dashboard' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Dashboard</span>
             </a>
             <a href="{% url 'arcs:list' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'arcs' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'arcs' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Arcs</span>
             </a>
             <a href="{% url 'goals:list' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'goals' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'goals' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Goals</span>
             </a>
             <a href="{% url 'tasks:list' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'tasks' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'tasks' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Tasks</span>
             </a>
             <a href="{% url 'habits:list' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'habits' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'habits' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Habits</span>
             </a>
             <a href="{% url 'journal:list' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'journal' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'journal' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Journal</span>
             </a>
             <a href="{% url 'analytics:index' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'analytics' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'analytics' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Analytics</span>
             </a>
             <a href="{% url 'focus:index' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'focus' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'focus' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Focus Mode</span>
             </a>
             <a href="{% url 'notifications:list' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'notifications' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'notifications' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Notifications</span>
                 {% if unread_notifications_count > 0 %}
                     <span class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#DC2626] text-white text-xs font-semibold flex items-center justify-center tabular-nums">
@@ -138,7 +138,7 @@
                 {% endif %}
             </a>
             <a href="{% url 'profile' %}"
-               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.view_name == 'profile' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.view_name == 'profile' %}text-white bg-white/10{% else %}text-zinc-200 hover:text-white hover:bg-white/5{% endif %}">
                 <span>Settings</span>
             </a>
         </nav>

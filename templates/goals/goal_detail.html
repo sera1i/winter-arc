@@ -45,8 +45,8 @@
             <form method="post" action="{% url 'goals:complete' goal.pk %}" class="inline">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button type="submit" class="btn-secondary text-xs tracking-wide px-4 py-2.5">
-                    {% if goal.status == 'COMPLETED' %}Reopen Goal{% else %}Fulfill Goal{% endif %}
+                <button type="submit" class="wa-complete-btn {% if goal.status == 'COMPLETED' %}wa-complete-btn--done{% else %}wa-complete-btn--pending{% endif %} px-5 py-2.5">
+                    {% if goal.status == 'COMPLETED' %}Goal Completed ✓ (Reopen){% else %}Mark Goal Complete ✓{% endif %}
                 </button>
             </form>
             <a href="#milestone-form" class="btn-primary text-xs tracking-wide px-6 py-2.5">
@@ -117,10 +117,11 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
                                 <button type="submit" 
-                                        class="wa-checkbox-btn"
-                                        title="{% if m.is_completed %}Mark checkpoint pending{% else %}Mark checkpoint reached{% endif %}"
+                                        class="wa-checkbox-btn wa-complete-btn {% if m.is_completed %}wa-complete-btn--done{% else %}wa-complete-btn--pending{% endif %}"
+                                        title="{% if m.is_completed %}Click to mark milestone pending{% else %}Mark milestone complete{% endif %}"
                                         aria-label="Toggle milestone: {{ m.title }}">
-                                    <span class="wa-checkbox-indicator {% if m.is_completed %}is-completed text-bone{% else %}text-transparent{% endif %}">✓</span>
+                                    <span class="wa-checkbox-indicator {% if m.is_completed %}is-completed{% endif %}">✓</span>
+                                    <span>{% if m.is_completed %}Completed{% else %}Mark Complete{% endif %}</span>
                                 </button>
                             </form>
                             <div class="min-w-0 flex-1">

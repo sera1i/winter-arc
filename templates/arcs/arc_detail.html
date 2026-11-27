@@ -63,15 +63,15 @@
                 </form>
                 <form method="post" action="{% url 'arcs:complete' arc.pk %}" class="inline">
                     {% csrf_token %}
-                    <button type="submit" class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors">
-                        Complete
+                    <button type="submit" class="wa-complete-btn wa-complete-btn--done">
+                        Mark Arc Complete ✓
                     </button>
                 </form>
             {% elif arc.status == 'PAUSED' or arc.status == 'DRAFT' %}
                 <form method="post" action="{% url 'arcs:resume' arc.pk %}" class="inline">
                     {% csrf_token %}
-                    <button type="submit" class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors">
-                        Activate
+                    <button type="submit" class="wa-complete-btn wa-complete-btn--pending">
+                        Activate Arc
                     </button>
                 </form>
             {% endif %}

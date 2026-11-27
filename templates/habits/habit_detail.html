@@ -30,14 +30,17 @@
 
         <div class="flex items-center gap-3 self-start sm:self-auto">
             {% if completed_today %}
-                <span class="font-mono text-xs tracking-wide text-crimson-light/80 border border-crimson/30 px-4 py-2 bg-crimson/5">
-                    Completed Today ✓
-                </span>
+                <form method="post" action="{% url 'habits:complete' habit.pk %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="wa-complete-btn wa-complete-btn--done px-5 py-2.5" title="Click to undo today's completion">
+                        Completed Today ✓
+                    </button>
+                </form>
             {% else %}
                 <form method="post" action="{% url 'habits:complete' habit.pk %}" class="inline">
                     {% csrf_token %}
-                    <button type="submit" class="btn-primary text-xs tracking-wide px-6 py-2.5">
-                        Mark Done
+                    <button type="submit" class="wa-complete-btn wa-complete-btn--pending px-5 py-2.5">
+                        Mark Done Today
                     </button>
                 </form>
             {% endif %}

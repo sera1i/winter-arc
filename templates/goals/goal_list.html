@@ -57,19 +57,19 @@
     <section class="dash-reveal grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" style="--delay: 60ms;" aria-label="Goals summary">
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
             <span class="text-xs font-medium text-slate-600 block">Total Goals</span>
-            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ total_goals }}</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums" data-goals-summary="total">{{ total_goals }}</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
             <span class="text-xs font-medium text-slate-600 block">Completed</span>
-            <div class="text-2xl font-semibold text-emerald-700 mt-1 tabular-nums">{{ completed_goals }}</div>
+            <div class="text-2xl font-semibold text-emerald-700 mt-1 tabular-nums" data-goals-summary="completed">{{ completed_goals }}</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
             <span class="text-xs font-medium text-slate-600 block">Average Progress</span>
-            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ avg_progress }}%</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums" data-goals-summary="avg-progress">{{ avg_progress }}%</div>
         </div>
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
             <span class="text-xs font-medium text-slate-600 block">Milestones Done</span>
-            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ completed_milestones }} / {{ total_milestones }}</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums" data-goals-summary="milestones-done">{{ completed_milestones }} / {{ total_milestones }}</div>
         </div>
     </section>
 
@@ -77,7 +77,7 @@
     {% if goal_cards %}
         <div class="dash-reveal grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" style="--delay: 120ms;">
             {% for item in goal_cards %}
-                <article class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors flex flex-col justify-between gap-5">
+                <article data-goal-card="{{ item.goal.pk }}" class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors flex flex-col justify-between gap-5">
                     <div class="space-y-4">
                         <!-- Top Row: Category + Progress Ring -->
                         <div class="flex items-start justify-between gap-3">
@@ -102,6 +102,8 @@
                                 <svg class="w-14 h-14 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
                                     <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" stroke-width="5"/>
                                     <circle class="dash-ring"
+                                            data-sync="goal-progress-ring"
+                                            data-goal-id="{{ item.goal.pk }}"
                                             cx="32" cy="32" r="26"
                                             fill="none"
                                             stroke="#10B981"
@@ -110,7 +112,9 @@
                                             stroke-dasharray="163.36"
                                             style="--ring-offset: calc(163.36 - (163.36 * {{ item.progress|default:0 }} / 100)); stroke-dashoffset: calc(163.36 - (163.36 * {{ item.progress|default:0 }} / 100));"/>
                                 </svg>
-                                <span class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-slate-900 tabular-nums">
+                                <span class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-slate-900 tabular-nums"
+                                      data-sync="goal-progress-text"
+                                      data-goal-id="{{ item.goal.pk }}">
                                     {{ item.progress }}%
                                 </span>
                             </div>
@@ -122,19 +126,26 @@
                             </p>
                         {% endif %}
 
-                        <!-- Mini Milestone Checklist Preview -->
+                        <!-- Mini Milestone Checklist (Interactive) -->
                         {% if item.milestones %}
-                            <ul class="space-y-1.5 pt-2 border-t border-slate-100">
+                            <ul class="space-y-2 pt-2 border-t border-slate-100">
                                 {% for m in item.milestones %}
-                                    <li class="flex items-center gap-2 text-xs">
-                                        <span class="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 {% if m.is_completed %}bg-emerald-600 text-white{% else %}border border-slate-300 text-transparent{% endif %}">
-                                            <svg class="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                                            </svg>
-                                        </span>
-                                        <span class="truncate {% if m.is_completed %}line-through text-slate-500{% else %}text-slate-700{% endif %}">
-                                            {{ m.title }}
-                                        </span>
+                                    <li>
+                                        <form method="post" action="{% url 'goals:milestone_toggle' m.pk %}" class="flex items-center gap-2.5 text-xs">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                            <button type="submit"
+                                                    class="wa-checkbox-btn wa-milestone-orb {% if m.is_completed %}bg-emerald-600 border-emerald-600 text-white{% else %}bg-slate-100 border-slate-400 text-slate-500{% endif %}"
+                                                    title="{% if m.is_completed %}Click to mark pending{% else %}Mark milestone complete{% endif %}"
+                                                    aria-label="Toggle milestone: {{ m.title }}">
+                                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                                </svg>
+                                            </button>
+                                            <span class="truncate font-medium {% if m.is_completed %}line-through text-slate-500{% else %}text-slate-800{% endif %}">
+                                                {{ m.title }}
+                                            </span>
+                                        </form>
                                     </li>
                                 {% endfor %}
                             </ul>
@@ -144,18 +155,30 @@
                     <!-- Card Footer -->
                     <div class="space-y-3 pt-4 border-t border-slate-100">
                         <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                            <div class="dash-fill h-full bg-emerald-600 rounded-full" style="width: {{ item.progress }}%;"></div>
+                            <div class="dash-fill h-full bg-emerald-600 rounded-full transition-[width] duration-300"
+                                 data-sync="goal-progress-bar"
+                                 data-goal-id="{{ item.goal.pk }}"
+                                 style="width: {{ item.progress }}%;"></div>
                         </div>
 
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-600 tabular-nums">
+                        <div class="flex items-center justify-between gap-2 flex-wrap text-xs">
+                            <span class="text-slate-700 font-medium tabular-nums" data-goal-milestones="{{ item.goal.pk }}">
                                 {{ item.completed_milestones }} of {{ item.total_milestones }} milestones
                             </span>
-                            <div class="flex items-center gap-3">
-                                <a href="{% url 'goals:detail' item.goal.pk %}" class="font-semibold text-slate-800 hover:text-[#991B1B]">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <form method="post" action="{% url 'goals:complete' item.goal.pk %}" class="inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit"
+                                            class="wa-complete-btn {% if item.goal.status == 'COMPLETED' %}wa-complete-btn--done{% else %}wa-complete-btn--pending{% endif %}"
+                                            title="{% if item.goal.status == 'COMPLETED' %}Click to reopen goal{% else %}Mark goal complete{% endif %}">
+                                        {% if item.goal.status == 'COMPLETED' %}Completed ✓{% else %}Mark Complete{% endif %}
+                                    </button>
+                                </form>
+                                <a href="{% url 'goals:detail' item.goal.pk %}" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-semibold text-slate-800 hover:text-[#991B1B]">
                                     Open →
                                 </a>
-                                <a href="{% url 'goals:update' item.goal.pk %}" class="font-medium text-slate-600 hover:text-slate-900">
+                                <a href="{% url 'goals:update' item.goal.pk %}" class="px-2.5 py-1.5 rounded-xl font-medium text-slate-700 hover:text-slate-900">
                                     Edit
                                 </a>
                             </div>
