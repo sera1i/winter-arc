@@ -4,6 +4,7 @@ from . import views
 app_name = 'goals'
 
 urlpatterns = [
+    path('', views.goal_list, name='list'),
     path('arc/<int:arc_id>/new/', views.goal_create, name='create'),
     path('<int:pk>/', views.goal_detail, name='detail'),
     path('<int:pk>/edit/', views.goal_update, name='update'),

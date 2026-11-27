@@ -64,7 +64,7 @@
                     <label for="arcName" class="wa-label">Arc Name *</label>
                     <input type="text" id="arcName" name="name" value="{{ draft.name }}" 
                            class="wa-input" placeholder="e.g. Winter Arc Protocol 2026" required>
-                    <span class="font-mono text-[10px] text-ice/40">The title of your transformation season.</span>
+                    <span class="font-mono text-xs text-ice/40">The title of your transformation season.</span>
                 </div>
 
                 <!-- Objective -->
@@ -72,7 +72,7 @@
                     <label for="arcObjective" class="wa-label">Non-Negotiable Objective *</label>
                     <textarea id="arcObjective" name="objective" rows="3" 
                               class="wa-input" placeholder="Define the singular purpose of this season..." required>{{ draft.objective }}</textarea>
-                    <span class="font-mono text-[10px] text-ice/40">The core standard you commit to maintaining every day.</span>
+                    <span class="font-mono text-xs text-ice/40">The core standard you commit to maintaining every day.</span>
                 </div>
 
                 <!-- Start Date -->
@@ -116,7 +116,7 @@
                     <h2 class="font-serif text-2xl text-bone mt-0.5">Goals & Milestones</h2>
                     <p class="text-xs text-ice/60 mt-1">Define the tangible targets you will execute against.</p>
                 </div>
-                <button type="button" id="addGoalBtn" class="btn-secondary text-xs uppercase tracking-wider px-3 py-2">
+                <button type="button" id="addGoalBtn" class="btn-secondary text-xs tracking-wide px-3 py-2">
                     + Add Goal
                 </button>
             </div>
@@ -126,7 +126,7 @@
                 {% for goal in draft.goals %}
                     <div class="wa-card space-y-4" data-index="{{ forloop.counter0 }}">
                         <div class="flex items-center justify-between pb-3 border-b border-steel/20">
-                            <span class="font-mono text-xs uppercase tracking-wider text-ice/50">Goal {{ forloop.counter }}</span>
+                            <span class="font-mono text-xs tracking-wide text-ice/50">Goal {{ forloop.counter }}</span>
                             <button type="button" class="remove-goal-btn text-xs font-mono text-crimson-light/80 hover:text-crimson" data-index="{{ forloop.counter0 }}">
                                 Remove Goal ✕
                             </button>
@@ -157,8 +157,8 @@
                         <!-- Milestones in Goal -->
                         <div class="border-t border-steel/15 pt-3 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40">Milestones</span>
-                                <button type="button" class="add-milestone-btn font-mono text-[11px] text-ice/70 hover:text-bone" data-goal-index="{{ forloop.counter0 }}">
+                                <span class="font-mono text-xs tracking-wide text-ice/40">Milestones</span>
+                                <button type="button" class="add-milestone-btn font-mono text-xs text-ice/70 hover:text-bone" data-goal-index="{{ forloop.counter0 }}">
                                     + Add Milestone
                                 </button>
                             </div>
@@ -167,7 +167,7 @@
                                     <div class="flex items-center gap-2">
                                         <span class="w-1.5 h-1.5 bg-crimson rounded-full flex-shrink-0"></span>
                                         <input type="text" class="wa-input text-xs py-1.5 flex-1 milestone-title" data-goal-index="{{ forloop.parentloop.counter0 }}" data-m-index="{{ forloop.counter0 }}" value="{{ m.title }}" placeholder="Milestone title">
-                                        <span class="font-mono text-[10px] text-ice/40 whitespace-nowrap">+days:</span>
+                                        <span class="font-mono text-xs text-ice/40 whitespace-nowrap">+days:</span>
                                         <input type="number" class="wa-input text-xs py-1.5 w-16 text-center milestone-days" data-goal-index="{{ forloop.parentloop.counter0 }}" data-m-index="{{ forloop.counter0 }}" value="{{ m.days_offset|default:30 }}" min="1" max="365">
                                         <button type="button" class="remove-milestone-btn text-xs text-steel/60 hover:text-crimson px-1.5" data-goal-index="{{ forloop.parentloop.counter0 }}" data-m-index="{{ forloop.counter0 }}">✕</button>
                                     </div>
@@ -191,7 +191,7 @@
                     <h2 class="font-serif text-2xl text-bone mt-0.5">Habits & Beacons</h2>
                     <p class="text-xs text-ice/60 mt-1">Non-negotiable daily routines that build consistency.</p>
                 </div>
-                <button type="button" id="addHabitBtn" class="btn-secondary text-xs uppercase tracking-wider px-3 py-2">
+                <button type="button" id="addHabitBtn" class="btn-secondary text-xs tracking-wide px-3 py-2">
                     + Add Habit
                 </button>
             </div>
@@ -201,7 +201,7 @@
                 {% for habit in draft.habits %}
                     <div class="wa-card space-y-3" data-index="{{ forloop.counter0 }}">
                         <div class="flex items-center justify-between pb-2 border-b border-steel/20">
-                            <span class="font-mono text-xs uppercase tracking-wider text-ice/50">Habit {{ forloop.counter }}</span>
+                            <span class="font-mono text-xs tracking-wide text-ice/50">Habit {{ forloop.counter }}</span>
                             <button type="button" class="remove-habit-btn text-xs font-mono text-crimson-light/80 hover:text-crimson" data-index="{{ forloop.counter0 }}">
                                 Remove Habit ✕
                             </button>
@@ -253,7 +253,7 @@
             </a>
             <div class="flex items-center gap-4 w-full sm:w-auto">
                 <button type="submit" id="submitCustomizeBtn" 
-                        class="btn-primary text-xs uppercase tracking-widest px-8 py-3.5 text-center w-full sm:w-auto">
+                        class="btn-primary text-xs tracking-wide px-8 py-3.5 text-center w-full sm:w-auto">
                     Proceed to The Oath →
                 </button>
             </div>
@@ -288,8 +288,8 @@
         end_date: rawData.end_date || '',
         timezone: rawData.timezone || 'UTC',
         is_primary: !!rawData.is_primary,
-        preset_key: rawData.preset_key || '{{ preset.key }}',
-        preset_name: rawData.preset_name || '{{ preset.name }}',
+        preset_key: rawData.preset_key || '{{ preset.key|escapejs }}',
+        preset_name: rawData.preset_name || '{{ preset.name|escapejs }}',
         goals: Array.isArray(rawData.goals) ? JSON.parse(JSON.stringify(rawData.goals)) : [],
         habits: Array.isArray(rawData.habits) ? JSON.parse(JSON.stringify(rawData.habits)) : []
     };
@@ -390,7 +390,7 @@
 
             card.innerHTML = `
                 <div class="flex items-center justify-between pb-3 border-b border-steel/20">
-                    <span class="font-mono text-xs uppercase tracking-wider text-ice/50">Goal ${gIndex + 1}</span>
+                    <span class="font-mono text-xs tracking-wide text-ice/50">Goal ${gIndex + 1}</span>
                     <button type="button" class="remove-goal-btn text-xs font-mono text-crimson-light/80 hover:text-crimson" data-index="${gIndex}">
                         Remove Goal ✕
                     </button>
@@ -421,8 +421,8 @@
                 <!-- Milestones in Goal -->
                 <div class="border-t border-steel/15 pt-3 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40">Milestones</span>
-                        <button type="button" class="add-milestone-btn font-mono text-[11px] text-ice/70 hover:text-bone" data-goal-index="${gIndex}">
+                        <span class="font-mono text-xs tracking-wide text-ice/40">Milestones</span>
+                        <button type="button" class="add-milestone-btn font-mono text-xs text-ice/70 hover:text-bone" data-goal-index="${gIndex}">
                             + Add Milestone
                         </button>
                     </div>
@@ -431,7 +431,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-1.5 h-1.5 bg-crimson rounded-full flex-shrink-0"></span>
                                 <input type="text" class="wa-input text-xs py-1.5 flex-1 milestone-title" data-goal-index="${gIndex}" data-m-index="${mIndex}" value="${escapeHtml(m.title || '')}" placeholder="Milestone title">
-                                <span class="font-mono text-[10px] text-ice/40 whitespace-nowrap">+days:</span>
+                                <span class="font-mono text-xs text-ice/40 whitespace-nowrap">+days:</span>
                                 <input type="number" class="wa-input text-xs py-1.5 w-16 text-center milestone-days" data-goal-index="${gIndex}" data-m-index="${mIndex}" value="${m.days_offset || 30}" min="1" max="365">
                                 <button type="button" class="remove-milestone-btn text-xs text-steel/60 hover:text-crimson px-1.5" data-goal-index="${gIndex}" data-m-index="${mIndex}">✕</button>
                             </div>
@@ -464,7 +464,7 @@
 
             card.innerHTML = `
                 <div class="flex items-center justify-between pb-2 border-b border-steel/20">
-                    <span class="font-mono text-xs uppercase tracking-wider text-ice/50">Habit ${hIndex + 1}</span>
+                    <span class="font-mono text-xs tracking-wide text-ice/50">Habit ${hIndex + 1}</span>
                     <button type="button" class="remove-habit-btn text-xs font-mono text-crimson-light/80 hover:text-crimson" data-index="${hIndex}">
                         Remove Habit ✕
                     </button>

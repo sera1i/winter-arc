@@ -31,14 +31,14 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left border-t border-b border-steel/20 py-4 my-2">
             <div class="p-3 bg-steel/5 border border-steel/20 space-y-1">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-ice/70 block">Option A · Recommended</span>
+                <span class="font-mono text-xs tracking-wide text-ice/70 block">Option A · Recommended</span>
                 <p class="font-serif text-base text-bone font-medium">Archive Arc</p>
                 <p class="font-sans text-xs text-ice/60 leading-normal">
                     Preserves historical streaks, milestones, and progress. Removes from active watch.
                 </p>
             </div>
             <div class="p-3 bg-crimson/5 border border-crimson/25 space-y-1">
-                <span class="font-mono text-[10px] uppercase tracking-wider text-crimson-light block">Option B · Destructive</span>
+                <span class="font-mono text-xs tracking-wide text-crimson-light block">Option B · Destructive</span>
                 <p class="font-serif text-base text-bone font-medium">Permanent Delete</p>
                 <p class="font-sans text-xs text-ice/60 leading-normal">
                     Permanently deletes this Arc and its associated goals. Cannot be undone.
@@ -48,13 +48,13 @@
 
         <form method="post" class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             {% csrf_token %}
-            <a href="{% url 'arcs:detail' arc.pk %}" class="btn-secondary text-xs uppercase tracking-widest px-5 py-2.5 w-full sm:w-auto">
+            <a href="{% url 'arcs:detail' arc.pk %}" class="btn-secondary text-xs tracking-wide px-5 py-2.5 w-full sm:w-auto">
                 Cancel
             </a>
-            <button type="submit" name="action" value="archive" class="btn-secondary text-xs uppercase tracking-widest px-5 py-2.5 border-steel/60 hover:border-ice w-full sm:w-auto">
+            <button type="submit" name="action" value="archive" class="btn-secondary text-xs tracking-wide px-5 py-2.5 border-steel/60 hover:border-ice w-full sm:w-auto">
                 Archive Arc
             </button>
-            <button type="submit" name="action" value="delete" class="btn-danger text-xs uppercase tracking-widest px-5 py-2.5 w-full sm:w-auto">
+            <button type="submit" name="action" value="delete" class="btn-danger text-xs tracking-wide px-5 py-2.5 w-full sm:w-auto">
                 Delete Permanently
             </button>
         </form>

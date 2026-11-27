@@ -7,7 +7,7 @@
 
         <!-- Section header with Master copy -->
         <div class="max-w-3xl mb-16 sm:mb-20">
-            <span class="font-mono text-[11px] uppercase tracking-[0.35em] text-crimson-light font-medium block mb-4">
+            <span class="font-mono text-xs tracking-wide text-crimson-light font-medium block mb-4">
                 VI · Analytics &amp; Ranks
             </span>
             <h2 id="progress-heading" class="font-serif text-4xl sm:text-5xl lg:text-6xl text-bone leading-tight mb-4">
@@ -23,21 +23,21 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
             <!-- Ranks Ladder: Recruit -> Sentinel -> Ranger -> Warden -->
-            <div class="space-y-4">
-                <h3 class="font-sans text-xs font-medium uppercase tracking-widest text-ice/85 border-b border-steel/20 pb-4 mb-6">
+            <div class="space-y-4" data-stagger>
+                <h3 class="font-sans text-xs font-medium tracking-wide text-ice/85 border-b border-steel/20 pb-4 mb-6">
                     Rank Progression · Words of the North
                 </h3>
 
                 <!-- Recruit -->
                 <div class="flex items-start gap-5 p-5 border border-steel/20 bg-steel/5 rounded-sm">
                     <div class="flex flex-col items-center gap-1 pt-0.5">
-                        <span class="font-mono text-xs text-ice/85 uppercase font-bold">01</span>
+                        <span class="font-mono text-xs text-ice/85 font-medium tabular-nums">01</span>
                         <div class="w-px flex-1 bg-steel/20 min-h-[2rem]"></div>
                     </div>
                     <div class="flex-1 space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="font-serif text-xl text-bone">Recruit</span>
-                            <span class="font-mono text-[10px] text-ice/85 uppercase tracking-widest">Oath Taken</span>
+                            <span class="font-mono text-xs text-ice/85 tracking-wide">Oath taken</span>
                         </div>
                         <p class="font-sans text-xs text-ice/85 leading-relaxed">The winter begins. The line is drawn. Initial consistency is established.</p>
                     </div>
@@ -46,13 +46,13 @@
                 <!-- Sentinel -->
                 <div class="flex items-start gap-5 p-5 border border-steel/30 bg-steel/8 rounded-sm">
                     <div class="flex flex-col items-center gap-1 pt-0.5">
-                        <span class="font-mono text-xs text-crimson-light uppercase font-bold">02</span>
+                        <span class="font-mono text-xs text-crimson-light font-medium tabular-nums">02</span>
                         <div class="w-px flex-1 bg-steel/20 min-h-[2rem]"></div>
                     </div>
                     <div class="flex-1 space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="font-serif text-xl text-bone">Sentinel</span>
-                            <span class="font-mono text-[10px] text-crimson-light uppercase tracking-widest">30+ Days</span>
+                            <span class="font-mono text-xs text-crimson-light tracking-wide tabular-nums">30+ days</span>
                         </div>
                         <p class="font-sans text-xs text-ice/85 leading-relaxed">Standing fast against the frost. Habits become automatic. The system holds.</p>
                     </div>
@@ -61,13 +61,13 @@
                 <!-- Ranger -->
                 <div class="flex items-start gap-5 p-5 border border-crimson/30 bg-crimson/5 rounded-sm">
                     <div class="flex flex-col items-center gap-1 pt-0.5">
-                        <span class="font-mono text-xs text-crimson-light uppercase font-bold">03</span>
+                        <span class="font-mono text-xs text-crimson-light font-medium tabular-nums">03</span>
                         <div class="w-px flex-1 bg-crimson/25 min-h-[2rem]"></div>
                     </div>
                     <div class="flex-1 space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="font-serif text-xl text-bone">Ranger</span>
-                            <span class="font-mono text-[10px] text-crimson-light uppercase tracking-widest font-bold">60+ Days</span>
+                            <span class="font-mono text-xs text-crimson-light tracking-wide font-medium tabular-nums">60+ days</span>
                         </div>
                         <p class="font-sans text-xs text-ice/85 leading-relaxed">Venturing deep into the cold. High completion velocity. Discipline is second nature.</p>
                     </div>
@@ -76,12 +76,12 @@
                 <!-- Warden -->
                 <div class="flex items-start gap-5 p-5 border border-crimson/50 bg-crimson/10 rounded-sm">
                     <div class="flex flex-col items-center gap-1 pt-0.5">
-                        <span class="font-mono text-xs text-crimson-light uppercase font-bold">04</span>
+                        <span class="font-mono text-xs text-crimson-light font-medium tabular-nums">04</span>
                     </div>
                     <div class="flex-1 space-y-1">
                         <div class="flex items-center justify-between">
                             <span class="font-serif text-2xl text-bone font-medium">Warden</span>
-                            <span class="font-mono text-[10px] text-crimson-light uppercase tracking-widest font-bold">Arc Complete (90d)</span>
+                            <span class="font-mono text-xs text-crimson-light tracking-wide font-medium tabular-nums">Arc complete (90d)</span>
                         </div>
                         <p class="font-sans text-xs text-ice/85 leading-relaxed">The season was held. The wall stands unbroken. The boy is gone; the man is born.</p>
                     </div>
@@ -90,7 +90,7 @@
 
             <!-- Right: 4-Panel Rank Progression Artwork and Metrics -->
             <div class="space-y-4">
-                <div class="relative aspect-[16/9] overflow-hidden border border-steel/30 shadow-2xl rounded-sm">
+                <div class="relative aspect-[16/9] overflow-hidden bg-ink">
                     <picture>
                         <source media="(max-width: 767px)" srcset="{% static 'images/clean/progress_clean_mobile.webp' %}">
                         <img src="{% static 'images/clean/progress_clean.webp' %}"
@@ -101,29 +101,36 @@
                              decoding="async"
                              class="w-full h-full object-cover object-center">
                     </picture>
+                    <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(11,13,18,0.95) 0%, rgba(11,13,18,0) 35%), linear-gradient(to bottom, rgba(11,13,18,0.7) 0%, rgba(11,13,18,0) 25%), linear-gradient(to right, rgba(11,13,18,0.8) 0%, rgba(11,13,18,0) 18%, rgba(11,13,18,0) 82%, rgba(11,13,18,0.8) 100%);"></div>
                 </div>
 
                 <div class="flex items-center justify-between px-1 text-xs">
-                    <span class="font-serif text-bone/90 italic">"Be the fire the cold remembers."</span>
-                    <span class="font-mono text-[11px] uppercase text-crimson-light tracking-widest font-medium">Level 18 · 2,480 XP</span>
+                    <span class="font-serif text-bone/90">"Be the fire the cold remembers."</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide font-medium tabular-nums">Level 18 · 2,480 XP</span>
                 </div>
 
-                <!-- 3 Master Chart cards -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <div class="p-3.5 bg-steel/5 border border-steel/20 rounded-sm space-y-1.5">
-                        <span class="font-mono text-[9px] uppercase tracking-widest text-ice/85 block">Chart 01</span>
-                        <p class="font-sans text-xs text-bone font-medium">Weekly task completion</p>
-                        <p class="font-mono text-sm text-crimson-light font-medium">94.2%</p>
+                <!-- 3 Master Chart cards with real progress bars -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2" data-stagger>
+                    <div class="p-4 bg-steel/5 border border-steel/20 rounded-sm space-y-2">
+                        <span class="font-mono text-xs tracking-wide text-ice/85 block">Weekly tasks</span>
+                        <p class="font-mono text-lg text-bone font-medium tabular-nums">94.2%</p>
+                        <div class="w-full h-1 bg-steel/25 overflow-hidden">
+                            <div class="h-full bg-crimson" style="width: 94.2%;"></div>
+                        </div>
                     </div>
-                    <div class="p-3.5 bg-steel/5 border border-steel/20 rounded-sm space-y-1.5">
-                        <span class="font-mono text-[9px] uppercase tracking-widest text-ice/85 block">Chart 02</span>
-                        <p class="font-sans text-xs text-bone font-medium">Habit consistency</p>
-                        <p class="font-mono text-sm text-crimson-light font-medium">98.0%</p>
+                    <div class="p-4 bg-steel/5 border border-steel/20 rounded-sm space-y-2">
+                        <span class="font-mono text-xs tracking-wide text-ice/85 block">Habit consistency</span>
+                        <p class="font-mono text-lg text-bone font-medium tabular-nums">98.0%</p>
+                        <div class="w-full h-1 bg-steel/25 overflow-hidden">
+                            <div class="h-full bg-crimson" style="width: 98%;"></div>
+                        </div>
                     </div>
-                    <div class="p-3.5 bg-steel/5 border border-steel/20 rounded-sm space-y-1.5">
-                        <span class="font-mono text-[9px] uppercase tracking-widest text-ice/85 block">Chart 03</span>
-                        <p class="font-sans text-xs text-bone font-medium">Study time</p>
-                        <p class="font-mono text-sm text-crimson-light font-medium">38.5 hrs</p>
+                    <div class="p-4 bg-steel/5 border border-steel/20 rounded-sm space-y-2">
+                        <span class="font-mono text-xs tracking-wide text-ice/85 block">Deep work</span>
+                        <p class="font-mono text-lg text-bone font-medium tabular-nums">38.5 hrs</p>
+                        <div class="w-full h-1 bg-steel/25 overflow-hidden">
+                            <div class="h-full bg-ice/70" style="width: 77%;"></div>
+                        </div>
                     </div>
                 </div>
             </div>

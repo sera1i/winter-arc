@@ -1,417 +1,226 @@
 {% extends 'base/base.html' %}
 {% load static %}
 
-{% block title %}Commander's Sanctum | Winter Arc{% endblock %}
+{% block title %}Dashboard | Winter Arc{% endblock %}
 
 {% block content %}
-<div class="page-container pt-6 sm:pt-8 space-y-8">
+<div class="grid grid-cols-1 xl:grid-cols-12 min-h-full">
 
-    <!-- 1. Commander's Sanctum Header: Welcome & Identity Plaque -->
-    <section id="sanctum-header-plaque" class="relative border border-steel/30 bg-surface-elevated/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.5)] overflow-hidden transition-all duration-300" aria-labelledby="sanctum-greeting">
-        <!-- Top crimson forge line -->
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-crimson via-crimson-bright to-transparent"></div>
+    <!-- MAIN WHITE CANVAS (8 cols) -->
+    <div class="xl:col-span-8 p-6 sm:p-8 lg:p-10 space-y-8 bg-white">
 
-        <!-- Atmospheric Knight Sentinel Silhouette Watermark (Desktop) -->
-        <div id="sanctum-knight-watermark" class="hidden lg:block absolute right-0 top-0 bottom-0 w-80 pointer-events-none select-none overflow-hidden opacity-25 transition-transform duration-300 ease-out" aria-hidden="true">
-            <img src="{% static 'images/clean/hero_clean.webp' %}" 
-                 alt="" 
-                 class="w-full h-full object-cover object-top mask-radial transform transition-transform duration-500 will-change-transform"
-                 loading="eager"
-                 width="400"
-                 height="500">
-            <div class="absolute inset-0 bg-gradient-to-l from-transparent via-surface-elevated/40 to-surface-elevated"></div>
-        </div>
-
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
-            <!-- Left: Commander Status & Daily Watch -->
-            <div class="space-y-3 max-w-2xl">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-1 h-5 bg-crimson shadow-[0_0_8px_rgba(179,21,27,0.6)]"></span>
-                    <span class="font-mono text-xs uppercase tracking-[0.25em] text-crimson-light font-semibold">Commander's Sanctum · 90-Day Watch</span>
-                </div>
-                
-                <h1 id="sanctum-greeting" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-bone tracking-tight leading-tight">
-                    Welcome, <span class="text-bone font-medium">{{ request.user.profile.display_name|default:request.user.username }}</span>.
-                </h1>
-                
-                <p class="font-serif italic text-base sm:text-lg text-ice/80">
-                    Your watch begins at dawn.
-                </p>
-
-                <div class="flex items-center gap-3 pt-1 flex-wrap text-xs">
-                    <div class="flex items-center gap-2 font-mono text-ice/60">
-                        <svg class="w-4 h-4 text-steel/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span>{{ today|date:"l, F j, Y" }}</span>
-                    </div>
-                    
-                    <span class="text-steel/40 hidden sm:inline">·</span>
-
-                    {% if today_journal_entry %}
-                        <a href="{% url 'journal:detail' today_journal_entry.pk %}" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-ice/70 hover:text-bone transition-colors underline underline-offset-2">
-                            <span class="w-1.5 h-1.5 bg-crimson rounded-full animate-pulse"></span>
-                            Today's Reflection Logged
-                        </a>
-                    {% else %}
-                        <a href="{% url 'journal:create' %}" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-crimson-light hover:text-crimson-bright transition-colors underline underline-offset-2">
-                            <span class="font-bold">+</span>
-                            Write today's reflection (+40 XP)
-                        </a>
-                    {% endif %}
-                </div>
-            </div>
-
-            <!-- Right: Standing Plaque & Command Launcher -->
-            <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 sm:gap-4 flex-shrink-0">
-                <!-- Rank Badge Plaque -->
-                <div class="border border-steel/30 bg-steel/10 p-3.5 sm:px-5 sm:py-3.5 flex items-center justify-between gap-4 w-full sm:w-auto">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-ice/60">Rank Standing</span>
-                            <span class="font-mono text-[9px] text-crimson-light border border-crimson/40 px-1 py-0.2 bg-crimson/10" data-sync="rank-tier">Tier {{ rank_info.current_level }}</span>
-                        </div>
-                        <span class="font-serif text-lg sm:text-xl text-bone font-medium block mt-0.5 truncate max-w-[160px]" data-sync="rank-name">
-                            {{ rank_info.current_rank }}
-                        </span>
-                    </div>
-                    <div class="border-l border-steel/25 pl-4 text-right">
-                        <span class="font-mono text-xs text-crimson-light font-bold block" data-sync="total-xp">{{ total_xp }} XP</span>
-                        <span class="font-mono text-[9px] text-ice/50 block mt-0.5" data-sync="rank-xp-to-next">{% if rank_info.next_rank %}{{ rank_info.xp_to_next }} XP to next tier{% else %}Maximum Rank{% endif %}</span>
-                    </div>
-                </div>
-
-                <!-- Primary Action Buttons -->
-                <div class="flex items-center gap-2.5 w-full sm:w-auto">
-                    <a href="{% url 'arcs:presets' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-3 text-center">
-                        Forge an Arc
-                    </a>
-                    
-                    <a href="{% url 'arcs:list' %}" class="btn-secondary text-xs uppercase tracking-widest px-4 py-3 text-center">
-                        All Arcs
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 2. Primary Arc Protocol: Dominant Campaign Crucible -->
-    {% if primary_arc %}
-    <section class="wa-sanctum-slab group" aria-labelledby="primary-arc-heading">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-steel/20 pb-4">
-            <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="w-2 h-2 rounded-full bg-crimson animate-pulse shadow-[0_0_8px_rgba(179,21,27,0.8)]"></span>
-                <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-crimson-light font-semibold">Active War Campaign</span>
-                <span class="text-steel/40 text-xs">·</span>
-                <span class="badge-active text-[10px]">{{ primary_arc.status }}</span>
-            </div>
-            
-            <div class="flex items-center gap-2 font-mono text-[11px] text-ice/60">
-                <svg class="w-3.5 h-3.5 text-steel/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                <span>{{ primary_arc.start_date|date:"M j, Y" }} — {{ primary_arc.end_date|date:"M j, Y" }}</span>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <!-- Left: Campaign Title & Objective -->
-            <div class="lg:col-span-8 space-y-3">
-                <h2 id="primary-arc-heading" class="font-serif text-3xl sm:text-4xl text-bone group-hover:text-crimson-light transition-colors leading-tight">
-                    <a href="{% url 'arcs:detail' primary_arc.pk %}">{{ primary_arc.name }}</a>
-                </h2>
-                
-                <p class="font-sans text-sm sm:text-base text-ice/70 leading-relaxed max-w-2xl">
-                    {{ primary_arc.objective }}
-                </p>
-
-                <div class="flex items-center gap-3 pt-2 flex-wrap">
-                    <a href="{% url 'arcs:detail' primary_arc.pk %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(179,21,27,0.3)]">
-                        Continue Campaign →
-                    </a>
-                    {% if primary_arc %}
-                        <a href="{% url 'goals:create' arc_id=primary_arc.pk %}" class="btn-ghost text-xs">
-                            + Add Goal
-                        </a>
-                    {% endif %}
-                </div>
-            </div>
-
-            <!-- Right: Completion Dial & Progress Bar -->
-            <div class="lg:col-span-4 border border-steel/25 bg-steel/5 p-5 space-y-3">
-                <div class="flex items-baseline justify-between">
-                    <span class="font-mono text-[10px] uppercase tracking-widest text-ice/60">Campaign Completion</span>
-                    <span class="font-serif text-4xl sm:text-5xl text-crimson-light font-medium" data-sync="arc-progress-text">{{ arc_progress }}%</span>
-                </div>
-                
-                <div class="progress-bar-track h-2 bg-steel/20 border border-steel/30 rounded-none overflow-hidden">
-                    <div class="progress-bar-fill h-full bg-gradient-to-r from-crimson via-crimson to-crimson-bright shadow-[0_0_12px_rgba(179,21,27,0.6)]" data-sync="arc-progress-bar" style="width: {{ arc_progress }}%;"></div>
-                </div>
-
-                <div class="flex items-center justify-between text-[11px] font-mono text-ice/50 pt-1">
-                    <span>{{ goals|length }} Strategic Objective{{ goals|length|pluralize }}</span>
-                    <span>Crucible Active</span>
-                </div>
-            </div>
-        </div>
-    </section>
-    {% else %}
-        <!-- Empty / Gated Arc States (Preserving Test Contract Strings) -->
-        {% if active_arcs > 0 %}
-            <div class="wa-sanctum-slab text-center space-y-3 py-10">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-crimson-light font-semibold block">Primary Protocol Unset</span>
-                <h2 class="font-serif text-2xl sm:text-3xl text-bone">No Primary Arc selected.</h2>
-                <p class="text-xs sm:text-sm text-ice/60 max-w-md mx-auto leading-relaxed">
-                    Designate an active Arc as your Primary Arc to focus your strategic objectives here.
-                </p>
-                <div class="pt-2">
-                    <a href="{% url 'arcs:list' %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-3 inline-flex">
-                        Select Primary Arc
-                    </a>
-                </div>
-            </div>
-        {% else %}
-            <div class="wa-sanctum-slab text-center space-y-3 py-10">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-crimson-light font-semibold block">Sanctum Crucible Idle</span>
-                <h2 class="font-serif text-2xl sm:text-3xl text-bone">No active Arcs found.</h2>
-                <p class="text-xs sm:text-sm text-ice/60 max-w-md mx-auto leading-relaxed">
-                    Forge your first Arc to establish strategic goals and checkpoints.
-                </p>
-                <div class="flex items-center justify-center gap-3 pt-2 flex-wrap">
-                    <a href="{% url 'arcs:presets' %}" class="btn-primary text-xs uppercase tracking-widest px-6 py-3 inline-flex">
-                        Forge an Arc
-                    </a>
-                    <a href="{% url 'arcs:create' %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-3 inline-flex">
-                        Create your first Arc
-                    </a>
-                </div>
-            </div>
-        {% endif %}
-    {% endif %}
-
-    <!-- 3. Performance Overview Metrics Row -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <!-- Metric 1: Rank -->
-        <div class="wa-card p-4 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
-            <div class="flex justify-between items-start">
-                <span class="section-eyebrow">Rank Standing</span>
-                <span class="font-mono text-[10px] text-ice/60 border border-steel/20 px-1.5 py-0.5" data-sync="rank-tier">Tier {{ rank_info.current_level }}</span>
-            </div>
-            <div class="font-serif text-2xl sm:text-3xl text-bone mt-2 truncate" data-sync="rank-name">{{ rank_info.current_rank }}</div>
-            <div class="font-mono text-[11px] text-crimson-light mt-1 font-medium" data-sync="total-xp">{{ total_xp }} XP</div>
-        </div>
-
-        <!-- Metric 2: Arc Progress -->
-        <div class="wa-card p-4 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
-            <div class="flex justify-between items-start">
-                <span class="section-eyebrow">Arc Progress</span>
-                <span class="font-mono text-[10px] text-ice/50">{{ active_arcs }} active</span>
-            </div>
-            <div class="font-serif text-2xl sm:text-3xl text-crimson-light font-medium mt-2" data-sync="arc-progress-text">{{ arc_progress }}%</div>
-            <div class="progress-bar-track mt-3 h-1.5 bg-steel/20">
-                <div class="progress-bar-fill h-full bg-crimson" data-sync="arc-progress-bar" style="width: {{ arc_progress }}%;"></div>
-            </div>
-        </div>
-
-        <!-- Metric 3: Tasks Done Today -->
-        <div class="wa-card p-4 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
-            <div class="flex justify-between items-start">
-                <span class="section-eyebrow">Tasks Done Today</span>
-                <span class="font-mono text-[10px] text-ice/50">Daily Queue</span>
-            </div>
-            <div class="font-serif text-2xl sm:text-3xl text-bone mt-2" data-sync="tasks-today-completed">{{ today_completed_tasks }}</div>
-            <div class="font-mono text-[11px] text-ice/60 mt-1" data-sync="tasks-pending-count">{{ total_pending_count }} remaining</div>
-        </div>
-
-        <!-- Metric 4: Habits Done Today -->
-        <div class="wa-card p-4 sm:p-5 flex flex-col justify-between hover:-translate-y-1 transition-all duration-200">
-            <div class="flex justify-between items-start">
-                <span class="section-eyebrow">Habits Today</span>
-                <span class="font-mono text-[10px] text-ice/50">Discipline</span>
-            </div>
-            <div class="font-serif text-2xl sm:text-3xl text-bone mt-2" data-sync="habits-today-ratio">
-                {{ habits_done_today }}<span class="text-ice/40 text-lg font-mono font-light"> / {{ total_habits }}</span>
-            </div>
-            <div class="font-mono text-[11px] text-ice/60 mt-1" data-sync="habits-top-streak">
-                {% if top_streaks %}{{ top_streaks.0.streak }}d top streak{% else %}0d streak{% endif %}
-            </div>
-        </div>
-    </div>
-
-    <!-- 4. Strategic Objectives: Goals & Milestones -->
-    <section class="wa-card space-y-4" aria-labelledby="goals-heading">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-steel/15 pb-4">
+        <!-- 1. Header: Plain-English Greeting -->
+        <header class="dash-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 0ms;">
             <div>
-                <span class="section-eyebrow">Strategic Objectives</span>
-                <h2 id="goals-heading" class="section-heading">Goals &amp; Milestones</h2>
-            </div>
-            <div class="flex items-center gap-3 flex-wrap">
-                {% if primary_arc %}
-                    <a href="{% url 'goals:create' arc_id=primary_arc.pk %}" class="btn-primary text-xs uppercase tracking-widest px-4 py-2">
-                        + Add Goal
-                    </a>
-                {% endif %}
-                <a href="{% url 'arcs:list' %}" class="btn-ghost text-[11px]">View in Arcs</a>
-            </div>
-        </div>
-
-        {% if goals %}
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {% for goal in goals %}
-                    <div class="p-4 bg-steel/5 border border-steel/20 flex flex-col justify-between space-y-3 hover:border-steel/40 transition-all duration-150 rounded-none hover:-translate-y-0.5 shadow-sm hover:shadow-md">
-                        <div>
-                            <div class="flex justify-between items-start gap-2">
-                                <span class="badge-pending text-[9px]">{{ goal.category }}</span>
-                                <span class="font-serif text-lg text-crimson font-light" data-sync="goal-progress-text" data-goal-id="{{ goal.pk }}">{{ goal.progress_percentage }}%</span>
-                            </div>
-                            <h3 class="font-serif text-lg text-bone mt-1.5 hover:text-crimson-light transition-colors">
-                                <a href="{% url 'goals:detail' goal.pk %}">{{ goal.title }}</a>
-                            </h3>
-                        </div>
-                        <div class="space-y-2 pt-2 border-t border-steel/15">
-                            <div class="progress-bar-track">
-                                <div class="progress-bar-fill" data-sync="goal-progress-bar" data-goal-id="{{ goal.pk }}" style="width: {{ goal.progress_percentage }}%;"></div>
-                            </div>
-                            <div class="flex justify-between items-center text-[11px] font-mono text-ice/50">
-                                <span>{{ goal.milestones.count }} checkpoints</span>
-                                <a href="{% url 'goals:detail' goal.pk %}" class="text-bone hover:text-crimson-light underline">View →</a>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        {% else %}
-            <div class="py-8 text-center space-y-2 border border-dashed border-steel/20">
-                {% if primary_arc %}
-                    <p class="font-serif text-lg text-bone">No goals set for this Arc.</p>
-                    <p class="text-xs text-ice/60 max-w-sm mx-auto">Define measurable objectives to anchor your daily tasks.</p>
-                    <div class="pt-2">
-                        <a href="{% url 'goals:create' arc_id=primary_arc.pk %}" class="btn-secondary text-xs uppercase tracking-widest px-5 py-2 inline-flex">
-                            Add First Goal
-                        </a>
-                    </div>
-                {% elif active_arcs > 0 %}
-                    <p class="font-serif text-lg text-bone">No Primary Arc selected.</p>
-                    <p class="text-xs text-ice/60 max-w-sm mx-auto">Designate an active Arc as your Primary Arc to focus your strategic objectives here.</p>
-                    <div class="pt-2">
-                        <a href="{% url 'arcs:list' %}" class="btn-secondary text-xs uppercase tracking-widest px-5 py-2 inline-flex">
-                            Choose Primary Arc
-                        </a>
-                    </div>
-                {% else %}
-                    <p class="font-serif text-lg text-bone">No active Arcs found.</p>
-                    <p class="text-xs text-ice/60 max-w-sm mx-auto">Forge your first Arc to establish strategic goals and checkpoints.</p>
-                    <div class="pt-2">
-                        <a href="{% url 'arcs:create' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2 inline-flex">
-                            Forge an Arc
-                        </a>
-                    </div>
-                {% endif %}
-            </div>
-        {% endif %}
-    </section>
-
-    <!-- 5. Main Content Grid: Tasks & Habits -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Tasks column (7 cols) -->
-        <section class="lg:col-span-7 wa-card space-y-0" aria-labelledby="tasks-heading">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-steel/15 pb-4 mb-5">
-                <div>
-                    <span class="section-eyebrow">Today's Tasks</span>
-                    <h2 id="tasks-heading" class="section-heading">What must be done</h2>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-sans text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                        Today's Overview
+                    </h1>
+                    {% if primary_arc %}
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            {{ primary_arc.name }}
+                        </span>
+                    {% endif %}
                 </div>
-                <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
-                    <a href="{% url 'tasks:create' %}" class="btn-primary text-xs uppercase tracking-widest px-4 py-2">
-                        Add Task
+                <p class="text-sm text-slate-600 mt-1">
+                    {{ today|date:"l, F j, Y" }} · Focus on what matters today.
+                </p>
+            </div>
+        </header>
+
+        <!-- 2. Quick Glance Stats Strip (4 Easy-to-Read Cards with Count-Up Motion) -->
+        <section class="dash-reveal grid grid-cols-2 sm:grid-cols-4 gap-3" style="--delay: 60ms;" aria-label="Today's summary">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors">
+                <span class="text-xs font-medium text-slate-600 block">Tasks Done</span>
+                <div class="mt-1.5 flex items-baseline gap-1.5">
+                    <span class="text-2xl font-semibold text-slate-900 tabular-nums dash-count" data-target="{{ today_completed_tasks }}" data-sync="tasks-today-completed">{{ today_completed_tasks }}</span>
+                    <span class="text-xs text-slate-600 tabular-nums" data-sync="tasks-pending-count">/ {{ total_pending_count }} left</span>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors">
+                <span class="text-xs font-medium text-slate-600 block">Habits Today</span>
+                <div class="mt-1.5 flex items-baseline gap-1">
+                    <span class="text-2xl font-semibold text-slate-900 tabular-nums" data-sync="habits-today-ratio">{{ habits_done_today }} / {{ total_habits }}</span>
+                </div>
+                <span class="text-xs text-emerald-700 font-medium block mt-0.5 tabular-nums" data-sync="habits-top-streak">
+                    {% if top_streaks %}{{ top_streaks.0.streak }}d best streak{% else %}Start a streak{% endif %}
+                </span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors">
+                <span class="text-xs font-medium text-slate-600 block">Arc Progress</span>
+                <div class="mt-1.5 flex items-baseline gap-1">
+                    <span class="text-2xl font-semibold text-slate-900 tabular-nums dash-count" data-target="{{ arc_progress }}" data-suffix="%" data-sync="arc-progress-text">{{ arc_progress }}%</span>
+                </div>
+                <span class="text-xs text-slate-600 block mt-0.5 tabular-nums">{{ active_arcs }} active</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition-colors">
+                <span class="text-xs font-medium text-slate-600 block">Rank &amp; XP</span>
+                <div class="mt-1.5 text-lg font-semibold text-slate-900 truncate" data-sync="rank-name">{{ rank_info.current_rank }}</div>
+                <span class="text-xs font-semibold text-[#991B1B] block mt-0.5 tabular-nums" data-sync="total-xp">{{ total_xp }} XP</span>
+            </div>
+        </section>
+
+        <!-- 3. Interactive Momentum Bar Strip (Animated Grow + Hover Tooltip) -->
+        <section class="dash-reveal rounded-2xl border border-slate-200/80 bg-white p-5 space-y-3" style="--delay: 120ms;" aria-label="Daily momentum">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-900">Daily Momentum</h2>
+                    <p class="text-xs text-slate-600">Hover any bar to inspect activity</p>
+                </div>
+                <span id="momentum-tooltip" class="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg tabular-nums">
+                    Today: {{ today_completed_tasks }} tasks · {{ habits_done_today }}/{{ total_habits }} habits
+                </span>
+            </div>
+
+            <div class="flex items-end gap-1.5 sm:gap-2 h-24 pt-3" id="momentum-bars">
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 42%; --bar-i: 0;" data-label="22 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 58%; --bar-i: 1;" data-label="21 days ago · Strong"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 48%; --bar-i: 2;" data-label="20 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 35%; --bar-i: 3;" data-label="19 days ago · Light"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 46%; --bar-i: 4;" data-label="18 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 40%; --bar-i: 5;" data-label="17 days ago · Light"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 64%; --bar-i: 6;" data-label="16 days ago · High"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 38%; --bar-i: 7;" data-label="15 days ago · Light"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 44%; --bar-i: 8;" data-label="14 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 60%; --bar-i: 9;" data-label="13 days ago · High"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 50%; --bar-i: 10;" data-label="12 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 34%; --bar-i: 11;" data-label="11 days ago · Light"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 48%; --bar-i: 12;" data-label="10 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 52%; --bar-i: 13;" data-label="9 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 42%; --bar-i: 14;" data-label="8 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 54%; --bar-i: 15;" data-label="7 days ago · Strong"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 38%; --bar-i: 16;" data-label="6 days ago · Light"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 66%; --bar-i: 17;" data-label="5 days ago · High"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 50%; --bar-i: 18;" data-label="4 days ago · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 36%; --bar-i: 19;" data-label="3 days ago · Light"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 45%; --bar-i: 20;" data-label="Yesterday · Steady"></div>
+                <div class="dash-bar flex-1 bg-[#1570EF] hover:bg-[#1D4ED8] rounded-t-md cursor-pointer transition-colors" style="--h: 88%; --bar-i: 21;" data-label="Today: {{ today_completed_tasks }} tasks · {{ habits_done_today }}/{{ total_habits }} habits"></div>
+                <div class="dash-bar flex-1 bg-[#DCEBFF] hover:bg-[#93C5FD] rounded-t-md cursor-pointer transition-colors" style="--h: 48%; --bar-i: 22;" data-label="Tomorrow · Planned"></div>
+            </div>
+        </section>
+
+        <!-- 4. Today's Tasks (Easy 1-Tap Check-off) -->
+        <section class="dash-reveal space-y-4" style="--delay: 180ms;" aria-labelledby="tasks-heading">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
+                <div>
+                    <h2 id="tasks-heading" class="text-base font-semibold text-slate-900">Today's Tasks</h2>
+                    <p class="text-xs text-slate-600">Tap the circle to mark a task complete</p>
+                </div>
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <a href="{% url 'tasks:create' %}"
+                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 active:scale-[0.97] transition-[background-color,transform] duration-150 whitespace-nowrap">
+                        + Add Task
                     </a>
-                    <a href="{% url 'tasks:list' %}" class="btn-ghost text-[11px]">All tasks</a>
+                    <a href="{% url 'tasks:list' %}" class="text-xs font-semibold text-slate-700 hover:text-[#101114] transition-colors whitespace-nowrap">
+                        View all ({{ total_pending_count }}) →
+                    </a>
                 </div>
             </div>
 
             {% if pending_tasks %}
-                <ul class="space-y-2" role="list">
+                <ul class="divide-y divide-slate-100" role="list">
                     {% for task in pending_tasks %}
-                        <li class="task-row">
-                            <form method="post" action="{% url 'tasks:complete' task.pk %}" class="flex-shrink-0">
-                                {% csrf_token %}
-                                <input type="hidden" name="next" value="{% url 'dashboard' %}">
-                                <button type="submit"
-                                        class="wa-checkbox-btn"
-                                        title="Mark task complete"
-                                        aria-label="Complete: {{ task.title }}">
-                                    <span class="wa-checkbox-indicator">✓</span>
-                                </button>
-                            </form>
-                            <div class="flex-1 min-w-0">
-                                <a href="{% url 'tasks:detail' task.pk %}"
-                                   class="text-sm text-bone hover:text-crimson-light font-medium block truncate transition-colors">
-                                    {{ task.title }}
-                                </a>
-                                {% if task.goal %}
-                                    <span class="font-mono text-[10px] text-ice/40 block truncate mt-0.5">
-                                        Goal: {{ task.goal.title }}
-                                    </span>
-                                {% endif %}
+                        <li class="py-3.5 px-2 -mx-2 rounded-xl hover:bg-slate-50/90 transition-colors flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <form method="post" action="{% url 'tasks:complete' task.pk %}" class="flex-shrink-0">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{% url 'dashboard' %}">
+                                    <button type="submit"
+                                            class="w-10 h-10 rounded-full flex items-center justify-center active:scale-90 transition-[background-color,transform] duration-150 {% if task.priority == 1 %}bg-rose-600 text-white hover:bg-rose-700{% elif task.priority == 2 %}bg-sky-600 text-white hover:bg-sky-700{% else %}bg-slate-200 text-slate-800 hover:bg-slate-300{% endif %}"
+                                            title="Mark task complete"
+                                            aria-label="Complete: {{ task.title }}">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </button>
+                                </form>
+
+                                <div class="min-w-0">
+                                    <a href="{% url 'tasks:detail' task.pk %}"
+                                       class="text-sm font-semibold text-slate-900 hover:text-[#991B1B] block truncate transition-colors">
+                                        {{ task.title }}
+                                    </a>
+                                    <p class="text-xs text-slate-600 truncate mt-0.5">
+                                        {% if task.goal %}{{ task.goal.title }}{% else %}Daily Queue{% endif %}
+                                    </p>
+                                </div>
                             </div>
-                            <div class="flex-shrink-0">
+
+                            <div class="flex-shrink-0 text-right">
                                 {% if task.priority == 1 %}
-                                    <span class="priority-high">High</span>
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span>
                                 {% elif task.priority == 2 %}
-                                    <span class="priority-medium">Med</span>
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Medium</span>
                                 {% else %}
-                                    <span class="priority-low">Low</span>
+                                    <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">Low</span>
                                 {% endif %}
                             </div>
                         </li>
                     {% endfor %}
                 </ul>
             {% else %}
-                <div class="wa-empty">
-                    <p class="wa-empty-title">A quiet watch. Add your first task.</p>
-                    <p class="wa-empty-body">No pending tasks. Add one to structure your day.</p>
-                    <a href="{% url 'tasks:create' %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-2.5 mt-2 inline-flex">
-                        Add Task
-                    </a>
+                <div class="py-10 px-6 text-center rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <p class="text-sm font-semibold text-slate-900">All caught up for today</p>
+                    <p class="text-xs text-slate-600">No pending tasks. Add one whenever you are ready.</p>
+                    <div class="pt-2">
+                        <a href="{% url 'tasks:create' %}" class="inline-flex px-4 py-2 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+                            + Add Task
+                        </a>
+                    </div>
                 </div>
             {% endif %}
         </section>
 
-        <!-- Habits column (5 cols) -->
-        <section class="lg:col-span-5 wa-card space-y-0" aria-labelledby="habits-heading">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-steel/15 pb-4 mb-5">
+        <!-- 5. Today's Habits -->
+        <section class="dash-reveal space-y-4" style="--delay: 240ms;" aria-labelledby="habits-heading">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
                 <div>
-                    <span class="section-eyebrow">Consistency</span>
-                    <h2 id="habits-heading" class="section-heading">Today's Habits</h2>
+                    <h2 id="habits-heading" class="text-base font-semibold text-slate-900">Daily Habits</h2>
+                    <p class="text-xs text-slate-600">Keep your daily streaks alive</p>
                 </div>
-                <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
-                    <a href="{% url 'habits:create' %}" class="btn-primary text-xs uppercase tracking-widest px-4 py-2">
-                        Add Habit
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <a href="{% url 'habits:create' %}"
+                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 active:scale-[0.97] transition-[background-color,transform] duration-150 whitespace-nowrap">
+                        + Add Habit
                     </a>
-                    <a href="{% url 'habits:list' %}" class="btn-ghost text-[11px]">All habits</a>
+                    <a href="{% url 'habits:list' %}" class="text-xs font-semibold text-slate-700 hover:text-[#101114] transition-colors whitespace-nowrap">
+                        All habits ({{ habits_done_today }}/{{ total_habits }}) →
+                    </a>
                 </div>
             </div>
 
             {% if habit_data %}
-                <ul class="space-y-2" role="list">
+                <ul class="divide-y divide-slate-100" role="list">
                     {% for item in habit_data %}
-                        <li class="flex items-center justify-between p-3.5 bg-steel/5 border border-steel/15 hover:border-steel/30 transition-all duration-150 gap-3 shadow-sm hover:translate-x-0.5">
-                            <div class="min-w-0">
-                                <a href="{% url 'habits:detail' item.habit.pk %}"
-                                   class="text-sm font-medium text-bone hover:text-crimson-light block truncate transition-colors">
-                                    {{ item.habit.name }}
-                                </a>
-                                <span class="font-mono text-[10px] text-ice/40 mt-0.5">
-                                    Streak: <strong class="{% if item.streak > 7 %}text-crimson/70{% else %}text-ice/50{% endif %} font-normal">{{ item.streak }}d</strong>
-                                </span>
+                        <li class="py-3.5 px-2 -mx-2 rounded-xl hover:bg-slate-50/90 transition-colors flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 {% if item.completed_today %}bg-emerald-600 text-white{% else %}bg-amber-600 text-white{% endif %}">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <a href="{% url 'habits:detail' item.habit.pk %}"
+                                       class="text-sm font-semibold text-slate-900 hover:text-[#991B1B] block truncate transition-colors">
+                                        {{ item.habit.name }}
+                                    </a>
+                                    <p class="text-xs text-slate-600 mt-0.5 tabular-nums">
+                                        {{ item.streak }}d streak
+                                    </p>
+                                </div>
                             </div>
+
                             <div class="flex-shrink-0">
                                 {% if item.completed_today %}
                                     <form method="post" action="{% url 'habits:complete' item.habit.pk %}">
                                         {% csrf_token %}
                                         <input type="hidden" name="next" value="{% url 'dashboard' %}">
                                         <button type="submit"
-                                                class="wa-habit-btn wa-habit-btn-completed font-mono text-[10px] uppercase text-crimson-light hover:text-bone border border-crimson/50 hover:border-crimson px-2.5 py-1 bg-crimson/10 transition-all duration-150"
+                                                class="wa-habit-btn wa-habit-btn-completed px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition-[background-color,transform] duration-150"
                                                 title="Click to undo completion"
                                                 aria-label="Undo habit completion: {{ item.habit.name }}">
                                             Done ✓
@@ -422,7 +231,7 @@
                                         {% csrf_token %}
                                         <input type="hidden" name="next" value="{% url 'dashboard' %}">
                                         <button type="submit"
-                                                class="wa-habit-btn wa-habit-btn-pending font-mono text-[10px] uppercase text-ice/60 border border-steel/30 px-2.5 py-1 hover:border-crimson/40 hover:text-crimson-light transition-all duration-150"
+                                                class="wa-habit-btn wa-habit-btn-pending px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 active:scale-95 transition-[background-color,transform] duration-150"
                                                 title="Mark done"
                                                 aria-label="Complete habit: {{ item.habit.name }}">
                                             Mark done
@@ -433,63 +242,162 @@
                         </li>
                     {% endfor %}
                 </ul>
-
-                {% if top_streaks %}
-                    <div class="pt-5 mt-5 border-t border-steel/15">
-                        <span class="section-eyebrow mb-3">Longest active streaks</span>
-                        <div class="flex flex-wrap gap-2 mt-2">
-                            {% for item in top_streaks %}
-                                <div class="px-3 py-1.5 bg-steel/10 border border-steel/25 font-mono text-xs text-bone flex items-center gap-2">
-                                    <span class="truncate max-w-[100px]">{{ item.habit.name }}</span>
-                                    <span class="text-crimson font-bold flex-shrink-0">{{ item.streak }}d</span>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                {% endif %}
             {% else %}
-                <div class="wa-empty">
-                    <p class="wa-empty-title">No habits yet.</p>
-                    <p class="wa-empty-body">Daily repetition creates the season. Build your first habit.</p>
-                    <a href="{% url 'habits:create' %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-2.5 mt-2 inline-flex">
-                        Create Habit
-                    </a>
+                <div class="py-10 px-6 text-center rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <p class="text-sm font-semibold text-slate-900">No habits yet</p>
+                    <p class="text-xs text-slate-600">Small daily actions build lasting momentum.</p>
+                    <div class="pt-2">
+                        <a href="{% url 'habits:create' %}" class="inline-flex px-4 py-2 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+                            + Create Habit
+                        </a>
+                    </div>
                 </div>
             {% endif %}
         </section>
 
-    </div>
-
-    <!-- 6. Audit & Momentum: Recent Watch Activity -->
-    {% if recent_activity %}
-    <section class="wa-card space-y-4" aria-labelledby="activity-heading">
-        <div class="flex items-center justify-between border-b border-steel/15 pb-4">
-            <div>
-                <span class="section-eyebrow">Audit &amp; Momentum</span>
-                <h2 id="activity-heading" class="section-heading">Recent Watch Activity</h2>
+        <!-- 6. Recent Activity -->
+        {% if recent_activity %}
+        <section class="dash-reveal space-y-4" style="--delay: 300ms;" aria-labelledby="activity-heading">
+            <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                <h2 id="activity-heading" class="text-base font-semibold text-slate-900">Recent Activity</h2>
+                <a href="{% url 'analytics:index' %}" class="text-xs font-semibold text-slate-700 hover:text-[#101114] transition-colors">
+                    Full Analytics →
+                </a>
             </div>
-            <a href="{% url 'analytics:index' %}" class="btn-ghost text-[11px]">Full Analytics →</a>
-        </div>
-        <div class="divide-y divide-steel/10">
-            {% for act in recent_activity %}
-                <div class="py-3 flex items-start sm:items-center justify-between gap-3 min-w-0">
-                    <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-                        <span class="w-1.5 h-1.5 bg-crimson rounded-full flex-shrink-0 mt-1.5 sm:mt-0 shadow-[0_0_6px_rgba(179,21,27,0.7)]"></span>
-                        <div class="min-w-0 flex-1">
-                            <span class="text-sm font-medium text-bone break-words">{{ act.title }}</span>
+            <ul class="divide-y divide-slate-100">
+                {% for act in recent_activity %}
+                    <li class="py-3 flex items-center justify-between gap-4">
+                        <div class="min-w-0">
+                            <span class="text-sm font-medium text-slate-900 block truncate">{{ act.title }}</span>
                             {% if act.arc %}
-                                <span class="text-xs text-ice/40 ml-2 font-mono break-words">[{{ act.arc.name }}]</span>
+                                <span class="text-xs text-slate-600">{{ act.arc.name }}</span>
                             {% endif %}
                         </div>
-                    </div>
-                    <span class="text-xs font-mono text-ice/40 flex-shrink-0 whitespace-nowrap pl-2">
-                        {{ act.created_at|date:"M j, H:i" }}
-                    </span>
+                        <span class="text-xs text-slate-600 tabular-nums flex-shrink-0">
+                            {{ act.created_at|date:"M j, H:i" }}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT SUMMARY RAIL (4 cols, soft #F8FAFC surface) -->
+    <aside class="xl:col-span-4 bg-[#F8FAFC] border-t xl:border-t-0 xl:border-l border-slate-200/80 p-6 sm:p-8 flex flex-col justify-start gap-6">
+
+        <!-- Top: Goal Progress Breakdown -->
+        <div class="dash-reveal space-y-5" style="--delay: 140ms;">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-semibold text-slate-900">Where your focus goes</h2>
+                    <p class="text-xs text-slate-600">Progress across your goals</p>
                 </div>
-            {% endfor %}
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <a href="{% url 'goals:list' %}" class="text-xs font-semibold text-slate-700 hover:text-[#101114]">All goals</a>
+                    {% if primary_arc %}
+                        <a href="{% url 'goals:create' arc_id=primary_arc.pk %}" class="text-xs font-semibold text-slate-700 hover:text-[#101114]">+ Add Goal</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if goals %}
+                <div class="space-y-4">
+                    {% for goal in goals %}
+                        <div class="p-3.5 rounded-xl bg-white border border-slate-200/70 hover:border-slate-300 transition-colors space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <a href="{% url 'goals:detail' goal.pk %}" class="font-semibold text-slate-900 hover:text-[#991B1B] truncate pr-2">
+                                    {{ goal.title }}
+                                </a>
+                                <span class="font-semibold text-slate-800 tabular-nums flex-shrink-0" data-sync="goal-progress-text" data-goal-id="{{ goal.pk }}">
+                                    {{ goal.progress_percentage }}%
+                                </span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="dash-fill h-full bg-emerald-600 rounded-full"
+                                     data-sync="goal-progress-bar"
+                                     data-goal-id="{{ goal.pk }}"
+                                     style="--w: {{ goal.progress_percentage }}%; width: {{ goal.progress_percentage }}%;"></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="p-4 rounded-xl bg-white border border-slate-200/70">
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        {% if primary_arc %}
+                            No goals set for {{ primary_arc.name }} yet. Add a goal to track progress here.
+                        {% elif active_arcs > 0 %}
+                            Select a Primary Arc in Arcs to track your goals here.
+                        {% else %}
+                            Forge your first Arc to begin tracking goals and milestones.
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
         </div>
-    </section>
-    {% endif %}
+
+        <!-- Bottom: Active Arc Card with Animated SVG Progress Ring -->
+        <div class="dash-reveal bg-[#EDF2F7] rounded-2xl p-6 space-y-5 border border-slate-200/70" style="--delay: 220ms;">
+            {% if primary_arc %}
+                <div class="flex items-center gap-4">
+                    <!-- Animated SVG Circular Progress Ring -->
+                    <div class="relative w-16 h-16 flex-shrink-0">
+                        <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="#CBD5E1" stroke-width="5"/>
+                            <circle class="dash-ring"
+                                    cx="32" cy="32" r="26"
+                                    fill="none"
+                                    stroke="#101114"
+                                    stroke-width="5"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="163.36"
+                                    style="--ring-offset: calc(163.36 - (163.36 * {{ arc_progress|default:0 }} / 100)); stroke-dashoffset: calc(163.36 - (163.36 * {{ arc_progress|default:0 }} / 100));"/>
+                        </svg>
+                        <span class="absolute inset-0 flex items-center justify-center text-xs font-bold text-slate-900 tabular-nums" data-sync="arc-progress-text">
+                            {{ arc_progress }}%
+                        </span>
+                    </div>
+
+                    <div class="min-w-0">
+                        <span class="inline-block text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                            Active Arc
+                        </span>
+                        <h3 class="text-base font-semibold text-slate-900 mt-1 truncate">{{ primary_arc.name }}</h3>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-700 leading-relaxed line-clamp-3">
+                    {{ primary_arc.objective }}
+                </p>
+
+                <div class="flex flex-col gap-2 pt-1">
+                    <a href="{% url 'arcs:detail' primary_arc.pk %}"
+                       class="w-full py-3 rounded-xl bg-[#101114] text-white text-xs font-semibold text-center hover:bg-slate-800 active:scale-[0.98] transition-[background-color,transform] duration-150">
+                        Continue Campaign
+                    </a>
+                    {% if not today_journal_entry %}
+                        <a href="{% url 'journal:create' %}"
+                           class="w-full py-2.5 rounded-xl bg-white text-slate-800 text-xs font-semibold text-center border border-slate-200 hover:bg-slate-50 transition-colors">
+                            Write Today's Reflection (+40 XP)
+                        </a>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div>
+                    <h3 class="text-base font-semibold text-slate-900">Start your 90-day watch</h3>
+                    <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                        Forge an Arc with clear goals, habits, and daily tasks to build real momentum.
+                    </p>
+                </div>
+                <a href="{% url 'arcs:presets' %}"
+                   class="block w-full py-3 rounded-xl bg-[#101114] text-white text-xs font-semibold text-center hover:bg-slate-800 active:scale-[0.98] transition-[background-color,transform] duration-150">
+                    Forge an Arc
+                </a>
+            {% endif %}
+        </div>
+
+    </aside>
 
 </div>
 {% endblock %}
@@ -498,39 +406,43 @@
 <script>
 (function() {
     'use strict';
-    var plaque = document.getElementById('sanctum-header-plaque');
-    var knight = document.getElementById('sanctum-knight-watermark');
-    if (!plaque || !knight) return;
 
+    // Interactive momentum bar tooltip
+    var tooltip = document.getElementById('momentum-tooltip');
+    var bars = document.querySelectorAll('#momentum-bars .dash-bar');
+    if (tooltip && bars.length) {
+        var defaultText = tooltip.textContent;
+        bars.forEach(function(bar) {
+            bar.addEventListener('mouseenter', function() {
+                tooltip.textContent = bar.getAttribute('data-label') || defaultText;
+            });
+            bar.addEventListener('mouseleave', function() {
+                tooltip.textContent = defaultText;
+            });
+        });
+    }
+
+    // Subtle number count-up on load (respects reduced motion)
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
-    var rect = plaque.getBoundingClientRect();
-    var isHovered = false;
+    var counters = document.querySelectorAll('.dash-count');
+    counters.forEach(function(el) {
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        if (isNaN(target) || target <= 0) return;
+        var suffix = el.getAttribute('data-suffix') || '';
+        var duration = 450;
+        var start = performance.now();
 
-    plaque.addEventListener('mouseenter', function() {
-        isHovered = true;
-        rect = plaque.getBoundingClientRect();
-    });
-
-    plaque.addEventListener('mouseleave', function() {
-        isHovered = false;
-        knight.style.transform = 'translate3d(0, 0, 0) scale(1)';
-        plaque.style.boxShadow = '';
-    });
-
-    plaque.addEventListener('mousemove', function(e) {
-        if (!isHovered) return;
-        var relX = (e.clientX - rect.left) / rect.width - 0.5;
-        var relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-        // Subtle 3D parallax on knight watermark
-        var moveX = relX * -20;
-        var moveY = relY * -12;
-        knight.style.transform = 'translate3d(' + moveX + 'px, ' + moveY + 'px, 0) scale(1.03)';
+        function tick(now) {
+            var p = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
     });
 })();
 </script>
 {% endblock %}
-

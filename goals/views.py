@@ -3,9 +3,64 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
 from django.utils import timezone
+from core.utils import safe_redirect_back, parse_int_param
 from arcs.models import Arc
 from .models import Goal, Milestone
 from .forms import GoalForm, MilestoneForm
+
+
+@login_required
+def goal_list(request):
+    user_arcs = Arc.objects.filter(user=request.user).order_by('-is_primary', '-created_at')
+    primary_arc = user_arcs.filter(is_primary=True).first() or user_arcs.first()
+
+    arc_id = parse_int_param(request.GET.get('arc_id'))
+    selected_arc = None
+    goals_qs = Goal.objects.filter(user=request.user).select_related('arc').prefetch_related('milestones').order_by('-created_at')
+    if arc_id is not None:
+        selected_arc = user_arcs.filter(pk=arc_id).first()
+        if selected_arc:
+            goals_qs = goals_qs.filter(arc=selected_arc)
+
+    goal_cards = []
+    total_milestones = 0
+    completed_milestones = 0
+    progress_sum = 0
+    completed_goals = 0
+
+    for g in goals_qs:
+        ms = list(g.milestones.all())
+        m_total = len(ms)
+        m_done = sum(1 for m in ms if m.is_completed)
+        pct = g.progress_percentage
+        total_milestones += m_total
+        completed_milestones += m_done
+        progress_sum += pct
+        if g.status == 'COMPLETED' or pct == 100:
+            completed_goals += 1
+        goal_cards.append({
+            'goal': g,
+            'progress': pct,
+            'total_milestones': m_total,
+            'completed_milestones': m_done,
+            'milestones': ms[:3],
+        })
+
+    total_goals = len(goal_cards)
+    avg_progress = round(progress_sum / total_goals) if total_goals else 0
+
+    return render(request, 'goals/goal_list.html', {
+        'goal_cards': goal_cards,
+        'user_arcs': user_arcs,
+        'selected_arc': selected_arc,
+        'primary_arc': primary_arc,
+        'total_goals': total_goals,
+        'completed_goals': completed_goals,
+        'avg_progress': avg_progress,
+        'total_milestones': total_milestones,
+        'completed_milestones': completed_milestones,
+    })
+
 
 @login_required
 def goal_create(request, arc_id):
@@ -178,9 +233,7 @@ def milestone_toggle(request, pk):
                 'goal_status': milestone.goal.status,
                 'sync': sync_state,
             })
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
+        return safe_redirect_back(request, 'goals:detail', pk=milestone.goal.pk)
     return redirect('goals:detail', pk=milestone.goal.pk)
 
 @login_required
@@ -235,12 +288,9 @@ def goal_complete(request, pk):
                 'sync': sync_state,
             })
 
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
-        if goal.arc:
-            return redirect('arcs:detail', pk=goal.arc.pk)
-        return redirect('dashboard')
+        fallback = 'arcs:detail' if goal.arc else 'dashboard'
+        fallback_kwargs = {'pk': goal.arc.pk} if goal.arc else {}
+        return safe_redirect_back(request, fallback, **fallback_kwargs)
     return redirect('goals:detail', pk=pk)
 
 @login_required

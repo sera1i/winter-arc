@@ -96,9 +96,8 @@
            text-bone bg-crimson
            hover:bg-crimson-bright
            focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-crimson focus:ring-offset-ink
-           transition-all duration-150
+           transition-[background-color,border-color,color,transform] duration-150
            rounded-none active:scale-[0.98];
-    box-shadow: 0 2px 8px rgba(179, 21, 27, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     flex-shrink: 0;
   }
   .btn-secondary {
@@ -109,9 +108,8 @@
            text-bone bg-transparent
            hover:border-ice hover:text-white
            focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ice focus:ring-offset-ink
-           transition-all duration-150
+           transition-[background-color,border-color,color,transform] duration-150
            rounded-none active:scale-[0.98];
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     flex-shrink: 0;
   }
   .btn-ghost {
@@ -152,7 +150,7 @@
     @apply border-b border-steel/20 pb-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6;
   }
   .page-eyebrow {
-    @apply text-[11px] font-mono uppercase tracking-[0.3em] text-crimson font-medium;
+    @apply text-xs font-mono tracking-wide text-crimson font-medium;
   }
   .page-title {
     @apply font-serif text-4xl sm:text-5xl text-bone mt-1 leading-tight;
@@ -162,76 +160,44 @@
   }
 
   /* ============================================================
-     CARDS WITH 3D DEPTH & SURFACE SYSTEM
+     CARDS & SURFACE SYSTEM
      ============================================================ */
   .wa-card {
-    @apply border p-6 space-y-4 transition-all duration-200 backdrop-blur-md;
+    @apply border p-6 space-y-4 transition-colors duration-200;
     background-color: var(--surface);
     border-color: var(--border);
-    box-shadow: var(--card-shadow);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
   }
   .wa-card:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
+    border-color: rgba(174, 184, 198, 0.35);
   }
   .wa-card-primary {
-    @apply border p-6 space-y-4 transition-all duration-200 backdrop-blur-md;
+    @apply border p-6 space-y-4 transition-colors duration-200;
     background-color: var(--surface);
     border-left-width: 3px;
     border-left-color: var(--accent);
     border-top-color: var(--border);
     border-right-color: var(--border);
     border-bottom-color: var(--border);
-    box-shadow: var(--card-shadow);
-    background-image: linear-gradient(180deg, rgba(179, 21, 27, 0.06) 0%, transparent 100%);
   }
   .wa-card-primary:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-2px);
+    border-top-color: rgba(174, 184, 198, 0.35);
+    border-right-color: rgba(174, 184, 198, 0.35);
+    border-bottom-color: rgba(174, 184, 198, 0.35);
   }
   .wa-card-inset {
-    @apply border p-4 transition-all duration-150;
+    @apply border p-4 transition-colors duration-150;
     background-color: var(--card-inset-bg);
     border-color: var(--card-inset-border);
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
   }
   .wa-card-bone {
-    @apply bg-bone text-ink border border-dawn/60 p-6 space-y-4 transition-all duration-200;
-    box-shadow: var(--card-shadow);
+    @apply bg-bone text-ink border border-dawn/60 p-6 space-y-4 transition-colors duration-200;
   }
   .wa-sanctum-slab {
-    @apply relative border p-6 sm:p-8 space-y-6 backdrop-blur-xl transition-all duration-200 overflow-hidden;
+    @apply relative border p-6 sm:p-8 space-y-6 transition-colors duration-200 overflow-hidden;
     background-color: var(--surface-elevated);
     border-color: var(--border);
     border-top-width: 2px;
     border-top-color: var(--accent);
-    box-shadow: var(--card-shadow), 0 20px 48px -10px rgba(0, 0, 0, 0.35);
-  }
-
-  /* Interactive Card Spotlight Sheen (Skiper UI & VengeanceUI inspired) */
-  .wa-card, .wa-card-primary, .wa-sanctum-slab, .wa-form-card {
-    position: relative;
-    overflow: hidden;
-  }
-  .wa-card::before, .wa-card-primary::before, .wa-sanctum-slab::before, .wa-form-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(186, 215, 245, 0.08), transparent 50%);
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  html[data-theme="light"] .wa-card::before, 
-  html[data-theme="light"] .wa-card-primary::before, 
-  html[data-theme="light"] .wa-sanctum-slab::before, 
-  html[data-theme="light"] .wa-form-card::before {
-    background: radial-gradient(450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(70, 88, 112, 0.07), transparent 50%);
-  }
-  .wa-card:hover::before, .wa-card-primary:hover::before, .wa-sanctum-slab:hover::before, .wa-form-card:hover::before {
-    opacity: 1;
   }
 
 
@@ -239,27 +205,25 @@
      FORM FIELDS
      ============================================================ */
   .wa-label {
-    @apply block font-mono text-[11px] uppercase tracking-[0.2em] text-ice/80 mb-1.5;
+    @apply block font-mono text-xs tracking-wide text-ice/80 mb-1.5;
   }
   .wa-input {
     @apply w-full min-w-0 bg-ink/60 border border-steel/50 px-3.5 py-2.5
            text-sm text-bone placeholder-ice/50
            focus:outline-none focus:ring-1 focus:ring-crimson focus:border-crimson
-           transition-all duration-150;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+           transition-colors duration-150;
   }
   .wa-textarea {
     @apply w-full min-w-0 bg-ink/60 border border-steel/50 px-3.5 py-2.5
            text-sm text-bone placeholder-ice/50
            focus:outline-none focus:ring-1 focus:ring-crimson focus:border-crimson
-           transition-all duration-150 resize-y;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+           transition-colors duration-150 resize-y;
   }
   .wa-field-error {
-    @apply text-[11px] text-crimson-light font-mono mt-1 leading-normal;
+    @apply text-xs text-crimson-light font-mono mt-1 leading-normal;
   }
   .wa-help-text {
-    @apply text-[11px] text-ice/50 mt-1;
+    @apply text-xs text-ice/55 mt-1;
   }
   .wa-help-text ul {
     @apply list-disc list-inside mt-1.5 space-y-0.5 text-ice/60;
@@ -268,13 +232,11 @@
     @apply leading-tight;
   }
   .wa-form-card {
-    @apply border p-5 sm:p-8 md:p-10 space-y-6 sm:space-y-8 backdrop-blur-md;
+    @apply border p-5 sm:p-8 md:p-10 space-y-6 sm:space-y-8;
     background-color: var(--surface-elevated);
     border-color: var(--border);
     border-top-width: 2px;
     border-top-color: var(--accent);
-    box-shadow: var(--card-shadow), 0 20px 48px -10px rgba(0, 0, 0, 0.4);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
   }
 
   /* ============================================================
@@ -288,7 +250,7 @@
      STATUS BADGES
      ============================================================ */
   .badge {
-    @apply inline-block font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 border;
+    @apply inline-block font-mono text-xs tracking-wide px-2.5 py-1 border;
   }
   .badge-active {
     @apply badge text-crimson-light border-crimson/40 bg-crimson/10;
@@ -307,13 +269,13 @@
      PRIORITY INDICATORS
      ============================================================ */
   .priority-high {
-    @apply font-mono text-[10px] uppercase tracking-wider text-crimson-light border border-crimson/40 px-2.5 py-0.5;
+    @apply font-mono text-xs tracking-wide text-crimson-light border border-crimson/40 px-2.5 py-0.5;
   }
   .priority-medium {
-    @apply font-mono text-[10px] uppercase tracking-wider text-bone/70 border border-steel/50 px-2.5 py-0.5;
+    @apply font-mono text-xs tracking-wide text-bone/70 border border-steel/50 px-2.5 py-0.5;
   }
   .priority-low {
-    @apply font-mono text-[10px] uppercase tracking-wider text-ice/50 border border-steel/30 px-2.5 py-0.5;
+    @apply font-mono text-xs tracking-wide text-ice/60 border border-steel/30 px-2.5 py-0.5;
   }
 
   /* ============================================================
@@ -321,7 +283,6 @@
      ============================================================ */
   .wa-empty {
     @apply py-20 px-6 text-center space-y-4 border border-steel/25 bg-ink/40;
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   .wa-empty-title {
     @apply font-serif text-2xl sm:text-3xl text-bone;
@@ -337,7 +298,7 @@
     @apply font-serif text-2xl text-bone;
   }
   .section-eyebrow {
-    @apply font-mono text-[10px] uppercase tracking-[0.25em] text-ice/85 block mb-1;
+    @apply font-mono text-xs tracking-wide text-ice/85 block mb-1;
   }
 
   /* ============================================================
@@ -359,11 +320,11 @@
      FILTER TABS
      ============================================================ */
   .filter-tab {
-    @apply px-4 py-2 font-mono text-xs uppercase tracking-widest text-ice/60 hover:text-bone
-           border border-transparent hover:border-steel/40 transition-all duration-150;
+    @apply px-4 py-2 font-mono text-xs tracking-wide text-ice/60 hover:text-bone
+           border border-transparent hover:border-steel/40 transition-colors duration-150;
   }
   .filter-tab-active {
-    @apply px-4 py-2 font-mono text-xs uppercase tracking-widest text-bone
+    @apply px-4 py-2 font-mono text-xs tracking-wide text-bone
            border border-steel/50 bg-steel/15;
   }
 
@@ -372,13 +333,8 @@
      ============================================================ */
   .task-row {
     @apply flex items-center gap-4 p-4 border border-steel/25 bg-ink/50
-           hover:border-steel/50 hover:bg-ink/70 transition-all duration-150;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+           hover:border-steel/50 hover:bg-ink/70 transition-colors duration-150;
     min-width: 0;
-  }
-  .task-row:hover {
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    transform: translateX(2px);
   }
 
   /* ============================================================
@@ -490,7 +446,7 @@
     @apply w-full h-1 bg-steel/20;
   }
   .progress-bar-fill {
-    @apply h-1 bg-crimson transition-all duration-500;
+    @apply h-1 bg-crimson transition-[width] duration-500;
   }
 
   /* ============================================================
@@ -1243,4 +1199,875 @@ html[data-theme="light"] .wa-toast-error {
   background-color: #FFFFFF;
   border-color: #B3151B;
   color: #B3151B;
+}
+
+/* ============================================================
+   POST-LOGIN APP SHELL CANVAS OVERRIDES
+   Applies clean light-canvas styling & WCAG AA+ contrast
+   ============================================================ */
+.app-shell-canvas {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-elevated: #F8FAFC;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #475569;
+  --border: #CBD5E1;
+  --card-inset-bg: #F8FAFC;
+  --card-inset-border: #E2E8F0;
+}
+
+/* Hide dark atmospheric watermarks inside white app canvas */
+.app-shell-canvas .pointer-events-none.select-none.overflow-hidden {
+  display: none !important;
+}
+
+.app-shell-canvas .text-bone {
+  color: #0F172A !important;
+}
+.app-shell-canvas .text-ice,
+.app-shell-canvas [class*="text-ice/"],
+.app-shell-canvas .text-slate-400,
+.app-shell-canvas .text-slate-500,
+.app-shell-canvas .wa-label,
+.app-shell-canvas .wa-help-text,
+.app-shell-canvas .wa-empty-body,
+.app-shell-canvas .section-eyebrow,
+.app-shell-canvas .wa-back-link,
+.app-shell-canvas .btn-ghost {
+  color: #475569 !important;
+}
+.app-shell-canvas .btn-ghost:hover,
+.app-shell-canvas .wa-back-link:hover {
+  color: #0F172A !important;
+}
+.app-shell-canvas .text-crimson,
+.app-shell-canvas [class*="text-crimson-light"],
+.app-shell-canvas .page-eyebrow,
+.app-shell-canvas .badge-active,
+.app-shell-canvas .badge-primary,
+.app-shell-canvas .priority-high,
+.app-shell-canvas .wa-field-error {
+  color: #991B1B !important;
+}
+.app-shell-canvas [class*="text-amber-300"],
+.app-shell-canvas [class*="text-amber-400"] {
+  color: #92400E !important;
+}
+.app-shell-canvas .badge-pending,
+.app-shell-canvas .badge-complete,
+.app-shell-canvas .priority-medium,
+.app-shell-canvas .priority-low {
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+  background-color: #F8FAFC !important;
+}
+.app-shell-canvas .bg-ink,
+.app-shell-canvas [class*="bg-ink/"] {
+  background-color: #FFFFFF !important;
+}
+.app-shell-canvas .bg-surface-elevated,
+.app-shell-canvas [class*="bg-surface-elevated/"],
+.app-shell-canvas [class*="bg-steel/"] {
+  background-color: #F8FAFC !important;
+}
+.app-shell-canvas [class*="border-steel/"],
+.app-shell-canvas [class*="border-dawn/"] {
+  border-color: #E2E8F0 !important;
+}
+.app-shell-canvas .page-title,
+.app-shell-canvas .section-heading,
+.app-shell-canvas .wa-empty-title {
+  font-family: 'Onest', sans-serif !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0F172A !important;
+}
+.app-shell-canvas .wa-card,
+.app-shell-canvas .wa-card-primary,
+.app-shell-canvas .wa-sanctum-slab,
+.app-shell-canvas .wa-form-card {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  border-radius: 1rem;
+  color: #0F172A;
+}
+.app-shell-canvas .wa-card-inset,
+.app-shell-canvas .task-row,
+.app-shell-canvas .wa-empty {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  border-radius: 0.75rem;
+}
+.app-shell-canvas .wa-input,
+.app-shell-canvas .wa-textarea,
+.app-shell-canvas select {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+  border-radius: 0.75rem;
+  color-scheme: light;
+}
+.app-shell-canvas .wa-input::placeholder,
+.app-shell-canvas .wa-textarea::placeholder {
+  color: #64748B !important;
+}
+.app-shell-canvas .btn-primary,
+.app-shell-canvas .btn-primary * {
+  background-color: #101114 !important;
+  border-color: #101114 !important;
+  color: #FFFFFF !important;
+  border-radius: 0.75rem !important;
+}
+.app-shell-canvas .btn-primary:hover {
+  background-color: #1E293B !important;
+}
+.app-shell-canvas .btn-secondary,
+.app-shell-canvas .btn-secondary * {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+  border-radius: 0.75rem !important;
+}
+.app-shell-canvas .btn-secondary:hover {
+  background-color: #F8FAFC !important;
+  border-color: #94A3B8 !important;
+}
+.app-shell-canvas .filter-tab {
+  color: #475569 !important;
+  border-radius: 0.625rem;
+}
+.app-shell-canvas .filter-tab:hover {
+  color: #0F172A !important;
+}
+.app-shell-canvas .filter-tab-active {
+  background-color: #101114 !important;
+  border-color: #101114 !important;
+  color: #FFFFFF !important;
+  border-radius: 0.625rem;
+}
+
+/* ============================================================
+   DARK MODE CONTRAST FLOOR (Public, Auth & Dark Canvas)
+   ============================================================ */
+.bg-ink [class*="text-ice/40"],
+.bg-ink [class*="text-ice/50"],
+.bg-ink [class*="text-ice/60"],
+.bg-ink [class*="text-steel/"] {
+  color: rgba(203, 213, 225, 0.82) !important;
+}
+.bg-ink .text-crimson:not(.bg-bone *) {
+  color: #FF6B60;
+}
+.bg-bone .text-crimson {
+  color: #991B1B !important;
+}
+.bg-bone [class*="text-ink/70"],
+.bg-bone [class*="text-ink/75"],
+.bg-bone [class*="text-ink/80"] {
+  color: #334155 !important;
+}
+
+/* ============================================================
+   DASHBOARD MOTION & VISUAL EFFECTS
+   GPU-composited animations, reduced-motion safe
+   ============================================================ */
+@keyframes dashReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dashBarGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes dashFillGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dashRingDraw {
+  from {
+    stroke-dashoffset: 163.36;
+  }
+  to {
+    stroke-dashoffset: var(--ring-offset, 0);
+  }
+}
+
+.dash-reveal {
+  animation: dashReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.dash-bar {
+  height: var(--h, 40%);
+  transform-origin: bottom;
+  animation: dashBarGrow 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(140ms + var(--bar-i, 0) * 18ms);
+}
+
+.dash-fill {
+  transform-origin: left;
+  animation: dashFillGrow 600ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.dash-ring {
+  animation: dashRingDraw 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-reveal,
+  .dash-bar,
+  .dash-fill,
+  .dash-ring {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   APP SHELL RESPONSIVE CONTAINERS & PLAQUES
+   ============================================================ */
+.app-shell-canvas .page-container {
+  @apply max-w-none w-full px-4 sm:px-8 lg:px-10 py-6 sm:py-8 space-y-6 sm:space-y-8;
+}
+.app-shell-canvas .page-container-narrow {
+  @apply max-w-4xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8;
+}
+.app-shell-canvas .form-container {
+  @apply max-w-2xl mx-auto w-full px-4 sm:px-8 py-6 sm:py-10;
+}
+.app-shell-canvas section.border {
+  border-radius: 1rem;
+}
+.app-shell-canvas .rounded-none {
+  border-radius: 0.75rem !important;
+}
+
+/* ============================================================
+   APP SHELL DARK MODE (html[data-theme="dark"])
+   ============================================================ */
+html[data-theme="dark"] .app-shell-canvas {
+  --bg-primary: #16181D;
+  --bg-secondary: #111317;
+  --surface: #1E2128;
+  --surface-elevated: #111317;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border: #2A2E39;
+  --card-inset-bg: #111317;
+  --card-inset-border: #2A2E39;
+  background-color: #16181D !important;
+  color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] .app-shell-canvas .bg-white {
+  background-color: #16181D !important;
+}
+html[data-theme="dark"] .app-shell-canvas .wa-card,
+html[data-theme="dark"] .app-shell-canvas .wa-card-primary,
+html[data-theme="dark"] .app-shell-canvas .wa-sanctum-slab,
+html[data-theme="dark"] .app-shell-canvas .wa-form-card,
+html[data-theme="dark"] .app-shell-canvas aside .bg-white,
+html[data-theme="dark"] .app-shell-canvas .bg-slate-50 {
+  background-color: #1E2128 !important;
+  border-color: #2A2E39 !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .app-shell-canvas aside,
+html[data-theme="dark"] .app-shell-canvas .bg-\[\#F8FAFC\],
+html[data-theme="dark"] .app-shell-canvas .bg-surface-elevated,
+html[data-theme="dark"] .app-shell-canvas [class*="bg-surface-elevated/"],
+html[data-theme="dark"] .app-shell-canvas [class*="bg-steel/"],
+html[data-theme="dark"] .app-shell-canvas .wa-card-inset,
+html[data-theme="dark"] .app-shell-canvas .task-row,
+html[data-theme="dark"] .app-shell-canvas .wa-empty {
+  background-color: #111317 !important;
+  border-color: #2A2E39 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-\[\#EDF2F7\],
+html[data-theme="dark"] .app-shell-canvas .bg-slate-100,
+html[data-theme="dark"] .app-shell-canvas .bg-slate-100\/70 {
+  background-color: #1E2128 !important;
+  border-color: #2A2E39 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-ink,
+html[data-theme="dark"] .app-shell-canvas [class*="bg-ink/"] {
+  background-color: #16181D !important;
+}
+
+/* Dark mode text contrast */
+html[data-theme="dark"] .app-shell-canvas .text-bone,
+html[data-theme="dark"] .app-shell-canvas .text-slate-900,
+html[data-theme="dark"] .app-shell-canvas .text-slate-800,
+html[data-theme="dark"] .app-shell-canvas .page-title,
+html[data-theme="dark"] .app-shell-canvas .section-heading,
+html[data-theme="dark"] .app-shell-canvas .wa-empty-title {
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-ice,
+html[data-theme="dark"] .app-shell-canvas [class*="text-ice/"],
+html[data-theme="dark"] .app-shell-canvas .text-slate-700,
+html[data-theme="dark"] .app-shell-canvas .text-slate-600,
+html[data-theme="dark"] .app-shell-canvas .text-slate-500,
+html[data-theme="dark"] .app-shell-canvas .text-slate-400,
+html[data-theme="dark"] .app-shell-canvas .wa-label,
+html[data-theme="dark"] .app-shell-canvas .wa-help-text,
+html[data-theme="dark"] .app-shell-canvas .wa-empty-body,
+html[data-theme="dark"] .app-shell-canvas .section-eyebrow,
+html[data-theme="dark"] .app-shell-canvas .wa-back-link,
+html[data-theme="dark"] .app-shell-canvas .btn-ghost {
+  color: #CBD5E1 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-crimson,
+html[data-theme="dark"] .app-shell-canvas [class*="text-crimson-light"],
+html[data-theme="dark"] .app-shell-canvas .text-\[\#991B1B\],
+html[data-theme="dark"] .app-shell-canvas .page-eyebrow,
+html[data-theme="dark"] .app-shell-canvas .badge-active,
+html[data-theme="dark"] .app-shell-canvas .badge-primary,
+html[data-theme="dark"] .app-shell-canvas .priority-high,
+html[data-theme="dark"] .app-shell-canvas .wa-field-error {
+  color: #FF6B60 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-emerald-700,
+html[data-theme="dark"] .app-shell-canvas .text-emerald-800 {
+  color: #34D399 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-rose-700 {
+  color: #FDA4AF !important;
+}
+html[data-theme="dark"] .app-shell-canvas .text-sky-700 {
+  color: #7DD3FC !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-emerald-50,
+html[data-theme="dark"] .app-shell-canvas .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-rose-50 {
+  background-color: rgba(244, 63, 94, 0.14) !important;
+  border-color: rgba(253, 164, 175, 0.3) !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.14) !important;
+  border-color: rgba(125, 211, 252, 0.3) !important;
+}
+
+/* Dark mode borders & dividers */
+html[data-theme="dark"] .app-shell-canvas [class*="border-slate-"],
+html[data-theme="dark"] .app-shell-canvas [class*="border-steel/"],
+html[data-theme="dark"] .app-shell-canvas [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2A2E39 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .hover\:bg-slate-50\/90:hover,
+html[data-theme="dark"] .app-shell-canvas .hover\:bg-slate-50:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Dark mode buttons & inputs inside canvas */
+html[data-theme="dark"] .app-shell-canvas .btn-primary,
+html[data-theme="dark"] .app-shell-canvas .btn-primary *,
+html[data-theme="dark"] .app-shell-canvas a.bg-\[\#101114\],
+html[data-theme="dark"] .app-shell-canvas button.bg-\[\#101114\] {
+  background-color: #F8FAFC !important;
+  border-color: #F8FAFC !important;
+  color: #101114 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .btn-secondary,
+html[data-theme="dark"] .app-shell-canvas .btn-secondary * {
+  background-color: #1E2128 !important;
+  border-color: #334155 !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .filter-tab-active {
+  background-color: #F8FAFC !important;
+  border-color: #F8FAFC !important;
+  color: #101114 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .wa-input,
+html[data-theme="dark"] .app-shell-canvas .wa-textarea,
+html[data-theme="dark"] .app-shell-canvas select {
+  background-color: #111317 !important;
+  border-color: #334155 !important;
+  color: #F1F5F9 !important;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .app-shell-canvas .badge-pending,
+html[data-theme="dark"] .app-shell-canvas .badge-complete,
+html[data-theme="dark"] .app-shell-canvas .priority-medium,
+html[data-theme="dark"] .app-shell-canvas .priority-low {
+  background-color: #1E2128 !important;
+  border-color: #334155 !important;
+  color: #CBD5E1 !important;
+}
+html[data-theme="dark"] .app-shell-canvas .dash-ring {
+  stroke: #F8FAFC !important;
+}
+html[data-theme="dark"] .app-shell-canvas .bg-slate-200,
+html[data-theme="dark"] .app-shell-canvas .bg-slate-200\/80 {
+  background-color: #2A2E39 !important;
+}
+
+/* Maintain readable text sizes inside app shell */
+.app-shell-canvas {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.app-shell-canvas .text-xs {
+  font-size: 0.8125rem; /* 13px for crisp readability */
+  line-height: 1.4;
+}
+
+/* ============================================================
+   CROSS-DEVICE RESPONSIVENESS (Mobile, Tablet, Desktop)
+   ============================================================ */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.app-shell-canvas {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 639px) {
+  .app-shell-canvas .btn-primary,
+  .app-shell-canvas .btn-secondary,
+  .app-shell-canvas .filter-tab,
+  .app-shell-canvas .filter-tab-active {
+    min-height: 44px;
+  }
+}
+
+/* ============================================================
+   GLOBAL SCROLL MOTION, REVEALS & HOVER MICRO-INTERACTIONS
+   ============================================================ */
+#wa-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #B3151B, #E0231C);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+.wa-navbar-scrolled {
+  background-color: rgba(11, 13, 18, 0.92) !important;
+  border-bottom: 1px solid rgba(74, 82, 94, 0.25);
+}
+
+.wa-scroll-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.wa-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tactile hover & press micro-interactions */
+.app-shell-canvas .wa-card,
+.app-shell-canvas .wa-card-primary,
+.app-shell-canvas article {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.app-shell-canvas .wa-card:hover,
+.app-shell-canvas .wa-card-primary:hover,
+.app-shell-canvas article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="dark"] .app-shell-canvas .wa-card:hover,
+html[data-theme="dark"] .app-shell-canvas .wa-card-primary:hover,
+html[data-theme="dark"] .app-shell-canvas article:hover {
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Momentum chart bar hover lift */
+.dash-bar {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 150ms ease;
+}
+.dash-bar:hover {
+  transform: scaleY(1.07);
+}
+
+/* Sidebar navigation link hover nudge */
+#app-sidebar nav a {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 150ms ease,
+              color 150ms ease;
+}
+#app-sidebar nav a:hover {
+  transform: translateX(3px);
+}
+
+/* Button hover lift & press */
+.app-shell-canvas .btn-primary,
+.app-shell-canvas .btn-secondary {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 150ms ease,
+              border-color 150ms ease;
+}
+.app-shell-canvas .btn-primary:hover,
+.app-shell-canvas .btn-secondary:hover {
+  transform: translateY(-1px);
+}
+.app-shell-canvas .btn-primary:active,
+.app-shell-canvas .btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wa-scroll-progress {
+    display: none;
+  }
+  .wa-scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .app-shell-canvas .wa-card:hover,
+  .app-shell-canvas .wa-card-primary:hover,
+  .app-shell-canvas article:hover,
+  #app-sidebar nav a:hover,
+  .dash-bar:hover,
+  .app-shell-canvas .btn-primary:hover,
+  .app-shell-canvas .btn-secondary:hover {
+    transform: none !important;
+  }
+}
+
+/* Consistent Onest sans-serif headings inside app shell */
+.app-shell-canvas h1,
+.app-shell-canvas h2,
+.app-shell-canvas h3,
+.app-shell-canvas h4 {
+  font-family: 'Onest', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Keep sidebar & mobile header theme toggle dark on the #101114 chrome */
+html[data-theme="light"] #app-sidebar .theme-toggle-btn,
+html[data-theme="light"] header .theme-toggle-btn {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #F4F4F5 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html[data-theme="light"] #app-sidebar .theme-toggle-btn:hover,
+html[data-theme="light"] header .theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* ============================================================
+   LANDING 3D DEPTH, STAGGER REVEALS & HOVER EFFECTS
+   ============================================================ */
+[data-tilt] {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wa-stagger-item {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.is-visible > .wa-stagger-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Landing Hero staggered entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger > * {
+  animation: heroRise 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-stagger > *:nth-child(1) { animation-delay: 80ms; }
+.hero-stagger > *:nth-child(2) { animation-delay: 160ms; }
+.hero-stagger > *:nth-child(3) { animation-delay: 240ms; }
+.hero-stagger > *:nth-child(4) { animation-delay: 320ms; }
+.hero-stagger > *:nth-child(5) { animation-delay: 400ms; }
+
+/* Landing interactive hover micro-effects */
+.landing-step-row {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 200ms ease,
+              border-color 200ms ease;
+}
+.landing-step-row:hover {
+  transform: translateX(6px);
+}
+
+.landing-beacon-dot {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+.landing-beacon-dot:hover {
+  transform: scale(1.35);
+}
+
+.btn-primary,
+.btn-secondary {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 180ms ease,
+              border-color 180ms ease,
+              color 180ms ease;
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-stagger-item,
+  .hero-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-tilt],
+  [data-parallax],
+  .landing-step-row:hover,
+  .landing-beacon-dot:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   PRONOUNCED 3D SCROLL REVEALS & SPECULAR TILT SHEEN
+   ============================================================ */
+.wa-scroll-reveal-3d {
+  opacity: 0;
+  transform: perspective(1100px) translate3d(0, 42px, -50px) rotateX(9deg) scale(0.96);
+  transform-origin: center bottom;
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.wa-scroll-reveal-3d.is-visible {
+  opacity: 1;
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+}
+
+.wa-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease;
+}
+
+.wa-tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 255, 255, 0.11),
+    transparent 55%
+  );
+  transition: opacity 220ms ease;
+  z-index: 30;
+}
+
+.wa-tilt-card:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-scroll-reveal-3d {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .wa-tilt-card::after {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   SINGLE-FRAME 3D SCROLLYTELLING STAGE (Landing Page)
+   ============================================================ */
+#wa-scrolly-viewport {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.wa-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+.wa-scene::-webkit-scrollbar {
+  display: none;
+}
+
+.wa-scene > section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.wa-scene.is-active {
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.wa-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(174, 184, 198, 0.35);
+  border: 1px solid rgba(174, 184, 198, 0.45);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 200ms ease, background-color 200ms ease, height 200ms ease;
+}
+.wa-dot:hover {
+  background: rgba(244, 241, 236, 0.8);
+  transform: scale(1.25);
+}
+.wa-dot.is-active {
+  height: 22px;
+  background: #E0231C;
+  border-color: #E0231C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wa-scrolly-track {
+    height: auto !important;
+  }
+  #wa-scrolly-viewport {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .wa-scene {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    height: auto !important;
+  }
+  #wa-scene-dots {
+    display: none !important;
+  }
+}
+
+/* Gentle transform-only lift (never sets opacity: 0 so text is always readable) */
+.wa-gentle-lift {
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wa-gentle-lift.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+/* Ensure stagger items never stay hidden */
+.wa-stagger-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ============================================================
+   ONE-FRAME 3D SCROLLYTELLING FIT & PLATEAU RULES
+   ============================================================ */
+#wa-scrolly-viewport .wa-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-top: 68px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+html:has(#wa-scrolly-track) {
+  scroll-behavior: auto !important;
+}
+#wa-scrolly-viewport .wa-scene[data-scene="0"] {
+  padding-top: 0;
+}
+#wa-scrolly-viewport .wa-scene > section {
+  min-height: 0 !important;
+  width: 100%;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+  border-bottom: none !important;
+}
+#wa-scrolly-viewport .wa-scene[data-scene="0"] > section {
+  min-height: 100vh !important;
+  padding-top: 5rem !important;
+  padding-bottom: 2rem !important;
+}
+#wa-scrolly-viewport .wa-scene .mb-16,
+#wa-scrolly-viewport .wa-scene .sm\:mb-20,
+#wa-scrolly-viewport .wa-scene .sm\:mb-16 {
+  margin-bottom: 1.5rem !important;
+}
+#wa-scrolly-viewport .wa-scene .mb-12,
+#wa-scrolly-viewport .wa-scene .sm\:mb-14 {
+  margin-bottom: 1.25rem !important;
 }

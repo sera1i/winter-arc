@@ -122,11 +122,16 @@ def validate_blueprint_draft(draft: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
 
     # 2. Goals Validation
     raw_goals = draft.get('goals', [])
+    if not isinstance(raw_goals, list):
+        raw_goals = []
+    raw_goals = raw_goals[:50]
     valid_categories = {'HEALTH', 'PRODUCTIVITY', 'LEARNING', 'FINANCE', 'OTHER'}
     cleaned_goals = []
 
     for i, g in enumerate(raw_goals):
-        g_title = str(g.get('title', '')).strip()
+        if not isinstance(g, dict):
+            continue
+        g_title = str(g.get('title', '')).strip()[:255]
         if not g_title:
             continue  # Skip blank goals
         g_cat = str(g.get('category', 'OTHER')).upper().strip()
@@ -141,13 +146,17 @@ def validate_blueprint_draft(draft: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
 
         # Milestones in this goal
         raw_milestones = g.get('milestones', [])
+        if not isinstance(raw_milestones, list):
+            raw_milestones = []
         cleaned_milestones = []
-        for m in raw_milestones:
-            m_title = str(m.get('title', '')).strip()
+        for m in raw_milestones[:100]:
+            if not isinstance(m, dict):
+                continue
+            m_title = str(m.get('title', '')).strip()[:255]
             if not m_title:
                 continue
             try:
-                days_offset = int(m.get('days_offset', 30))
+                days_offset = max(-365, min(3650, int(m.get('days_offset', 30))))
             except (ValueError, TypeError):
                 days_offset = 30
             cleaned_milestones.append({
@@ -158,9 +167,13 @@ def validate_blueprint_draft(draft: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
 
         # Tasks in this goal
         raw_tasks = g.get('tasks', [])
+        if not isinstance(raw_tasks, list):
+            raw_tasks = []
         cleaned_tasks = []
-        for t in raw_tasks:
-            t_title = str(t.get('title', '')).strip()
+        for t in raw_tasks[:100]:
+            if not isinstance(t, dict):
+                continue
+            t_title = str(t.get('title', '')).strip()[:255]
             if not t_title:
                 continue
             try:
@@ -170,7 +183,7 @@ def validate_blueprint_draft(draft: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
             except (ValueError, TypeError):
                 t_prio = 2
             try:
-                t_offset = int(t.get('days_offset', 3))
+                t_offset = max(-365, min(3650, int(t.get('days_offset', 3))))
             except (ValueError, TypeError):
                 t_offset = 3
             cleaned_tasks.append({
@@ -193,11 +206,15 @@ def validate_blueprint_draft(draft: Dict[str, Any]) -> Tuple[bool, Dict[str, Any
 
     # 3. Habits Validation
     raw_habits = draft.get('habits', [])
+    if not isinstance(raw_habits, list):
+        raw_habits = []
     valid_frequencies = {'DAILY', 'WEEKLY', 'SELECTED_DAYS', 'TARGET_COUNT'}
     cleaned_habits = []
 
-    for h in raw_habits:
-        h_name = str(h.get('name', '')).strip()
+    for h in raw_habits[:50]:
+        if not isinstance(h, dict):
+            continue
+        h_name = str(h.get('name', '')).strip()[:255]
         if not h_name:
             continue
         h_freq = str(h.get('frequency', 'DAILY')).upper().strip()

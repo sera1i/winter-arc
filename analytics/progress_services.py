@@ -217,10 +217,12 @@ def get_full_analytics_summary(user, arc_id=None):
     """
     Produce the complete unified analytics dataset for dashboard & analytics page.
     """
+    from core.utils import parse_int_param
     user_arcs = Arc.objects.filter(user=user).exclude(status='ARCHIVED')
     selected_arc = None
-    if arc_id:
-        selected_arc = user_arcs.filter(pk=arc_id).first()
+    parsed_arc_id = parse_int_param(arc_id)
+    if parsed_arc_id is not None:
+        selected_arc = user_arcs.filter(pk=parsed_arc_id).first()
     if not selected_arc:
         selected_arc = user_arcs.filter(is_primary=True).first()
 

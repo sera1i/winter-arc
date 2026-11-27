@@ -45,14 +45,14 @@
             <form method="post" action="{% url 'goals:complete' goal.pk %}" class="inline">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button type="submit" class="btn-secondary text-xs uppercase tracking-widest px-4 py-2.5">
+                <button type="submit" class="btn-secondary text-xs tracking-wide px-4 py-2.5">
                     {% if goal.status == 'COMPLETED' %}Reopen Goal{% else %}Fulfill Goal{% endif %}
                 </button>
             </form>
-            <a href="#milestone-form" class="btn-primary text-xs uppercase tracking-widest px-6 py-2.5">
+            <a href="#milestone-form" class="btn-primary text-xs tracking-wide px-6 py-2.5">
                 Add Milestone
             </a>
-            <a href="{% url 'goals:update' goal.pk %}" class="btn-secondary text-xs uppercase tracking-widest px-4 py-2.5">
+            <a href="{% url 'goals:update' goal.pk %}" class="btn-secondary text-xs tracking-wide px-4 py-2.5">
                 Edit Goal
             </a>
             <a href="{% url 'goals:delete' goal.pk %}" class="text-xs font-mono text-crimson-light/70 hover:text-crimson transition-colors px-2 py-2">
@@ -91,17 +91,17 @@
             <form method="post" action="{% url 'goals:milestone_create' goal.pk %}" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                 {% csrf_token %}
                 <div class="sm:col-span-7">
-                    <label for="id_title" class="block text-xs font-mono uppercase tracking-widest text-ice/60 mb-1">Checkpoint Title</label>
+                    <label for="id_title" class="block text-xs font-mono tracking-wide text-ice/60 mb-1">Checkpoint Title</label>
                     <input type="text" name="title" id="id_title" required placeholder="e.g. Complete Chapters 1 to 5" 
                            class="wa-input text-bone placeholder:text-ice/40">
                 </div>
                 <div class="sm:col-span-3">
-                    <label for="id_due_date" class="block text-xs font-mono uppercase tracking-widest text-ice/60 mb-1">Target Date</label>
+                    <label for="id_due_date" class="block text-xs font-mono tracking-wide text-ice/60 mb-1">Target Date</label>
                     <input type="date" name="due_date" id="id_due_date" 
                            class="wa-input text-bone placeholder:text-ice/40 [color-scheme:dark]">
                 </div>
                 <div class="sm:col-span-2">
-                    <button type="submit" class="w-full btn-primary text-xs uppercase tracking-widest py-2.5 text-center">
+                    <button type="submit" class="w-full btn-primary text-xs tracking-wide py-2.5 text-center">
                         Add
                     </button>
                 </div>
@@ -128,7 +128,7 @@
                                     {{ m.title }}
                                 </span>
                                 {% if m.due_date %}
-                                    <span class="font-mono text-[11px] text-ice/50 block mt-0.5">Target: {{ m.due_date|date:"M j, Y" }}</span>
+                                    <span class="font-mono text-xs text-ice/50 block mt-0.5">Target: {{ m.due_date|date:"M j, Y" }}</span>
                                 {% endif %}
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                 <p class="wa-empty-title">No milestones set.</p>
                 <p class="wa-empty-body">Milestones are measurable checkpoints that prove progress toward this goal.</p>
                 <div class="pt-2">
-                    <a href="{% url 'goals:milestone_create' goal_id=goal.pk %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-2.5 inline-flex">
+                    <a href="{% url 'goals:milestone_create' goal_id=goal.pk %}" class="btn-secondary text-xs tracking-wide px-6 py-2.5 inline-flex">
                         Add Milestone
                     </a>
                 </div>

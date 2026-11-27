@@ -21,31 +21,31 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "{{ SITE_URL }}/"
+          "item": "{{ SITE_URL|escapejs }}/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Winter Arc",
-          "item": "{{ canonical_url }}"
+          "item": "{{ canonical_url|escapejs }}"
         }
       ]
     },
     {
       "@type": "Article",
       "headline": "What Is a Winter Arc? A Practical Guide to the Winter Arc Challenge",
-      "description": "{{ meta_description }}",
-      "url": "{{ canonical_url }}",
+      "description": "{{ meta_description|escapejs }}",
+      "url": "{{ canonical_url|escapejs }}",
       "inLanguage": "en-US",
-      "mainEntityOfPage": "{{ canonical_url }}",
-      "image": "{{ SITE_URL }}{% static 'images/og-winter-arc.jpg' %}",
+      "mainEntityOfPage": "{{ canonical_url|escapejs }}",
+      "image": "{{ SITE_URL|escapejs }}{% static 'images/og-winter-arc.jpg' %}",
       "publisher": {
         "@type": "Organization",
         "name": "Winter Arc",
-        "url": "{{ SITE_URL }}/",
+        "url": "{{ SITE_URL|escapejs }}/",
         "logo": {
           "@type": "ImageObject",
-          "url": "{{ SITE_URL }}{% static 'favicon.svg' %}"
+          "url": "{{ SITE_URL|escapejs }}{% static 'favicon.svg' %}"
         }
       }
     },
@@ -93,7 +93,7 @@
 
 {% block content %}
 <header class="mb-10">
-    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs uppercase tracking-widest">
+    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs tracking-wide">
         <span>Framework &amp; Philosophy</span>
     </div>
     <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone mb-6 leading-tight">
@@ -101,9 +101,9 @@
     </h1>
 
     <!-- Answer-First Executive Summary (AEO / GEO Engine) -->
-    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 shadow-lg relative overflow-hidden">
+    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 relative overflow-hidden">
         <div class="w-1 h-full bg-crimson absolute left-0 top-0"></div>
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 mb-2 font-semibold">Direct Definition</h2>
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 mb-2 font-semibold">Direct Definition</h2>
         <p class="text-base sm:text-lg text-bone leading-relaxed font-sans">
             A <strong>Winter Arc</strong> is a structured self-improvement period—typically spanning the 90 days from <strong>October 1 through January 1</strong>—in which an individual commits to a disciplined set of personal goals, daily habits, and focused routines during the colder months. Rather than waiting for New Year's resolutions, participants use the solitude of winter to build physical, mental, and professional momentum.
         </p>
@@ -135,17 +135,17 @@
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
             <div class="p-5 border border-steel/25 bg-surface/50">
-                <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block mb-1">Phase 1: October</span>
+                <span class="font-mono text-xs text-crimson-light tracking-wide block mb-1">Phase 1: October</span>
                 <h3 class="font-serif text-lg text-bone font-semibold mb-2">The Foundation &amp; Friction</h3>
                 <p class="text-sm text-ice/70">Breaking existing inertia, stripping distractions, and building initial habit momentum.</p>
             </div>
             <div class="p-5 border border-steel/25 bg-surface/50">
-                <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block mb-1">Phase 2: November</span>
+                <span class="font-mono text-xs text-crimson-light tracking-wide block mb-1">Phase 2: November</span>
                 <h3 class="font-serif text-lg text-bone font-semibold mb-2">The Deep Crucible</h3>
                 <p class="text-sm text-ice/70">Consistency becomes automatic. The novelty fades and true resilience is tested under dark, cold days.</p>
             </div>
             <div class="p-5 border border-steel/25 bg-surface/50">
-                <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block mb-1">Phase 3: December</span>
+                <span class="font-mono text-xs text-crimson-light tracking-wide block mb-1">Phase 3: December</span>
                 <h3 class="font-serif text-lg text-bone font-semibold mb-2">The Winter Crown</h3>
                 <p class="text-sm text-ice/70">Solidifying milestones, finalizing projects, and crossing into January at peak velocity.</p>
             </div>
@@ -185,7 +185,7 @@
         </h2>
         <div class="overflow-x-auto my-6 border border-steel/30">
             <table class="w-full text-left text-sm font-sans">
-                <thead class="bg-surface border-b border-steel/30 text-bone font-mono text-xs uppercase tracking-wider">
+                <thead class="bg-surface border-b border-steel/30 text-bone font-mono text-xs tracking-wide">
                     <tr>
                         <th class="p-3.5">Challenge</th>
                         <th class="p-3.5">Governing Rules</th>
@@ -228,19 +228,19 @@
     </section>
 
     <!-- Contextual Conversion CTA -->
-    <div class="my-10 p-8 border border-crimson/40 bg-surface text-center sm:text-left sm:flex items-center justify-between gap-6 shadow-2xl">
+    <div class="my-10 p-8 border border-crimson/40 bg-surface text-center sm:text-left sm:flex items-center justify-between gap-6">
         <div class="space-y-2 mb-6 sm:mb-0">
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson-light font-semibold">Your Season Awaits</span>
+            <span class="font-mono text-xs tracking-wide text-crimson-light font-semibold">Your Season Awaits</span>
             <h3 class="font-serif text-2xl font-bold text-bone">Ready to Forge Your Winter Arc?</h3>
             <p class="text-sm text-ice/75 max-w-lg">
                 Track your goals, daily habits, milestones, and daily journal reflections in one private, focused digital sanctuary.
             </p>
         </div>
         <div class="shrink-0 flex flex-col sm:flex-row gap-3">
-            <a href="{% url 'winter_arc_templates' %}" class="px-5 py-3 border border-steel/40 text-bone hover:border-steel text-xs font-mono uppercase tracking-wider text-center transition-colors">
+            <a href="{% url 'winter_arc_templates' %}" class="px-5 py-3 border border-steel/40 text-bone hover:border-steel text-xs font-mono tracking-wide text-center transition-colors">
                 View Templates
             </a>
-            <a href="{% url 'register' %}" class="btn-primary px-6 py-3 text-xs uppercase tracking-widest text-center shadow-lg">
+            <a href="{% url 'register' %}" class="btn-primary px-6 py-3 text-xs tracking-wide text-center">
                 Take the Oath
             </a>
         </div>
@@ -281,7 +281,7 @@
 
     <!-- Cluster Internal Linking Grid -->
     <section class="pt-8 border-t border-steel/25">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 font-semibold mb-4">
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 font-semibold mb-4">
             Explore the Winter Arc Ecosystem
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm font-mono">

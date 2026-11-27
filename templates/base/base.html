@@ -28,10 +28,10 @@
     <link rel="manifest" href="{% static 'site.webmanifest' %}">
     {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-ink text-bone font-sans antialiased min-h-screen flex flex-col selection:bg-crimson selection:text-bone relative">
+<body class="{% if user.is_authenticated %}bg-[#101114] text-slate-900{% else %}bg-ink text-bone{% endif %} font-sans antialiased min-h-screen flex flex-col selection:bg-crimson selection:text-bone relative">
 
-    {% if request.resolver_match.url_name != 'home' %}
-    <!-- Master Atmospheric Environmental Background with Cinematic Depth -->
+    {% if not user.is_authenticated and request.resolver_match.url_name != 'home' %}
+    <!-- Master Atmospheric Environmental Background for public auth pages -->
     <div class="fixed inset-0 z-0 pointer-events-none select-none authenticated-env-bg overflow-hidden" aria-hidden="true">
         <img src="{% static 'images/useful/11.jpg' %}" 
              alt="" 
@@ -46,65 +46,82 @@
     </div>
     {% endif %}
 
-    <div class="relative z-10 flex flex-col min-h-screen">
+    {% if user.is_authenticated %}
+    <div class="relative z-10 flex flex-col lg:flex-row min-h-screen w-full bg-[#101114]">
         {% block global_header %}
-            {% include 'base/navbar.html' %}
+            {% include 'base/sidebar.html' %}
         {% endblock %}
+
+        <main class="flex-1 flex flex-col min-w-0 p-2 sm:p-3 lg:py-4 lg:pr-4 lg:pl-0">
+            <div class="app-shell-canvas flex-1 bg-white text-slate-900 rounded-2xl sm:rounded-[28px] overflow-hidden flex flex-col">
+    {% else %}
+    <div class="relative z-10 flex flex-col min-h-screen">
+        {% include 'base/navbar.html' %}
 
         <main class="flex-grow flex flex-col w-full">
-            {% block flash_messages %}
-                {% if messages %}
-                    <div id="flash-messages-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 w-full max-w-[340px]" role="alert">
-                        {% for message in messages %}
-                            <div class="px-4 py-3 border shadow-xl text-sm font-sans
-                                {% if message.tags == 'error' %}bg-crimson/15 border-crimson/50 text-crimson-light
-                                {% elif message.tags == 'success' %}bg-steel/20 border-steel/60 text-bone
-                                {% else %}bg-steel/15 border-steel/40 text-ice{% endif %}">
-                                {{ message }}
-                            </div>
-                        {% endfor %}
-                    </div>
-                    <script>
-                        (function() {
-                            setTimeout(function() {
-                                var container = document.getElementById('flash-messages-container');
-                                if (container) {
-                                    container.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                                    container.style.opacity = '0';
-                                    container.style.transform = 'translateY(-8px)';
-                                    container.style.pointerEvents = 'none';
-                                    setTimeout(function() {
-                                        if (container && container.parentNode) {
-                                            container.parentNode.removeChild(container);
-                                        }
-                                    }, 500);
-                                }
-                            }, 5000);
-                        })();
-                    </script>
-                {% endif %}
-            {% endblock %}
+    {% endif %}
 
-            {% block content %}{% endblock %}
+                {% block flash_messages %}
+                    {% if messages %}
+                        <div id="flash-messages-container" class="fixed top-6 right-6 z-50 flex flex-col gap-2 w-full max-w-[340px]" role="alert">
+                            {% for message in messages %}
+                                <div class="px-4 py-3 rounded-xl border text-sm font-sans shadow-sm
+     {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-700
+     {% elif message.tags == 'success' %}bg-emerald-50 border-emerald-200 text-emerald-800
+     {% else %}bg-slate-50 border-slate-200 text-slate-800{% endif %}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <script>
+                            (function() {
+                                setTimeout(function() {
+                                    var container = document.getElementById('flash-messages-container');
+                                    if (container) {
+                                        container.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                                        container.style.opacity = '0';
+                                        container.style.transform = 'translateY(-8px)';
+                                        container.style.pointerEvents = 'none';
+                                        setTimeout(function() {
+                                            if (container && container.parentNode) {
+                                                container.parentNode.removeChild(container);
+                                            }
+                                        }, 500);
+                                    }
+                                }, 5000);
+                            })();
+                        </script>
+                    {% endif %}
+                {% endblock %}
+
+                {% block content %}{% endblock %}
+
+    {% if user.is_authenticated %}
+            </div>
         </main>
-
-        {% block global_footer %}
-            {% include 'base/footer.html' %}
-        {% endblock %}
+        {% block global_footer %}{% endblock %}
     </div>
+    {% else %}
+        </main>
+        {% include 'base/footer.html' %}
+    </div>
+    {% endif %}
 
     {% block extra_scripts %}{% endblock %}
     <script src="{% static 'js/vendor/three.min.js' %}" defer></script>
     <script src="{% static 'js/three_environment.js' %}" defer></script>
     <script src="{% static 'js/theme.js' %}" defer></script>
     <script src="{% static 'js/interactions.js' %}" defer></script>
+    <script src="{% static 'js/vendor/motion.js' %}" defer></script>
+    <script src="{% static 'js/motion.js' %}" defer></script>
     <script>
         (function() {
             try {
                 if (!document.cookie.includes('django_timezone=')) {
                     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
                     if (tz) {
-                        document.cookie = 'django_timezone=' + encodeURIComponent(tz) + '; path=/; max-age=31536000; SameSite=Lax';
+                        var secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+                        document.cookie = 'django_timezone=' + encodeURIComponent(tz) + '; path=/; max-age=31536000; SameSite=Lax' + secureFlag;
                     }
                 }
             } catch(e) {}

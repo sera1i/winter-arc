@@ -15,7 +15,8 @@ from journal.models import JournalEntry
 from notifications.models import Notification, NotificationPreference
 from gamification.models import XPEvent, Achievement, UserAchievement
 
-from gamification.services import award_xp, check_and_unlock_achievements, get_user_total_xp, get_user_rank, RANKS
+from gamification.services import award_xp, revoke_xp, check_and_unlock_achievements, get_user_total_xp, get_user_rank, RANKS
+from core.utils import parse_int_param
 from analytics.services import log_activity
 from analytics.progress_services import get_full_analytics_summary, get_task_statistics, get_habit_statistics, calculate_arc_progress
 
@@ -121,7 +122,10 @@ class GoalViewSet(viewsets.ModelViewSet):
         qs = Goal.objects.filter(user=self.request.user).prefetch_related('milestones')
         arc_param = self.request.query_params.get('arc')
         if arc_param:
-            qs = qs.filter(arc_id=arc_param)
+            arc_id = parse_int_param(arc_param)
+            if arc_id is None:
+                return qs.none()
+            qs = qs.filter(arc_id=arc_id)
         status_param = self.request.query_params.get('status')
         if status_param:
             qs = qs.filter(status=status_param.upper())
@@ -173,7 +177,10 @@ class MilestoneViewSet(viewsets.ModelViewSet):
         qs = Milestone.objects.filter(goal__user=self.request.user).select_related('goal')
         goal_param = self.request.query_params.get('goal')
         if goal_param:
-            qs = qs.filter(goal_id=goal_param)
+            goal_id = parse_int_param(goal_param)
+            if goal_id is None:
+                return qs.none()
+            qs = qs.filter(goal_id=goal_id)
         return qs
 
     def perform_create(self, serializer):
@@ -226,10 +233,16 @@ class TaskViewSet(viewsets.ModelViewSet):
             qs = qs.filter(status=status_param.upper())
         goal_param = self.request.query_params.get('goal')
         if goal_param:
-            qs = qs.filter(goal_id=goal_param)
+            goal_id = parse_int_param(goal_param)
+            if goal_id is None:
+                return qs.none()
+            qs = qs.filter(goal_id=goal_id)
         arc_param = self.request.query_params.get('arc')
         if arc_param:
-            qs = qs.filter(goal__arc_id=arc_param)
+            arc_id = parse_int_param(arc_param)
+            if arc_id is None:
+                return qs.none()
+            qs = qs.filter(goal__arc_id=arc_id)
         return qs
 
     def perform_create(self, serializer):
@@ -275,6 +288,7 @@ class TaskViewSet(viewsets.ModelViewSet):
     def uncomplete(self, request, pk=None):
         task = self.get_object()
         task.uncomplete()
+        revoke_xp(user=request.user, source_type='task', source_id=task.pk)
         return Response(TaskSerializer(task).data)
 
     @action(detail=True, methods=['post'])
@@ -351,7 +365,9 @@ class HabitViewSet(viewsets.ModelViewSet):
     def undo(self, request, pk=None):
         habit = self.get_object()
         today = habit.get_user_today()
-        HabitCompletion.objects.filter(habit=habit, local_date=today).delete()
+        deleted_count, _ = HabitCompletion.objects.filter(habit=habit, local_date=today).delete()
+        if deleted_count:
+            revoke_xp(user=request.user, source_type='habit', source_id=f"{habit.pk}_{today}")
         if hasattr(habit, '_prefetched_objects_cache'):
             habit._prefetched_objects_cache.pop('completions', None)
         return Response({

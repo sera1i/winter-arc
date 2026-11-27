@@ -4,6 +4,7 @@ from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
 from django.contrib import messages
 from django.http import JsonResponse
+from core.utils import safe_redirect_back
 
 from .models import Notification
 from .services import (
@@ -49,10 +50,7 @@ def mark_read(request, notification_id):
     if request.headers.get('x-requested-with') == 'XMLHttpRequest' or request.GET.get('format') == 'json' or 'application/json' in request.headers.get('Accept', ''):
         return JsonResponse({'success': success, 'unread_count': get_unread_count(request.user)})
     
-    next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-    if next_url:
-        return redirect(next_url)
-    return redirect('notifications:list')
+    return safe_redirect_back(request, 'notifications:list')
 
 
 @login_required
@@ -66,10 +64,7 @@ def mark_all_read(request):
         return JsonResponse({'success': True, 'updated': updated_count, 'unread_count': 0})
 
     messages.success(request, f"Marked {updated_count} notifications as read.")
-    next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-    if next_url:
-        return redirect(next_url)
-    return redirect('notifications:list')
+    return safe_redirect_back(request, 'notifications:list')
 
 
 @login_required

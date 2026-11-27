@@ -4,85 +4,65 @@
 {% block title %}Habits | Winter Arc{% endblock %}
 
 {% block content %}
-<div class="page-container pt-8 sm:pt-10">
+<div class="p-5 sm:p-8 lg:p-10 space-y-8">
 
-    <!-- Back Navigation -->
-    <div class="mb-6">
-        <a href="{% url 'dashboard' %}" class="wa-back-link" aria-label="Back to Dashboard">
-            <span aria-hidden="true">←</span>
-            <span>Back to Dashboard</span>
+    <!-- Header -->
+    <header class="dash-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 0ms;">
+        <div>
+            <h1 class="font-sans text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">Habits &amp; Streaks</h1>
+            <p class="text-sm text-slate-600 mt-1 tabular-nums">
+                <span data-sync="habits-total-count">{{ active_count }}</span> active ·
+                <span class="font-semibold text-emerald-700" data-sync="habits-today-completed">{{ completed_today_count }}</span> completed today
+            </p>
+        </div>
+        <a href="{% url 'habits:create' %}"
+           class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 active:scale-[0.97] transition-[background-color,transform] duration-150 self-start sm:self-auto">
+            + New Habit
         </a>
-    </div>
-
-    <!-- Master Habits Discipline Plaque -->
-    <section class="relative border border-steel/30 bg-surface-elevated/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 mb-8 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.5)] overflow-hidden" aria-labelledby="habits-title">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-crimson via-crimson-bright to-transparent"></div>
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-96 pointer-events-none select-none overflow-hidden opacity-25" aria-hidden="true">
-            <img src="{% static 'images/clean/habits_clean.webp' %}" 
-                 alt="" 
-                 class="w-full h-full object-cover object-center mask-radial"
-                 loading="eager"
-                 width="600"
-                 height="300">
-            <div class="absolute inset-0 bg-gradient-to-l from-transparent via-surface-elevated/50 to-surface-elevated"></div>
-        </div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2 max-w-xl">
-                <span class="font-mono text-xs uppercase tracking-[0.25em] text-crimson-light font-semibold">Discipline · Daily Rituals</span>
-                <h1 id="habits-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-bone leading-tight">Habits &amp; Streaks</h1>
-                <p class="font-serif italic text-base sm:text-lg text-ice/80">
-                    The daily rituals that build the season.
-                </p>
-                <div class="flex items-center gap-4 text-xs font-mono text-ice/60 pt-1">
-                    <span>Active: <strong class="text-bone font-normal" data-sync="habits-total-count">{{ active_count }}</strong></span>
-                    <span>·</span>
-                    <span>Completed Today: <strong class="text-crimson-light font-normal" data-sync="habits-today-completed">{{ completed_today_count }}</strong></span>
-                </div>
-            </div>
-            <a href="{% url 'habits:create' %}" class="btn-primary text-xs uppercase tracking-widest px-6 py-3 self-start sm:self-auto flex-shrink-0">
-                Create Habit
-            </a>
-        </div>
-    </section>
+    </header>
 
     {% if habit_data %}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="dash-reveal grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" style="--delay: 80ms;">
             {% for item in habit_data %}
-                <div class="wa-card flex flex-col justify-between">
-                    
+                <div class="p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-colors flex flex-col justify-between gap-5">
                     <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="badge-pending">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
                                 {{ item.habit.frequency }}
                             </span>
-                            <span class="font-mono text-xs {% if item.streak > 7 %}text-crimson{% else %}text-ice/70{% endif %} font-medium">
-                                Streak: {{ item.streak }}d
+                            <span class="text-xs font-semibold tabular-nums {% if item.streak > 7 %}text-emerald-700{% else %}text-slate-600{% endif %}">
+                                {{ item.streak }}d streak
                             </span>
                         </div>
 
-                        <h2 class="font-serif text-2xl text-bone hover:text-crimson-light transition-colors">
-                            <a href="{% url 'habits:detail' item.habit.pk %}">{{ item.habit.name }}</a>
+                        <h2 class="text-lg font-semibold text-slate-900">
+                            <a href="{% url 'habits:detail' item.habit.pk %}" class="hover:text-[#991B1B] transition-colors">
+                                {{ item.habit.name }}
+                            </a>
                         </h2>
 
                         {% if item.habit.description %}
-                            <p class="text-xs text-ice/70 line-clamp-2 leading-relaxed">
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                                 {{ item.habit.description }}
                             </p>
                         {% endif %}
                     </div>
 
-                    <div class="space-y-4 border-t border-steel/20 pt-4 mt-4">
-                        <div class="flex justify-between items-center text-xs font-mono text-ice/60">
-                            <span>Best: <strong class="text-bone font-normal">{{ item.habit.best_streak }}d</strong></span>
-                            <span>Target: <strong class="text-bone font-normal">{{ item.habit.target_count }}x</strong></span>
+                    <div class="space-y-4 pt-4 border-t border-slate-100">
+                        <div class="flex justify-between items-center text-xs text-slate-600 tabular-nums">
+                            <span>Best: <strong class="text-slate-900 font-semibold">{{ item.habit.best_streak }}d</strong></span>
+                            <span>Target: <strong class="text-slate-900 font-semibold">{{ item.habit.target_count }}x</strong></span>
                         </div>
 
-                        <div class="flex items-center justify-between pt-2">
+                        <div class="flex items-center justify-between gap-2">
                             {% if item.completed_today %}
                                 <form method="post" action="{% url 'habits:complete' item.habit.pk %}" class="inline">
                                     {% csrf_token %}
                                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                                    <button type="submit" class="wa-habit-btn wa-habit-btn-completed font-mono text-[10px] uppercase text-crimson-light hover:text-bone border border-crimson/50 hover:border-crimson px-3 py-1.5 bg-crimson/10 transition-colors" title="Click to undo completion" aria-label="Undo habit completion">
+                                    <button type="submit"
+                                            class="wa-habit-btn wa-habit-btn-completed px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 active:scale-95 transition-[background-color,transform] duration-150"
+                                            title="Click to undo completion"
+                                            aria-label="Undo habit completion">
                                         Done Today ✓
                                     </button>
                                 </form>
@@ -90,35 +70,29 @@
                                 <form method="post" action="{% url 'habits:complete' item.habit.pk %}" class="inline">
                                     {% csrf_token %}
                                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                                    <button type="submit" class="wa-habit-btn wa-habit-btn-pending btn-primary text-[11px] uppercase tracking-wider px-4 py-1.5">
+                                    <button type="submit"
+                                            class="wa-habit-btn wa-habit-btn-pending px-4 py-2 rounded-xl text-xs font-semibold bg-[#101114] text-white hover:bg-slate-800 active:scale-95 transition-[background-color,transform] duration-150">
                                         Mark done
                                     </button>
                                 </form>
                             {% endif %}
 
                             <div class="flex items-center gap-3">
-                                <a href="{% url 'habits:update' item.habit.pk %}" class="text-xs font-mono text-ice/70 hover:text-bone transition-colors">
-                                    Edit
-                                </a>
-                                <a href="{% url 'habits:archive' item.habit.pk %}" class="text-xs font-mono text-crimson-light/80 hover:text-crimson transition-colors">
-                                    Archive
-                                </a>
+                                <a href="{% url 'habits:update' item.habit.pk %}" class="text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors">Edit</a>
+                                <a href="{% url 'habits:archive' item.habit.pk %}" class="text-xs font-medium text-[#991B1B] hover:underline">Archive</a>
                             </div>
                         </div>
                     </div>
-
                 </div>
             {% endfor %}
         </div>
     {% else %}
-        <div class="wa-empty">
-            <h2 class="wa-empty-title">No habits established yet.</h2>
-            <p class="wa-empty-body">
-                Daily repetition holds back the winter. Establish your daily habits.
-            </p>
+        <div class="dash-reveal py-14 px-6 text-center rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3" style="--delay: 80ms;">
+            <h2 class="text-lg font-semibold text-slate-900">No habits yet</h2>
+            <p class="text-xs text-slate-600 max-w-sm mx-auto">Small daily rituals build lasting consistency. Create your first habit.</p>
             <div class="pt-2">
-                <a href="{% url 'habits:create' %}" class="btn-primary text-xs uppercase tracking-widest px-8 py-3 inline-flex">
-                    Create Habit
+                <a href="{% url 'habits:create' %}" class="inline-flex px-5 py-2.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+                    + Create Habit
                 </a>
             </div>
         </div>

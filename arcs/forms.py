@@ -1,4 +1,5 @@
 from django import forms
+from core.utils import validate_timezone_name
 from .models import Arc
 
 class ArcForm(forms.ModelForm):
@@ -10,6 +11,12 @@ class ArcForm(forms.ModelForm):
             'end_date': forms.DateInput(attrs={'type': 'date'}),
             'objective': forms.Textarea(attrs={'rows': 4}),
         }
+
+    def clean_timezone(self):
+        tz = (self.cleaned_data.get('timezone') or '').strip()
+        if tz and not validate_timezone_name(tz):
+            raise forms.ValidationError('Please enter a valid IANA timezone name (e.g., UTC or Asia/Kolkata).')
+        return tz or 'UTC'
 
     def clean(self):
         cleaned_data = super().clean()

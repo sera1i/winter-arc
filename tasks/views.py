@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
 from django.db.models import Count, Q
+from core.utils import safe_redirect_back
 from .models import Task
 from .forms import TaskForm
 
@@ -129,10 +130,7 @@ def task_complete(request, pk):
                 'message': 'Done. The frost gives way.',
                 'sync': sync_state,
             })
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
-        return redirect('tasks:detail', pk=pk)
+        return safe_redirect_back(request, 'tasks:detail', pk=pk)
     return redirect('tasks:detail', pk=pk)
 
 
@@ -169,10 +167,7 @@ def task_uncomplete(request, pk):
                 'message': f'"{task.title}" marked incomplete.',
                 'sync': sync_state,
             })
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
-        return redirect('tasks:detail', pk=pk)
+        return safe_redirect_back(request, 'tasks:detail', pk=pk)
     return redirect('tasks:detail', pk=pk)
 
 

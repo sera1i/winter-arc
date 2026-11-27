@@ -91,12 +91,14 @@
     <link href="{% static 'css/output.css' %}" rel="stylesheet">
     {% block extra_head %}{% endblock %}
 </head>
-<body class="bg-ink text-bone font-sans antialiased selection:bg-crimson selection:text-bone overflow-x-hidden relative">
-    <!-- Master Atmospheric Environmental Background with Cinematic 3D Depth -->
+<body class="bg-ink text-bone font-sans antialiased selection:bg-crimson selection:text-bone overflow-x-clip relative">
+    <!-- Atmospheric quiet mist backdrop -->
     <div class="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <div id="three-env-container" class="absolute inset-0 pointer-events-none z-[1]"></div>
-        <div class="absolute inset-0 env-bg-mist pointer-events-none z-[2]"></div>
+        <div class="absolute inset-0 env-bg-mist pointer-events-none opacity-40"></div>
     </div>
+
+    <!-- Foreground 3D-depth drifting snow & crimson embers -->
+    <canvas id="landing-atmosphere" class="fixed inset-0 z-30 w-full h-full pointer-events-none select-none" aria-hidden="true"></canvas>
 
     <div class="relative z-10 flex flex-col min-h-screen">
         {% include 'base/navbar.html' %}
@@ -107,51 +109,7 @@
     </div>
 
     {% block extra_scripts %}{% endblock %}
-    <script>
-    (function() {
-        var loaded = false;
-        function loadThreeEnvironment() {
-            if (loaded) return;
-            loaded = true;
-            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                return;
-            }
-            var s1 = document.createElement('script');
-            s1.src = "{% static 'js/vendor/three.min.js' %}";
-            s1.async = true;
-            s1.onload = function() {
-                var s2 = document.createElement('script');
-                s2.src = "{% static 'js/three_environment.js' %}";
-                s2.async = true;
-                document.body.appendChild(s2);
-            };
-            document.body.appendChild(s1);
-        }
-
-        function triggerLoad() {
-            if (loaded) return;
-            loadThreeEnvironment();
-        }
-
-        // Load on user interaction (scroll, touch, pointer)
-        window.addEventListener('scroll', triggerLoad, { passive: true, once: true });
-        window.addEventListener('touchstart', triggerLoad, { passive: true, once: true });
-        window.addEventListener('pointerdown', triggerLoad, { passive: true, once: true });
-        window.addEventListener('mousemove', triggerLoad, { passive: true, once: true });
-
-        // Non-blocking idle fallback after initial paint & interaction window
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(function() {
-                setTimeout(function() {
-                    if (!loaded) loadThreeEnvironment();
-                }, 2500);
-            }, { timeout: 6500 });
-        } else {
-            setTimeout(function() {
-                if (!loaded) loadThreeEnvironment();
-            }, 6500);
-        }
-    })();
-    </script>
+    <script src="{% static 'js/vendor/motion.js' %}" defer></script>
+    <script src="{% static 'js/motion.js' %}" defer></script>
 </body>
 </html>

@@ -4,116 +4,91 @@
 {% block title %}Tasks | Winter Arc{% endblock %}
 
 {% block content %}
-<div class="page-container pt-8 sm:pt-10">
+<div class="p-5 sm:p-8 lg:p-10 space-y-8">
 
-    <!-- Back Navigation -->
-    <div class="mb-6">
-        <a href="{% url 'dashboard' %}" class="wa-back-link" aria-label="Back to Dashboard">
-            <span aria-hidden="true">←</span>
-            <span>Back to Dashboard</span>
+    <!-- Header -->
+    <header class="dash-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 0ms;">
+        <div>
+            <h1 class="font-sans text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">Tasks</h1>
+            <p class="text-sm text-slate-600 mt-1">Check off daily actions to build momentum.</p>
+        </div>
+        <a href="{% url 'tasks:create' %}"
+           class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 active:scale-[0.97] transition-[background-color,transform] duration-150 self-start sm:self-auto">
+            + New Task
         </a>
-    </div>
-
-    <!-- Master Tactical Execution Plaque -->
-    <section class="relative border border-steel/30 bg-surface-elevated/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 mb-8 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.5)] overflow-hidden" aria-labelledby="tasks-title">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-crimson via-crimson-bright to-transparent"></div>
-        <div class="hidden md:block absolute right-0 top-0 bottom-0 w-96 pointer-events-none select-none overflow-hidden opacity-25" aria-hidden="true">
-            <img src="{% static 'images/clean/call_clean.webp' %}" 
-                 alt="" 
-                 class="w-full h-full object-cover object-center mask-radial"
-                 loading="eager"
-                 width="600"
-                 height="300">
-            <div class="absolute inset-0 bg-gradient-to-l from-transparent via-surface-elevated/50 to-surface-elevated"></div>
-        </div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="space-y-2 max-w-xl">
-                <span class="font-mono text-xs uppercase tracking-[0.25em] text-crimson-light font-semibold">Execution · Daily Action</span>
-                <h1 id="tasks-title" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-bone leading-tight">Tasks Queue</h1>
-                <p class="font-serif italic text-base sm:text-lg text-ice/80">
-                    The atomic actions that defeat the winter.
-                </p>
-            </div>
-            <a href="{% url 'tasks:create' %}" class="btn-primary text-xs uppercase tracking-widest px-6 py-3 self-start sm:self-auto flex-shrink-0">
-                Add Task
-            </a>
-        </div>
-    </section>
+    </header>
 
     <!-- Filter Tabs -->
-    <div class="flex items-center gap-2 border-b border-steel/20 pb-4 overflow-x-auto">
-        <a href="?status=" class="{% if not request.GET.status %}filter-tab-active{% else %}filter-tab{% endif %}">
+    <div class="dash-reveal flex items-center gap-2 border-b border-slate-200/80 pb-4 overflow-x-auto" style="--delay: 60ms;">
+        <a href="?status=" class="{% if not request.GET.status %}filter-tab-active{% else %}filter-tab{% endif %} whitespace-nowrap">
             All
         </a>
-        <a href="?status=PENDING" class="{% if request.GET.status == 'PENDING' %}filter-tab-active{% else %}filter-tab{% endif %}" data-sync="tasks-filter-pending">
+        <a href="?status=PENDING" class="{% if request.GET.status == 'PENDING' %}filter-tab-active{% else %}filter-tab{% endif %} whitespace-nowrap tabular-nums" data-sync="tasks-filter-pending">
             Pending ({{ pending_count }})
         </a>
-        <a href="?status=COMPLETED" class="{% if request.GET.status == 'COMPLETED' %}filter-tab-active{% else %}filter-tab{% endif %}" data-sync="tasks-filter-completed">
+        <a href="?status=COMPLETED" class="{% if request.GET.status == 'COMPLETED' %}filter-tab-active{% else %}filter-tab{% endif %} whitespace-nowrap tabular-nums" data-sync="tasks-filter-completed">
             Completed ({{ completed_count }})
         </a>
     </div>
 
     {% if tasks %}
-        <div class="space-y-2">
+        <div class="dash-reveal divide-y divide-slate-100 border border-slate-200/80 rounded-2xl bg-white overflow-hidden" style="--delay: 120ms;">
             {% for task in tasks %}
-                <div class="task-row flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3.5 sm:p-4">
-                    <div class="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                        <form method="post" action="{% if task.status == 'COMPLETED' %}{% url 'tasks:uncomplete' task.pk %}{% else %}{% url 'tasks:complete' task.pk %}{% endif %}" class="flex-shrink-0 mt-0.5 sm:mt-0">
+                <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors">
+                    <div class="flex items-start sm:items-center gap-4 min-w-0 flex-1">
+                        <form method="post" action="{% if task.status == 'COMPLETED' %}{% url 'tasks:uncomplete' task.pk %}{% else %}{% url 'tasks:complete' task.pk %}{% endif %}" class="flex-shrink-0">
                             {% csrf_token %}
                             <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                            <button type="submit" 
-                                    class="wa-checkbox-btn"
+                            <button type="submit"
+                                    class="wa-checkbox-btn w-10 h-10 rounded-full flex items-center justify-center active:scale-90 transition-[background-color,transform] duration-150 {% if task.status == 'COMPLETED' %}bg-emerald-600 text-white hover:bg-emerald-700{% elif task.priority == 1 %}bg-rose-600 text-white hover:bg-rose-700{% elif task.priority == 2 %}bg-sky-600 text-white hover:bg-sky-700{% else %}bg-slate-200 text-slate-800 hover:bg-slate-300{% endif %}"
                                     title="{% if task.status == 'COMPLETED' %}Mark pending{% else %}Mark complete{% endif %}"
                                     aria-label="Toggle task status: {{ task.title }}">
-                                <span class="wa-checkbox-indicator {% if task.status == 'COMPLETED' %}is-completed text-bone{% else %}text-transparent{% endif %}">✓</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
                             </button>
                         </form>
-                        
+
                         <div class="min-w-0 flex-1">
-                            <a href="{% url 'tasks:detail' task.pk %}" class="text-sm font-medium {% if task.status == 'COMPLETED' %}line-through text-ice/50{% else %}text-bone hover:text-crimson-light{% endif %} block break-words sm:truncate transition-colors">
+                            <a href="{% url 'tasks:detail' task.pk %}"
+                               class="text-sm font-semibold {% if task.status == 'COMPLETED' %}line-through text-slate-500{% else %}text-slate-900 hover:text-[#991B1B]{% endif %} block break-words sm:truncate transition-colors">
                                 {{ task.title }}
                             </a>
-                            <div class="flex items-center gap-2 sm:gap-3 text-[11px] font-mono text-ice/50 mt-0.5 flex-wrap">
+                            <div class="flex items-center gap-2 sm:gap-3 text-xs text-slate-600 mt-0.5 flex-wrap tabular-nums">
                                 {% if task.due_at %}
-                                    <span>Due: {{ task.due_at|date:"M j, Y g:i A" }}</span>
+                                    <span>Due {{ task.due_at|date:"M j, Y · g:i A" }}</span>
                                 {% endif %}
                                 {% if task.goal %}
-                                    <span class="break-words sm:truncate max-w-[180px] sm:max-w-none">· Goal: {{ task.goal.title }}</span>
+                                    <span class="truncate max-w-[200px] sm:max-w-none">· {{ task.goal.title }}</span>
                                 {% endif %}
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-steel/10">
+                    <div class="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 flex-shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                         {% if task.priority == 1 %}
-                            <span class="priority-high">High</span>
+                            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span>
                         {% elif task.priority == 2 %}
-                            <span class="priority-medium">Med</span>
+                            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">Medium</span>
                         {% else %}
-                            <span class="priority-low">Low</span>
+                            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">Low</span>
                         {% endif %}
 
                         <div class="flex items-center gap-3">
-                            <a href="{% url 'tasks:update' task.pk %}" class="text-xs font-mono text-ice/70 hover:text-bone transition-colors">
-                                Edit
-                            </a>
-                            <a href="{% url 'tasks:delete' task.pk %}" class="text-xs font-mono text-crimson-light/80 hover:text-crimson transition-colors">
-                                Delete
-                            </a>
+                            <a href="{% url 'tasks:update' task.pk %}" class="text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors">Edit</a>
+                            <a href="{% url 'tasks:delete' task.pk %}" class="text-xs font-medium text-[#991B1B] hover:underline">Delete</a>
                         </div>
                     </div>
                 </div>
             {% endfor %}
         </div>
     {% else %}
-        <div class="wa-empty">
-            <h2 class="wa-empty-title">A quiet watch. Add your first task.</h2>
-            <p class="wa-empty-body">
-                No tasks matching the selected filter. Keep your day structured and actionable.
-            </p>
+        <div class="dash-reveal py-14 px-6 text-center rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3" style="--delay: 120ms;">
+            <h2 class="text-lg font-semibold text-slate-900">No tasks found</h2>
+            <p class="text-xs text-slate-600 max-w-sm mx-auto">No tasks match the selected filter. Add a task to structure your day.</p>
             <div class="pt-2">
-                <a href="{% url 'tasks:create' %}" class="btn-primary text-xs uppercase tracking-widest px-8 py-3 inline-flex">
-                    Add Task
+                <a href="{% url 'tasks:create' %}" class="inline-flex px-5 py-2.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+                    + New Task
                 </a>
             </div>
         </div>

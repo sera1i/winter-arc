@@ -50,7 +50,7 @@ class JournalFeatureTestCase(TestCase):
         """Authenticated user sees empty state when no entries exist."""
         resp = self.client_a.get(reverse('journal:list'))
         self.assertEqual(resp.status_code, 200)
-        self.assertContains(resp, 'No journal entries yet.')
+        self.assertContains(resp, 'No journal entries yet')
 
     def test_create_journal_entry_awards_40_xp_and_logs_activity(self):
         """Creating an entry awards 40 XP and records a JOURNAL_ENTRY activity event."""

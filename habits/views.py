@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.http import JsonResponse
 from django.utils import timezone
 from zoneinfo import ZoneInfo
+from core.utils import safe_redirect_back
 from .models import Habit, HabitCompletion
 from .forms import HabitForm
 
@@ -156,10 +157,7 @@ def habit_complete(request, pk):
                 'sync': sync_state,
             })
 
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
-        return redirect('habits:detail', pk=pk)
+        return safe_redirect_back(request, 'habits:detail', pk=pk)
     return redirect('habits:detail', pk=pk)
 
 

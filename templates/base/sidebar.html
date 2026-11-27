@@ -1,0 +1,200 @@
+{% load static %}
+<!-- Mobile Top Bar (visible below lg) -->
+<header class="lg:hidden flex items-center justify-between px-4 py-3 bg-[#101114] text-white border-b border-white/10">
+    <div class="flex items-center gap-3">
+        <button id="sidebar-open-btn"
+                type="button"
+                class="p-2 -ml-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-crimson rounded-lg"
+                aria-label="Open navigation menu"
+                aria-controls="app-sidebar"
+                aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+        <a href="{% url 'dashboard' %}" class="flex items-center gap-2.5">
+            <span class="w-1 h-5 bg-crimson rounded-full"></span>
+            <span class="font-serif text-lg font-semibold tracking-wide text-white">Winter Arc</span>
+        </a>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+        <!-- Mobile Dark/Light Mode Toggle -->
+        <button type="button"
+                class="theme-toggle-btn min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center bg-white/5 hover:bg-white/15 text-zinc-200 hover:text-white rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-crimson"
+                aria-label="Switch theme"
+                title="Toggle Light / Dark mode">
+            <span class="theme-icon-light hidden items-center gap-1.5">
+                <svg class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </span>
+            <span class="theme-icon-dark hidden items-center gap-1.5">
+                <svg class="w-5 h-5 text-zinc-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+            </span>
+        </button>
+
+        <a href="{% url 'notifications:list' %}"
+           class="relative min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-300 hover:text-white rounded-lg"
+           aria-label="Notifications">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            {% if unread_notifications_count > 0 %}
+                <span class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-semibold flex items-center justify-center leading-none tabular-nums">
+                    {{ unread_notifications_count }}
+                </span>
+            {% endif %}
+        </a>
+    </div>
+</header>
+
+<!-- Mobile Backdrop -->
+<div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+<!-- Persistent Dark Left Sidebar -->
+<aside id="app-sidebar"
+       class="fixed inset-y-0 left-0 z-50 w-64 bg-[#101114] text-white flex flex-col justify-between px-6 py-7 transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:flex-shrink-0 transition-transform duration-200 ease-out overflow-y-auto"
+       aria-label="Sidebar navigation">
+
+    <div class="space-y-8">
+        <!-- User Profile Block -->
+        <div class="space-y-4">
+            <div class="flex items-start justify-between">
+                <a href="{% url 'notifications:list' %}" class="relative inline-block group" title="View notifications">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-zinc-700 to-zinc-800 border border-white/10 flex items-center justify-center text-xl font-serif font-semibold text-white overflow-hidden">
+                        {{ request.user.profile.display_name|default:request.user.username|slice:":1"|upper }}
+                    </div>
+                    {% if unread_notifications_count > 0 %}
+                        <span class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#DC2626] text-white text-xs font-semibold flex items-center justify-center border-2 border-[#101114] tabular-nums">
+                            {{ unread_notifications_count }}
+                        </span>
+                    {% endif %}
+                </a>
+                <button id="sidebar-close-btn"
+                        type="button"
+                        class="lg:hidden min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-400 hover:text-white rounded-lg"
+                        aria-label="Close navigation menu">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div>
+                <div class="text-xl font-sans font-semibold text-white tracking-tight truncate">
+                    {{ request.user.profile.display_name|default:request.user.username }}
+                </div>
+                <div class="text-xs text-zinc-400 truncate mt-0.5">
+                    {{ request.user.email|default:"90-Day Watch" }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="space-y-1" aria-label="Main navigation">
+            <a href="{% url 'dashboard' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.view_name == 'dashboard' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Dashboard</span>
+            </a>
+            <a href="{% url 'arcs:list' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'arcs' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Arcs</span>
+            </a>
+            <a href="{% url 'goals:list' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'goals' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Goals</span>
+            </a>
+            <a href="{% url 'tasks:list' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'tasks' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Tasks</span>
+            </a>
+            <a href="{% url 'habits:list' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'habits' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Habits</span>
+            </a>
+            <a href="{% url 'journal:list' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'journal' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Journal</span>
+            </a>
+            <a href="{% url 'analytics:index' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'analytics' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Analytics</span>
+            </a>
+            <a href="{% url 'focus:index' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'focus' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Focus Mode</span>
+            </a>
+            <a href="{% url 'notifications:list' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.app_name == 'notifications' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Notifications</span>
+                {% if unread_notifications_count > 0 %}
+                    <span class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#DC2626] text-white text-xs font-semibold flex items-center justify-center tabular-nums">
+                        {{ unread_notifications_count }}
+                    </span>
+                {% endif %}
+            </a>
+            <a href="{% url 'profile' %}"
+               class="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-colors {% if request.resolver_match.view_name == 'profile' %}text-white bg-white/10{% else %}text-zinc-400 hover:text-white hover:bg-white/5{% endif %}">
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Bottom Theme Toggle & Log Out -->
+    <div class="pt-5 mt-6 border-t border-white/10 space-y-3">
+        <button id="theme-toggle-btn"
+                type="button"
+                class="theme-toggle-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-zinc-200 transition-colors focus:outline-none focus:ring-2 focus:ring-crimson"
+                aria-label="Switch theme"
+                title="Toggle Light / Dark mode">
+            <span class="text-zinc-300">Appearance</span>
+            <span class="theme-icon-light hidden items-center gap-1.5 text-amber-300">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+                <span>Light</span>
+            </span>
+            <span class="theme-icon-dark hidden items-center gap-1.5 text-zinc-200">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+                <span>Dark</span>
+            </span>
+        </button>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-red-400 hover:bg-white/5 transition-colors">
+                Log out
+            </button>
+        </form>
+    </div>
+</aside>
+
+<script>
+(function() {
+    var sidebar = document.getElementById('app-sidebar');
+    var backdrop = document.getElementById('sidebar-backdrop');
+    var openBtn = document.getElementById('sidebar-open-btn');
+    var closeBtn = document.getElementById('sidebar-close-btn');
+    if (!sidebar) return;
+    function openMenu() {
+        sidebar.classList.remove('-translate-x-full');
+        if (backdrop) backdrop.classList.remove('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+        sidebar.classList.add('-translate-x-full');
+        if (backdrop) backdrop.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (openBtn) openBtn.addEventListener('click', openMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+    if (backdrop) backdrop.addEventListener('click', closeMenu);
+})();
+</script>

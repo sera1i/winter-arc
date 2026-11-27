@@ -34,8 +34,8 @@
         <!-- Season Identification -->
         <div class="border-b border-steel/20 pb-6 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-ice/50">Season Crucible</span>
-                <span class="badge-active font-mono text-[10px] uppercase tracking-wider">
+                <span class="font-mono text-xs tracking-wide text-ice/50">Season Crucible</span>
+                <span class="badge-active font-mono text-xs tracking-wide">
                     {{ duration_days }} Days Non-Negotiable
                 </span>
             </div>
@@ -71,7 +71,7 @@
                         {% for goal in draft.goals %}
                             <li class="text-xs text-bone/90 border-b border-steel/15 pb-1.5 last:border-b-0">
                                 <div class="font-medium font-sans">{{ goal.title }}</div>
-                                <div class="font-mono text-[10px] text-ice/40 uppercase">{{ goal.category }} · {{ goal.milestones|length }} Milestones</div>
+                                <div class="font-mono text-xs text-ice/40 uppercase">{{ goal.category }} · {{ goal.milestones|length }} Milestones</div>
                             </li>
                         {% endfor %}
                     </ul>
@@ -91,7 +91,7 @@
                         {% for habit in draft.habits %}
                             <li class="text-xs text-bone/90 border-b border-steel/15 pb-1.5 last:border-b-0 flex items-center justify-between">
                                 <span class="font-medium font-sans">{{ habit.name }}</span>
-                                <span class="font-mono text-[10px] text-crimson-light">{{ habit.target_label|default:"Daily" }}</span>
+                                <span class="font-mono text-xs text-crimson-light">{{ habit.target_label|default:"Daily" }}</span>
                             </li>
                         {% endfor %}
                     </ul>
@@ -116,11 +116,11 @@
         <form method="post" action="{% url 'arcs:preset_activate' preset.key %}" class="pt-4">
             {% csrf_token %}
             <button type="submit" id="signOathBtn" 
-                    class="btn-primary text-xs uppercase tracking-widest w-full py-4 text-center font-bold text-sm shadow-lg shadow-crimson/10 hover:shadow-crimson/20 transition-all">
+                    class="btn-primary text-xs tracking-wide w-full py-4 text-center font-bold text-sm transition-colors">
                 Sign the Oath & Activate Arc
             </button>
             <div class="text-center mt-3">
-                <a href="{% url 'arcs:preset_customize' preset.key %}" class="font-mono text-[11px] text-ice/50 hover:text-bone transition-colors underline underline-offset-2">
+                <a href="{% url 'arcs:preset_customize' preset.key %}" class="font-mono text-xs text-ice/50 hover:text-bone transition-colors underline underline-offset-2">
                     Cancel and modify rules
                 </a>
             </div>

@@ -86,7 +86,7 @@
 
 {% block content %}
 <header class="mb-10">
-    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs uppercase tracking-widest">
+    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs tracking-wide">
         <span>Blueprint Library</span>
     </div>
     <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone mb-6 leading-tight">
@@ -94,9 +94,9 @@
     </h1>
 
     <!-- Answer-First Box -->
-    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 shadow-lg relative overflow-hidden">
+    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 relative overflow-hidden">
         <div class="w-1 h-full bg-crimson absolute left-0 top-0"></div>
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 mb-2 font-semibold">Direct Answer</h2>
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 mb-2 font-semibold">Direct Answer</h2>
         <p class="text-base sm:text-lg text-bone leading-relaxed font-sans">
             <strong>Winter Arc templates are battle-tested starting blueprints</strong> designed to eliminate analysis paralysis when launching your 90-day season. Each blueprint provides pre-structured goals, milestones, tactical tasks, and daily non-negotiable habits. You can adopt them as-is or fully customize them before taking your oath.
         </p>
@@ -116,10 +116,10 @@
         <div class="p-6 sm:p-8 border border-steel/30 bg-surface/40 hover:border-steel/60 transition-colors space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
                 <div>
-                    <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Balanced Standard</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide block">Balanced Standard</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Classic Winter Arc</h2>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='classic' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 shrink-0 text-center">
+                <a href="{% url 'arcs:preset_review' key='classic' %}" class="btn-primary text-xs tracking-wide px-5 py-2.5 shrink-0 text-center">
                     Build This Arc
                 </a>
             </div>
@@ -128,7 +128,7 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Goals:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Goals:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Physical Conditioning (Strength 4x/week)</li>
                         <li>Intellectual Sharpness (Read 3 non-fiction books)</li>
@@ -136,7 +136,7 @@
                     </ul>
                 </div>
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Habits:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Habits:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Daily 45-minute movement or workout</li>
                         <li>Read 15 pages before screens</li>
@@ -151,10 +151,10 @@
         <div class="p-6 sm:p-8 border border-steel/30 bg-surface/40 hover:border-steel/60 transition-colors space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
                 <div>
-                    <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Academic Excellence</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide block">Academic Excellence</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Student Lock-In</h2>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='student' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 shrink-0 text-center">
+                <a href="{% url 'arcs:preset_review' key='student' %}" class="btn-primary text-xs tracking-wide px-5 py-2.5 shrink-0 text-center">
                     Build This Arc
                 </a>
             </div>
@@ -163,7 +163,7 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Goals:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Goals:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Term Academic Mastery (GPA target)</li>
                         <li>Coursework &amp; Project Completion</li>
@@ -171,7 +171,7 @@
                     </ul>
                 </div>
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Habits:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Habits:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Two 50-minute distraction-free study blocks</li>
                         <li>Daily Anki / Flashcard active recall</li>
@@ -185,10 +185,10 @@
         <div class="p-6 sm:p-8 border border-steel/30 bg-surface/40 hover:border-steel/60 transition-colors space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
                 <div>
-                    <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Physical Transformation</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide block">Physical Transformation</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Fitness Arc</h2>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='fitness' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 shrink-0 text-center">
+                <a href="{% url 'arcs:preset_review' key='fitness' %}" class="btn-primary text-xs tracking-wide px-5 py-2.5 shrink-0 text-center">
                     Build This Arc
                 </a>
             </div>
@@ -197,7 +197,7 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Goals:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Goals:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Strength Progression (Squat/Bench/Deadlift benchmark)</li>
                         <li>Conditioning (10,000 daily steps)</li>
@@ -205,7 +205,7 @@
                     </ul>
                 </div>
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Habits:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Habits:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Hit daily protein requirement (e.g. 150g)</li>
                         <li>Lift weights 4–5x weekly with logbook</li>
@@ -219,10 +219,10 @@
         <div class="p-6 sm:p-8 border border-steel/30 bg-surface/40 hover:border-steel/60 transition-colors space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
                 <div>
-                    <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Dopamine Detox &amp; Isolation</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide block">Dopamine Detox &amp; Isolation</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Monk Mode</h2>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='monk_mode' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 shrink-0 text-center">
+                <a href="{% url 'arcs:preset_review' key='monk_mode' %}" class="btn-primary text-xs tracking-wide px-5 py-2.5 shrink-0 text-center">
                     Build This Arc
                 </a>
             </div>
@@ -231,7 +231,7 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Goals:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Goals:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Dopamine Detoxification</li>
                         <li>Deep Work Output (Ship core project)</li>
@@ -239,7 +239,7 @@
                     </ul>
                 </div>
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Habits:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Habits:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Zero social media consumption</li>
                         <li>15 minutes silent unguided meditation</li>
@@ -253,10 +253,10 @@
         <div class="p-6 sm:p-8 border border-steel/30 bg-surface/40 hover:border-steel/60 transition-colors space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
                 <div>
-                    <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Balanced Self-Discipline</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide block">Balanced Self-Discipline</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Mind + Body</h2>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='mind_body' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 shrink-0 text-center">
+                <a href="{% url 'arcs:preset_review' key='mind_body' %}" class="btn-primary text-xs tracking-wide px-5 py-2.5 shrink-0 text-center">
                     Build This Arc
                 </a>
             </div>
@@ -265,7 +265,7 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Goals:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Goals:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Strengthen the Body (Endurance &amp; mobility)</li>
                         <li>Deep Work &amp; Intellect (Unbroken focus)</li>
@@ -273,7 +273,7 @@
                     </ul>
                 </div>
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Habits:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Habits:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>30 minutes intentional movement</li>
                         <li>20 minutes focused reading</li>
@@ -289,10 +289,10 @@
         <div class="p-6 sm:p-8 border border-steel/30 bg-surface/40 hover:border-steel/60 transition-colors space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
                 <div>
-                    <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Professional Sprint</span>
+                    <span class="font-mono text-xs text-crimson-light tracking-wide block">Professional Sprint</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Career Lock-In</h2>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='career' %}" class="btn-primary text-xs uppercase tracking-widest px-5 py-2.5 shrink-0 text-center">
+                <a href="{% url 'arcs:preset_review' key='career' %}" class="btn-primary text-xs tracking-wide px-5 py-2.5 shrink-0 text-center">
                     Build This Arc
                 </a>
             </div>
@@ -301,7 +301,7 @@
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Goals:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Goals:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>Ship Production Portfolio Project</li>
                         <li>Master Advanced Technical Competency</li>
@@ -309,7 +309,7 @@
                     </ul>
                 </div>
                 <div class="p-4 bg-ink/60 border border-steel/20">
-                    <span class="text-bone font-semibold uppercase tracking-wider block mb-2">Predefined Habits:</span>
+                    <span class="text-bone font-semibold tracking-wide block mb-2">Predefined Habits:</span>
                     <ul class="space-y-1.5 text-ice/75 list-disc list-inside">
                         <li>60–90 min dedicated coding/building sprint</li>
                         <li>30 minutes technical reading/architecture</li>
@@ -323,11 +323,11 @@
         <div class="p-6 sm:p-8 border border-dashed border-steel/40 bg-surface/20 hover:border-crimson/60 transition-colors space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <span class="font-mono text-xs text-steel uppercase tracking-wider block">Blank Canvas</span>
+                    <span class="font-mono text-xs text-steel tracking-wide block">Blank Canvas</span>
                     <h2 class="font-serif text-2xl font-bold text-bone">Custom Arc</h2>
                     <p class="text-sm text-ice/70 mt-1">Start completely from scratch with your own custom goals, milestones, tasks, and habit rules.</p>
                 </div>
-                <a href="{% url 'arcs:preset_review' key='custom' %}" class="px-5 py-2.5 border border-steel/40 text-bone hover:border-steel text-xs font-mono uppercase tracking-wider text-center shrink-0">
+                <a href="{% url 'arcs:preset_review' key='custom' %}" class="px-5 py-2.5 border border-steel/40 text-bone hover:border-steel text-xs font-mono tracking-wide text-center shrink-0">
                     Start Custom Arc
                 </a>
             </div>
@@ -361,7 +361,7 @@
 
     <!-- Cluster Links -->
     <section class="pt-8 border-t border-steel/25">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 font-semibold mb-4">Explore Specific Audiences</h2>
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 font-semibold mb-4">Explore Specific Audiences</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-mono">
             <a href="{% url 'winter_arc_for_students' %}" class="p-3 border border-steel/20 hover:border-crimson/50 text-bone hover:text-crimson-light transition-colors block">→ Student Protocol</a>
             <a href="{% url 'winter_arc_for_fitness' %}" class="p-3 border border-steel/20 hover:border-crimson/50 text-bone hover:text-crimson-light transition-colors block">→ Fitness Protocol</a>

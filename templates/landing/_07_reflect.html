@@ -7,8 +7,8 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-            <!-- Clean kneeling knight image from useful source (no baked-in Canva text) -->
-            <div class="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] overflow-hidden border border-dawn/60 shadow-xl order-2 lg:order-1 rounded-sm bg-ink">
+            <!-- Clean kneeling knight image blended into bone (#F4F1EC) background -->
+            <div class="relative aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] overflow-hidden order-2 lg:order-1 bg-bone">
                 <picture>
                     <source media="(max-width: 767px)" srcset="{% static 'images/clean/reflect_clean_mobile.webp' %}">
                     <img src="{% static 'images/clean/reflect_clean.webp' %}"
@@ -17,19 +17,20 @@
                          height="941"
                          loading="lazy"
                          decoding="async"
-                         class="w-full h-full object-cover object-center">
+                         data-parallax="0.08"
+                         class="w-full h-full object-cover object-center"
+                         style="mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);">
                 </picture>
-                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to top, rgba(244,241,236,0.3) 0%, transparent 50%);"></div>
             </div>
 
             <!-- Master Copy & Quote -->
             <div class="space-y-8 order-1 lg:order-2">
                 <div>
-                    <span class="font-mono text-[11px] uppercase tracking-[0.35em] text-crimson font-bold block mb-4">
+                    <span class="font-mono text-xs tracking-wide text-crimson font-medium block mb-4">
                         V · Rest &amp; Reflect
                     </span>
                     <h2 id="reflect-heading" class="font-serif text-4xl sm:text-5xl lg:text-6xl text-ink leading-tight mb-6">
-                        Even the watch<br>rests by the fire.
+                        Even the watch<br>rests by the fire
                     </h2>
                 </div>
 
@@ -38,23 +39,23 @@
                 </p>
 
                 <blockquote class="border-l-2 border-l-crimson pl-6 space-y-2">
-                    <p class="font-serif text-2xl text-ink leading-snug italic">
+                    <p class="font-serif text-2xl text-ink leading-snug">
                         "A mind needs books as a sword needs a whetstone."
                     </p>
-                    <footer class="font-mono text-xs text-ink/70 uppercase tracking-widest">— Tyrion Lannister</footer>
+                    <footer class="font-mono text-xs text-ink/70 tracking-wide">— Tyrion Lannister</footer>
                 </blockquote>
 
                 <div class="space-y-3 pt-4 border-t border-dawn/60">
                     <div class="flex items-start gap-3">
-                        <span class="text-crimson font-bold text-sm">✓</span>
+                        <svg class="w-4 h-4 text-crimson flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <p class="font-sans text-sm text-ink/75"><strong class="font-medium text-ink">Written by firelight:</strong> Kept strictly private on your encrypted watch.</p>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-crimson font-bold text-sm">✓</span>
+                        <svg class="w-4 h-4 text-crimson flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <p class="font-sans text-sm text-ink/75"><strong class="font-medium text-ink">Zero tracking:</strong> No analytics pixels, no third-party telemetry, no surveillance.</p>
                     </div>
                     <div class="flex items-start gap-3">
-                        <span class="text-crimson font-bold text-sm">✓</span>
+                        <svg class="w-4 h-4 text-crimson flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         <p class="font-sans text-sm text-ink/75"><strong class="font-medium text-ink">Honest audit:</strong> Review what was done, rest without guilt, rise prepared.</p>
                     </div>
                 </div>

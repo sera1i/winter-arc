@@ -1,15 +1,31 @@
 {% extends "landing.html" %}
 
 {% block content %}
-<div class="w-full overflow-x-hidden">
-    {% include 'landing/_01_loader.html' %}
-    {% include 'landing/_02_hero.html' %}
-    {% include 'landing/_03_call.html' %}
-    {% include 'landing/_04_oath.html' %}
-    {% include 'landing/_05_today.html' %}
-    {% include 'landing/_06_habits.html' %}
-    {% include 'landing/_07_reflect.html' %}
-    {% include 'landing/_08_progress.html' %}
-    {% include 'landing/_09_final_cta.html' %}
+{% include 'landing/_01_loader.html' %}
+
+<!-- Fixed-Frame 3D Scrollytelling Stage -->
+<div id="wa-scrolly-track" class="relative w-full">
+    <div id="wa-scrolly-viewport" class="sticky top-0 h-screen w-full overflow-hidden">
+        <div class="wa-scene is-active" data-scene="0" data-anchor="hero">{% include 'landing/_02_hero.html' %}</div>
+        <div class="wa-scene" data-scene="1" data-anchor="how-it-works">{% include 'landing/_03_call.html' %}</div>
+        <div class="wa-scene" data-scene="2" data-anchor="features">{% include 'landing/_04_oath.html' %}</div>
+        <div class="wa-scene" data-scene="3" data-anchor="today-preview">{% include 'landing/_05_today.html' %}</div>
+        <div class="wa-scene" data-scene="4" data-anchor="habits-preview">{% include 'landing/_06_habits.html' %}</div>
+        <div class="wa-scene" data-scene="5" data-anchor="privacy">{% include 'landing/_07_reflect.html' %}</div>
+        <div class="wa-scene" data-scene="6" data-anchor="progress-preview">{% include 'landing/_08_progress.html' %}</div>
+        <div class="wa-scene" data-scene="7" data-anchor="begin">{% include 'landing/_09_final_cta.html' %}</div>
+    </div>
 </div>
+
+<!-- Right-edge Chapter Dots -->
+<nav id="wa-scene-dots" class="hidden md:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col gap-3" aria-label="Story chapters">
+    <button type="button" class="wa-dot is-active" data-goto="0" aria-label="Chapter 1: Hero"></button>
+    <button type="button" class="wa-dot" data-goto="1" aria-label="Chapter 2: How it works"></button>
+    <button type="button" class="wa-dot" data-goto="2" aria-label="Chapter 3: Four movements"></button>
+    <button type="button" class="wa-dot" data-goto="3" aria-label="Chapter 4: Command center"></button>
+    <button type="button" class="wa-dot" data-goto="4" aria-label="Chapter 5: Habits"></button>
+    <button type="button" class="wa-dot" data-goto="5" aria-label="Chapter 6: Reflect"></button>
+    <button type="button" class="wa-dot" data-goto="6" aria-label="Chapter 7: Ranks"></button>
+    <button type="button" class="wa-dot" data-goto="7" aria-label="Chapter 8: Begin"></button>
+</nav>
 {% endblock %}

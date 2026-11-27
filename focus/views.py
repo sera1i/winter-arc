@@ -1,7 +1,9 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from django.urls import reverse
 
 
+@login_required
 def focus_view(request):
     """
     Renders standalone Focus Mode experience with safe return_url state restoration.

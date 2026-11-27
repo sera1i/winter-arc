@@ -50,17 +50,17 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs text-ice/80 pt-4 border-t border-steel/20">
             <div>
-                <span class="text-steel block uppercase tracking-wider mb-1">Priority</span>
+                <span class="text-steel block tracking-wide mb-1">Priority</span>
                 <span class="text-bone font-medium">
                     {% if task.priority == 1 %}High (P1){% elif task.priority == 2 %}Medium (P2){% else %}Low (P3){% endif %}
                 </span>
             </div>
             <div>
-                <span class="text-steel block uppercase tracking-wider mb-1">Due Date</span>
+                <span class="text-steel block tracking-wide mb-1">Due Date</span>
                 <span class="text-bone">{{ task.due_at|date:"M j, Y g:i A"|default:"None set" }}</span>
             </div>
             <div>
-                <span class="text-steel block uppercase tracking-wider mb-1">Associated Goal</span>
+                <span class="text-steel block tracking-wide mb-1">Associated Goal</span>
                 <span class="text-bone truncate block">{{ task.goal.title|default:"Independent task" }}</span>
             </div>
         </div>
@@ -70,11 +70,11 @@
                 <form method="post" action="{% if task.status == 'COMPLETED' %}{% url 'tasks:uncomplete' task.pk %}{% else %}{% url 'tasks:complete' task.pk %}{% endif %}" class="inline">
                     {% csrf_token %}
                     <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                    <button type="submit" class="btn-primary text-xs uppercase tracking-widest px-6 py-2.5">
+                    <button type="submit" class="btn-primary text-xs tracking-wide px-6 py-2.5">
                         {% if task.status == 'COMPLETED' %}Mark Pending{% else %}Mark Complete{% endif %}
                     </button>
                 </form>
-                <a href="{% url 'tasks:update' task.pk %}" class="btn-secondary text-xs uppercase tracking-widest px-4 py-2.5">
+                <a href="{% url 'tasks:update' task.pk %}" class="btn-secondary text-xs tracking-wide px-4 py-2.5">
                     Edit
                 </a>
             </div>

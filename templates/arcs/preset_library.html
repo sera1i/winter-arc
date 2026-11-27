@@ -23,7 +23,7 @@
             </p>
         </div>
         <div class="pt-2 sm:pt-0">
-            <a href="{% url 'arcs:create' %}" class="btn-secondary text-xs uppercase tracking-widest px-4 py-3 inline-flex items-center gap-2">
+            <a href="{% url 'arcs:create' %}" class="btn-secondary text-xs tracking-wide px-4 py-3 inline-flex items-center gap-2">
                 <span>Manual Arc</span>
                 <span class="text-steel/50">· Blank</span>
             </a>
@@ -36,15 +36,15 @@
             <div class="{% if preset.key == 'classic' %}wa-card-primary{% else %}wa-card{% endif %} flex flex-col justify-between group">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[10px] uppercase tracking-widest text-ice/50">
+                        <span class="font-mono text-xs tracking-wide text-ice/50">
                             {{ preset.tagline }}
                         </span>
                         {% if preset.key == 'classic' %}
-                            <span class="badge-primary font-bold text-[10px]">
+                            <span class="badge-primary font-bold text-xs">
                                 Recommended
                             </span>
                         {% elif preset.key == 'custom' %}
-                            <span class="badge-pending text-[10px]">
+                            <span class="badge-pending text-xs">
                                 Blank Slate
                             </span>
                         {% endif %}
@@ -62,15 +62,15 @@
                     <!-- Blueprint Metrics Summary -->
                     <div class="wa-card-inset grid grid-cols-3 gap-2 text-center py-2.5 px-3">
                         <div>
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40 block">Habits</span>
+                            <span class="font-mono text-xs tracking-wide text-ice/40 block">Habits</span>
                             <span class="font-serif text-base text-bone font-medium">{{ preset.habit_count }}</span>
                         </div>
                         <div class="border-x border-steel/20">
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40 block">Goals</span>
+                            <span class="font-mono text-xs tracking-wide text-ice/40 block">Goals</span>
                             <span class="font-serif text-base text-bone font-medium">{{ preset.goal_count }}</span>
                         </div>
                         <div>
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40 block">Duration</span>
+                            <span class="font-mono text-xs tracking-wide text-ice/40 block">Duration</span>
                             <span class="font-serif text-base text-bone font-medium">{{ preset.recommended_duration_days }}d</span>
                         </div>
                     </div>
@@ -79,7 +79,7 @@
                 <!-- CTA -->
                 <div class="pt-5 border-t border-steel/20 mt-5">
                     <a href="{% url 'arcs:preset_review' preset.key %}" 
-                       class="btn-primary text-xs uppercase tracking-widest w-full text-center py-3 block"
+                       class="btn-primary text-xs tracking-wide w-full text-center py-3 block"
                        aria-label="Select {{ preset.name }} Blueprint">
                         Select Blueprint →
                     </a>
@@ -96,7 +96,7 @@
                 There is no single official Winter Arc rulebook. You can edit, remove, or add any goal, task, or habit in the customization step before swearing The Oath.
             </p>
         </div>
-        <a href="{% url 'arcs:list' %}" class="btn-ghost text-xs uppercase tracking-wider whitespace-nowrap">
+        <a href="{% url 'arcs:list' %}" class="btn-ghost text-xs tracking-wide whitespace-nowrap">
             View existing Arcs →
         </a>
     </div>

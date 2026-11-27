@@ -263,7 +263,7 @@ class ThemeSystemTests(TestCase):
         content = response.content.decode('utf-8')
         self.assertIn('id="wa-loader"', content)
         self.assertIn('Winter is coming', content)
-        self.assertIn('Lighting the beacons...', content)
+        self.assertIn('Initializing 90-day protocol', content)
         self.assertIn('loader_clean', content)
 
     def test_authenticated_pages_receive_theme_and_toggle(self):
@@ -298,7 +298,7 @@ class ThemeSystemTests(TestCase):
         self.assertIn('focus:ring-crimson', content)
         self.assertIn('theme-icon-light', content)
         self.assertIn('theme-icon-dark', content)
-        self.assertIn('theme-label-text', content)
+        self.assertIn('Appearance', content)
 
 
 class BackNavigationAndContrastTests(TestCase):
@@ -370,7 +370,6 @@ class BackNavigationAndContrastTests(TestCase):
             ('/journal/new/', '/journal/', 'Back to Journal'),
             (f'/journal/{self.entry.pk}/edit/', f'/journal/{self.entry.pk}/', 'Back to Entry'),
             (f'/journal/{self.entry.pk}/delete/', f'/journal/{self.entry.pk}/', 'Back to Entry'),
-            ('/accounts/profile/', '/accounts/dashboard/', 'Back to Dashboard'),
             ('/notifications/preferences/', '/notifications/', 'Back to Notifications'),
         ]
 

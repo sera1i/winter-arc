@@ -76,6 +76,7 @@ class RobotsSecurityHeaderMiddleware:
         '/habits/',
         '/journal/',
         '/analytics/',
+        '/focus/',
         '/notifications/',
         '/api/',
         '/admin/',
@@ -91,5 +92,19 @@ class RobotsSecurityHeaderMiddleware:
         path = request.path_info
         if any(path.startswith(prefix) for prefix in self.PRIVATE_PREFIXES) or response.status_code >= 400:
             response['X-Robots-Tag'] = 'noindex, nofollow'
+
+        if 'Content-Security-Policy' not in response:
+            response['Content-Security-Policy'] = (
+                "default-src 'self'; "
+                "script-src 'self' 'unsafe-inline'; "
+                "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+                "font-src 'self' https://fonts.gstatic.com data:; "
+                "img-src 'self' data: blob:; "
+                "connect-src 'self'; "
+                "object-src 'none'; "
+                "base-uri 'self'; "
+                "form-action 'self'; "
+                "frame-ancestors 'none'"
+            )
 
         return response

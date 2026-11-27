@@ -4,6 +4,7 @@ from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import JsonResponse
+from core.utils import safe_redirect_back
 import json
 
 from .models import Arc
@@ -94,9 +95,7 @@ def arc_make_primary(request, pk):
         messages.success(request, f'"{arc.name}" is now your primary Arc.')
         if request.headers.get('x-requested-with') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
             return JsonResponse({'success': True, 'arc_id': arc.pk, 'is_primary': True, 'status': arc.status})
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
+        return safe_redirect_back(request, 'arcs:detail', pk=arc.pk)
     return redirect('arcs:detail', pk=arc.pk)
 
 
@@ -109,9 +108,7 @@ def arc_pause(request, pk):
         messages.success(request, f'Winter Arc "{arc.name}" paused.')
         if request.headers.get('x-requested-with') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
             return JsonResponse({'success': True, 'arc_id': arc.pk, 'status': arc.status})
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
+        return safe_redirect_back(request, 'arcs:detail', pk=arc.pk)
     return redirect('arcs:detail', pk=arc.pk)
 
 
@@ -124,9 +121,7 @@ def arc_resume(request, pk):
         messages.success(request, f'Winter Arc "{arc.name}" resumed.')
         if request.headers.get('x-requested-with') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
             return JsonResponse({'success': True, 'arc_id': arc.pk, 'status': arc.status})
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
+        return safe_redirect_back(request, 'arcs:detail', pk=arc.pk)
     return redirect('arcs:detail', pk=arc.pk)
 
 
@@ -159,9 +154,7 @@ def arc_complete(request, pk):
         messages.success(request, f'Winter Arc "{arc.name}" marked as completed. Well done.')
         if request.headers.get('x-requested-with') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
             return JsonResponse({'success': True, 'arc_id': arc.pk, 'status': arc.status})
-        next_url = request.POST.get('next') or request.META.get('HTTP_REFERER')
-        if next_url:
-            return redirect(next_url)
+        return safe_redirect_back(request, 'arcs:detail', pk=arc.pk)
     return redirect('arcs:detail', pk=arc.pk)
 
 

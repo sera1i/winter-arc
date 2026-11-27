@@ -15,8 +15,8 @@
                 <!-- Brand Eyebrow -->
                 <div class="space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-1 h-6 bg-crimson shadow-[0_0_8px_rgba(179,21,27,0.6)]"></span>
-                        <span class="font-mono text-xs uppercase tracking-[0.25em] text-crimson-light font-semibold">The Fortress Gate</span>
+                        <span class="w-1 h-6 bg-crimson"></span>
+                        <span class="font-mono text-xs tracking-wide text-crimson-light font-semibold">The Fortress Gate</span>
                     </div>
                     <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-bone tracking-tight leading-[1.15]">
                         Return to your Arc.
@@ -45,10 +45,10 @@
                     
                     <div class="p-4 bg-ink/90 border-t border-steel/20 flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-crimson animate-pulse"></span>
-                            <span class="font-mono text-[11px] uppercase tracking-widest text-ice/70">Crucible Active</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+                            <span class="font-mono text-xs tracking-wide text-ice/70">Crucible Active</span>
                         </div>
-                        <span class="font-mono text-[11px] text-ice/50">Day 1 to Day 90</span>
+                        <span class="font-mono text-xs text-ice/50">Day 1 to Day 90</span>
                     </div>
                 </div>
 
@@ -60,12 +60,12 @@
 
             <!-- Zone 2: The Portal / Form Citadel Slab -->
             <div class="lg:col-span-6">
-                <div class="wa-form-card relative border border-steel/40 bg-ink/90 backdrop-blur-xl p-6 sm:p-8 md:p-10 space-y-6 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)]">
+                <div class="wa-form-card relative border border-steel/40 bg-ink/90 p-6 sm:p-8 md:p-10 space-y-6 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.6)]">
                     <!-- Subtle top metallic line -->
                     <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-crimson via-crimson-bright to-transparent"></div>
 
                     <div class="border-b border-steel/20 pb-4">
-                        <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-ice/60 block">Authentication Portal</span>
+                        <span class="font-mono text-xs tracking-wide text-ice/60 block">Authentication Portal</span>
                         <h2 class="font-serif text-2xl text-bone mt-1">Warrior Credentials</h2>
                     </div>
 
@@ -85,7 +85,7 @@
                         <div class="space-y-1.5">
                             <label for="{{ form.username.id_for_label }}" class="wa-label flex items-center justify-between">
                                 <span>Username</span>
-                                <span class="font-mono text-[9px] text-ice/40 tracking-wider">REQUIRED</span>
+                                <span class="font-mono text-xs text-ice/40 tracking-wider">REQUIRED</span>
                             </label>
                             {{ form.username|add_class:"wa-input" }}
                             {% if form.username.errors %}
@@ -97,7 +97,7 @@
                         <div class="space-y-1.5">
                             <label for="{{ form.password.id_for_label }}" class="wa-label flex items-center justify-between">
                                 <span>Password</span>
-                                <span class="font-mono text-[9px] text-ice/40 tracking-wider">SECRET</span>
+                                <span class="font-mono text-xs text-ice/40 tracking-wider">SECRET</span>
                             </label>
                             <div class="relative">
                                 {{ form.password|add_class:"wa-input pr-11" }}
@@ -130,12 +130,12 @@
                             <a href="{% url 'password_reset' %}" class="text-ice/70 hover:text-bone transition-colors underline underline-offset-2">
                                 Forgot password?
                             </a>
-                            <a href="{% url 'register' %}" class="text-crimson-light hover:text-crimson-bright font-mono uppercase tracking-wider transition-colors">
+                            <a href="{% url 'register' %}" class="text-crimson-light hover:text-crimson-bright font-mono tracking-wide transition-colors">
                                 Create account →
                             </a>
                         </div>
 
-                        <button type="submit" id="login-submit-btn" class="btn-primary w-full text-sm uppercase tracking-widest py-3.5 shadow-[0_4px_16px_rgba(179,21,27,0.35)]">
+                        <button type="submit" id="login-submit-btn" class="btn-primary w-full text-sm tracking-wide py-3.5 shadow-[0_4px_16px_rgba(179,21,27,0.35)]">
                             Enter the Citadel
                         </button>
                     </form>

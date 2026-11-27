@@ -45,9 +45,9 @@ render_external_hostname = env('RENDER_EXTERNAL_HOSTNAME', default=None)
 
 ALLOWED_HOSTS = env.list(
     'ALLOWED_HOSTS',
-    default=['127.0.0.1', 'localhost', 'arcinwinter.up.railway.app', '.up.railway.app', '.railway.app', '.onrender.com']
+    default=['127.0.0.1', 'localhost', 'arcinwinter.up.railway.app']
 )
-for default_host in ['testserver', 'healthcheck.railway.app', 'arcinwinter.up.railway.app', '.up.railway.app', '.railway.app', '.onrender.com']:
+for default_host in ['testserver', 'healthcheck.railway.app', 'arcinwinter.up.railway.app']:
     if default_host not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(default_host)
 
@@ -251,9 +251,9 @@ CORS_ALLOWED_ORIGINS = env.list(
 )
 CSRF_TRUSTED_ORIGINS = env.list(
     'CSRF_TRUSTED_ORIGINS',
-    default=['http://localhost:8000', 'http://127.0.0.1:8000', 'https://*.up.railway.app', 'https://arcinwinter.up.railway.app', 'https://*.onrender.com']
+    default=['http://localhost:8000', 'http://127.0.0.1:8000', 'https://arcinwinter.up.railway.app']
 )
-for default_csrf in ['https://*.up.railway.app', 'https://arcinwinter.up.railway.app', 'https://*.onrender.com']:
+for default_csrf in ['https://arcinwinter.up.railway.app']:
     if default_csrf not in CSRF_TRUSTED_ORIGINS:
         CSRF_TRUSTED_ORIGINS.append(default_csrf)
 
@@ -269,7 +269,6 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.TokenAuthentication',
         'rest_framework.authentication.SessionAuthentication',
-        'rest_framework.authentication.BasicAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',

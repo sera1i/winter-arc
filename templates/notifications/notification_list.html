@@ -3,122 +3,100 @@
 {% block title %}Notifications | Winter Arc{% endblock %}
 
 {% block content %}
-<div class="page-container pt-8 sm:pt-10">
+<div class="p-5 sm:p-8 lg:p-10 space-y-8">
 
-    <!-- Back Navigation -->
-    <div class="mb-6">
-        <a href="{% url 'dashboard' %}" class="wa-back-link" aria-label="Back to Dashboard">
-            <span aria-hidden="true">←</span>
-            <span>Back to Dashboard</span>
-        </a>
-    </div>
-
-    <div class="page-header">
+    <!-- Header -->
+    <header class="dash-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 0ms;">
         <div>
-            <span class="page-eyebrow">Dispatches</span>
-            <h1 class="page-title">Notifications</h1>
-            <p class="page-subtitle">
-                System signals, deadlines, habit reminders, and rank advancements.
-            </p>
+            <h1 class="font-sans text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">Notifications</h1>
+            <p class="text-sm text-slate-600 mt-1">Deadlines, habit reminders, and rank updates.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <a href="{% url 'notifications:preferences' %}" class="btn-ghost text-xs uppercase tracking-widest px-4 py-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a href="{% url 'notifications:preferences' %}"
+               class="inline-flex items-center px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-colors">
                 Preferences
             </a>
             {% if unread_count > 0 %}
                 <form method="post" action="{% url 'notifications:mark_all_read' %}">
                     {% csrf_token %}
-                    <button type="submit" class="btn-primary text-xs uppercase tracking-widest px-4 py-2.5">
-                        Mark All As Read
+                    <button type="submit"
+                            class="inline-flex items-center px-4 py-2.5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 transition-colors">
+                        Mark All Read
                     </button>
                 </form>
             {% endif %}
         </div>
-    </div>
+    </header>
 
     <!-- Filter Tabs -->
-    <div class="flex items-center gap-4 border-b border-steel/20 pb-4 mb-6">
-        <a href="{% url 'notifications:list' %}" 
-           class="font-mono text-xs uppercase tracking-wider pb-1 transition-colors {% if filter_type != 'unread' %}text-bone border-b-2 border-crimson font-medium{% else %}text-ice/60 hover:text-bone{% endif %}">
-            All Dispatches
+    <div class="dash-reveal flex items-center gap-2 border-b border-slate-200/80 pb-4" style="--delay: 60ms;">
+        <a href="{% url 'notifications:list' %}"
+           class="{% if filter_type != 'unread' %}filter-tab-active{% else %}filter-tab{% endif %}">
+            All
         </a>
-        <a href="{% url 'notifications:list' %}?filter=unread" 
-           class="font-mono text-xs uppercase tracking-wider pb-1 transition-colors flex items-center gap-1.5 {% if filter_type == 'unread' %}text-bone border-b-2 border-crimson font-medium{% else %}text-ice/60 hover:text-bone{% endif %}">
-            Unread
+        <a href="{% url 'notifications:list' %}?filter=unread"
+           class="{% if filter_type == 'unread' %}filter-tab-active{% else %}filter-tab{% endif %} inline-flex items-center gap-2">
+            <span>Unread</span>
             {% if unread_count > 0 %}
-                <span class="px-1.5 py-0.2 bg-crimson text-bone text-[10px] rounded-none font-bold">
+                <span class="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-xs font-semibold leading-none tabular-nums">
                     {{ unread_count }}
                 </span>
             {% endif %}
         </a>
     </div>
 
-    <!-- Notification Feed -->
     {% if page_obj %}
-        <div class="space-y-3">
+        <div class="dash-reveal space-y-3" style="--delay: 120ms;">
             {% for n in page_obj %}
-                <div class="wa-card transition-all {% if not n.is_read %}border-l-4 border-l-crimson bg-steel/10{% else %}opacity-75{% endif %} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1 sm:max-w-3xl">
-                        <div class="flex items-center gap-3">
-                            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border {% if n.notification_type == 'TASK_OVERDUE' or n.notification_type == 'ARC_DEADLINE' %}border-crimson/50 text-crimson-light bg-crimson/10{% elif n.notification_type == 'RANK_ACHIEVED' or n.notification_type == 'ACHIEVEMENT_UNLOCKED' %}border-amber-500/50 text-amber-300 bg-amber-500/10{% else %}border-steel/40 text-ice/70 bg-steel/20{% endif %}">
+                <div class="p-4 sm:p-5 rounded-2xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 {% if not n.is_read %}bg-white border-l-4 border-l-[#DC2626] border-slate-200{% else %}bg-slate-50/70 border-slate-200/70 opacity-80{% endif %}">
+                    <div class="space-y-1.5 min-w-0 flex-1">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
                                 {{ n.get_notification_type_display }}
                             </span>
-                            <span class="font-mono text-[11px] text-ice/50">
+                            <span class="text-xs text-slate-600 tabular-nums">
                                 {{ n.created_at|date:"M d, H:i" }}
                             </span>
-                            {% if not n.is_read %}
-                                <span class="w-1.5 h-1.5 rounded-full bg-crimson inline-block" title="Unread"></span>
-                            {% endif %}
                         </div>
-
-                        <h2 class="font-serif text-lg text-bone font-medium">
-                            {{ n.title }}
-                        </h2>
-
-                        <p class="text-sm text-ice/80 leading-relaxed font-sans">
-                            {{ n.message }}
-                        </p>
+                        <h2 class="text-base font-semibold text-slate-900">{{ n.title }}</h2>
+                        <p class="text-sm text-slate-700 leading-relaxed">{{ n.message }}</p>
                     </div>
 
-                    <div class="shrink-0 flex items-center gap-3 self-end sm:self-center">
+                    <div class="flex-shrink-0 self-end sm:self-center">
                         {% if not n.is_read %}
                             <form method="post" action="{% url 'notifications:mark_read' n.pk %}">
                                 {% csrf_token %}
-                                <button type="submit" 
-                                        class="font-mono text-[11px] uppercase tracking-wider text-ice/70 hover:text-bone border border-steel/30 hover:border-steel px-3 py-1.5 transition-colors"
+                                <button type="submit"
+                                        class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-semibold hover:bg-slate-50 transition-colors"
                                         aria-label="Mark notification as read">
                                     Mark Read
                                 </button>
                             </form>
                         {% else %}
-                            <span class="font-mono text-[10px] text-ice/40 tracking-wider uppercase">
-                                Read
-                            </span>
+                            <span class="text-xs font-medium text-slate-500">Read</span>
                         {% endif %}
                     </div>
                 </div>
             {% endfor %}
         </div>
 
-        <!-- Pagination -->
         {% if page_obj.has_other_pages %}
-            <div class="flex justify-center items-center gap-3 pt-8 font-mono text-xs">
+            <div class="flex justify-center items-center gap-3 pt-4 text-xs font-medium">
                 {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}{% if filter_type == 'unread' %}&filter=unread{% endif %}" class="btn-ghost px-3 py-1">Previous</a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if filter_type == 'unread' %}&filter=unread{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">Previous</a>
                 {% endif %}
-                <span class="text-ice/60">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <span class="text-slate-600 tabular-nums">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
                 {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}{% if filter_type == 'unread' %}&filter=unread{% endif %}" class="btn-ghost px-3 py-1">Next</a>
+                    <a href="?page={{ page_obj.next_page_number }}{% if filter_type == 'unread' %}&filter=unread{% endif %}" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50">Next</a>
                 {% endif %}
             </div>
         {% endif %}
-
     {% else %}
-        <div class="wa-card text-center py-12">
-            <p class="font-serif text-xl text-bone mb-2">No notifications found.</p>
-            <p class="font-sans text-xs text-ice/60">
+        <div class="dash-reveal py-14 px-6 text-center rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2" style="--delay: 120ms;">
+            <p class="text-lg font-semibold text-slate-900">No notifications</p>
+            <p class="text-xs text-slate-600">
                 {% if filter_type == 'unread' %}
-                    You have caught up with all current system dispatches.
+                    You are caught up on all unread notifications.
                 {% else %}
                     No notification events have been recorded yet.
                 {% endif %}

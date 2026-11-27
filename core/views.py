@@ -76,6 +76,7 @@ def robots_txt(request):
         "Disallow: /habits/",
         "Disallow: /journal/",
         "Disallow: /analytics/",
+        "Disallow: /focus/",
         "Disallow: /notifications/",
         "Disallow: /api/",
         "Disallow: /admin/",

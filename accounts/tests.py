@@ -90,8 +90,7 @@ class DashboardTests(TestCase):
         response = self.client.get(reverse('dashboard'))
         self.assertEqual(response.status_code, 200)
         self.assertIsNone(response.context['primary_arc'])
-        self.assertContains(response, 'Create your first Arc')
-        self.assertContains(response, 'No active Arcs found')
+        self.assertContains(response, 'Forge your first Arc')
 
     def test_dashboard_with_active_arc_not_primary(self):
         from arcs.models import Arc
@@ -109,8 +108,7 @@ class DashboardTests(TestCase):
         self.assertEqual(response.status_code, 200)
         # MUST NEVER arbitrarily select active arc if user did not mark it primary
         self.assertIsNone(response.context['primary_arc'])
-        self.assertContains(response, 'Select Primary Arc')
-        self.assertContains(response, 'No Primary Arc selected')
+        self.assertContains(response, 'Select a Primary Arc')
 
     def test_dashboard_with_primary_arc(self):
         from arcs.models import Arc

@@ -89,7 +89,7 @@
 
 {% block content %}
 <header class="mb-10">
-    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs uppercase tracking-widest">
+    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs tracking-wide">
         <span>Goal Architecture</span>
     </div>
     <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone mb-6 leading-tight">
@@ -97,9 +97,9 @@
     </h1>
 
     <!-- Answer-First Box -->
-    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 shadow-lg relative overflow-hidden">
+    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 relative overflow-hidden">
         <div class="w-1 h-full bg-crimson absolute left-0 top-0"></div>
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 mb-2 font-semibold">Direct Answer</h2>
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 mb-2 font-semibold">Direct Answer</h2>
         <p class="text-base sm:text-lg text-bone leading-relaxed font-sans">
             <strong>Winter Arc goal setting</strong> translates abstract seasonal ambitions into daily progress using a 4-tier hierarchy: <strong>Arc</strong> (the 90-day season and guiding oath) → <strong>Goals</strong> (3 to 5 strategic objectives) → <strong>Milestones</strong> (30/60-day quantifiable checkpoints) → <strong>Tasks &amp; Habits</strong> (daily binary execution). This systematic breakdown eliminates overwhelm and provides actionable clarity.
         </p>
@@ -197,16 +197,16 @@
     </section>
 
     <!-- Contextual Conversion CTA -->
-    <div class="my-10 p-8 border border-crimson/40 bg-surface text-center sm:text-left sm:flex items-center justify-between gap-6 shadow-2xl">
+    <div class="my-10 p-8 border border-crimson/40 bg-surface text-center sm:text-left sm:flex items-center justify-between gap-6">
         <div class="space-y-2 mb-6 sm:mb-0">
-            <span class="font-mono text-xs uppercase tracking-widest text-crimson-light font-semibold">Hierarchy in Action</span>
+            <span class="font-mono text-xs tracking-wide text-crimson-light font-semibold">Hierarchy in Action</span>
             <h3 class="font-serif text-2xl font-bold text-bone">Structure Your Goals in Winter Arc</h3>
             <p class="text-sm text-ice/75 max-w-lg">
                 Winter Arc is natively architected around this exact hierarchy. Create an Arc, add goals, set quantifiable milestones, and attach daily habits in seconds.
             </p>
         </div>
         <div class="shrink-0">
-            <a href="{% url 'register' %}" class="btn-primary px-6 py-3 text-xs uppercase tracking-widest text-center inline-block shadow-lg">
+            <a href="{% url 'register' %}" class="btn-primary px-6 py-3 text-xs tracking-wide text-center inline-block">
                 Create Your Goals
             </a>
         </div>

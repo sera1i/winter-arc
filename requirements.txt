@@ -1,5 +1,7 @@
 Django>=5.0
 djangorestframework
+inflection
+uritemplate
 psycopg2-binary
 celery
 redis

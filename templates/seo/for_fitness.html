@@ -89,7 +89,7 @@
 
 {% block content %}
 <header class="mb-10">
-    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs uppercase tracking-widest">
+    <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 border border-crimson/30 bg-crimson/10 text-crimson-light font-mono text-xs tracking-wide">
         <span>Physical Conditioning</span>
     </div>
     <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-bone mb-6 leading-tight">
@@ -97,9 +97,9 @@
     </h1>
 
     <!-- Answer-First Box -->
-    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 shadow-lg relative overflow-hidden">
+    <div class="p-6 bg-surface border border-steel/30 rounded-none mb-8 relative overflow-hidden">
         <div class="w-1 h-full bg-crimson absolute left-0 top-0"></div>
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 mb-2 font-semibold">Direct Answer</h2>
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 mb-2 font-semibold">Direct Answer</h2>
         <p class="text-base sm:text-lg text-bone leading-relaxed font-sans">
             <strong>A Fitness Winter Arc</strong> uses the 90 days of colder weather to build foundational strength, preserve muscle mass, and develop cardiovascular endurance while avoiding extreme fad diets or dangerous overtraining. It combines <strong>progressive resistance training 3–5x per week</strong>, consistent whole-food nutrition, 8,000+ daily steps, and restorative sleep.
         </p>
@@ -151,10 +151,10 @@
     <div class="my-8 p-6 sm:p-8 border border-steel/30 bg-surface/60 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steel/20 pb-4">
             <div>
-                <span class="font-mono text-xs text-crimson-light uppercase tracking-wider block">Recommended Starting Point</span>
+                <span class="font-mono text-xs text-crimson-light tracking-wide block">Recommended Starting Point</span>
                 <h3 class="font-serif text-2xl font-bold text-bone">Fitness Arc Blueprint</h3>
             </div>
-            <a href="{% url 'arcs:preset_review' key='fitness' %}" class="btn-primary text-xs uppercase tracking-widest px-6 py-3 shrink-0 text-center">
+            <a href="{% url 'arcs:preset_review' key='fitness' %}" class="btn-primary text-xs tracking-wide px-6 py-3 shrink-0 text-center">
                 Build a Fitness Arc
             </a>
         </div>
@@ -197,7 +197,7 @@
 
     <!-- Cluster Links -->
     <section class="pt-8 border-t border-steel/25">
-        <h2 class="font-mono text-xs uppercase tracking-widest text-ice/70 font-semibold mb-4">Related Fitness Resources</h2>
+        <h2 class="font-mono text-xs tracking-wide text-ice/70 font-semibold mb-4">Related Fitness Resources</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-mono">
             <a href="{% url 'winter_arc_habits' %}" class="p-3 border border-steel/20 hover:border-crimson/50 text-bone hover:text-crimson-light transition-colors block">→ Physical Habit List</a>
             <a href="{% url 'winter_arc_rules' %}" class="p-3 border border-steel/20 hover:border-crimson/50 text-bone hover:text-crimson-light transition-colors block">→ Setting Fitness Rules</a>

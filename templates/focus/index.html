@@ -1,51 +1,148 @@
+{% extends 'base/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Focus Mode — Winter Arc</title>
+
+{% block title %}Focus Mode | Winter Arc{% endblock %}
+
+{% block extra_head %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'focus/css/focus.css' %}">
-</head>
-<body>
-<a href="{{ return_url|default:'/dashboard/' }}" id="back-nav-btn" class="back-to-dashboard" aria-label="Back to Previous Page">
- <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-  <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.75" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
- </svg>
- <span class="btn-label-desktop">Back to Dashboard</span>
- <span class="btn-label-mobile">Dashboard</span>
-</a>
-<button id="fullscreen-btn" class="fullscreen-btn" type="button" aria-label="Enter Fullscreen" title="Enter Fullscreen">
- <svg id="fs-enter-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-  <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.75" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
- </svg>
- <svg id="fs-exit-icon" class="hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-  <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.75" d="M4 4l5 5m0 0H5m4 0V5m11-1l-5 5m0 0h4m-4 0V5M4 20l5-5m0 0H5m4 0v4m11 1l-5-5m0 0h4m-4 0v4"></path>
- </svg>
- <span id="fs-label">Fullscreen</span>
-</button>
-<canvas id="rain" aria-hidden="true"></canvas>
-<main class="scene">
- <div class="stage" id="stage">
-  <div class="clock main" id="mainClock" role="timer" aria-label="Current time"></div>
-  <div class="ampm" id="ampm"></div>
- </div>
-</main>
-<section class="timer" id="timer" aria-label="Countdown">
- <div class="clock" id="cd" role="timer" aria-label="Countdown remaining"></div>
- <div class="ctrl">
-  <button id="minus" type="button" aria-label="Subtract 5 minutes">−5</button>
-  <button id="go" type="button">Start</button>
-  <button id="plus" type="button" aria-label="Add 5 minutes">+5</button>
-  <button id="reset" type="button">Reset</button>
- </div>
-</section>
+{% endblock %}
 
+{% block content %}
+<div id="focus-studio-root" class="focus-studio p-4 sm:p-6 lg:p-8 flex flex-col justify-between gap-4 min-h-full">
+
+    <!-- Compact Top Bar -->
+    <header class="dash-reveal flex items-center justify-between gap-3" style="--delay: 0ms;">
+        <div>
+            <h1 class="font-sans text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">Focus Mode</h1>
+        </div>
+
+        <button id="fullscreen-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-medium hover:bg-slate-50 transition-colors"
+                aria-label="Enter Fullscreen"
+                title="Enter Fullscreen">
+            <svg id="fs-enter-icon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+            </svg>
+            <svg id="fs-exit-icon" class="w-3.5 h-3.5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4l5 5m0 0H5m4 0V5m11-1l-5 5m0 0h4m-4 0V5M4 20l5-5m0 0H5m4 0v4m11 1l-5-5m0 0h4m-4 0v4"/>
+            </svg>
+            <span id="fs-label">Fullscreen</span>
+        </button>
+    </header>
+
+    <!-- Main Centerpiece: Giant 3D Drum Clock (~3/5 of frame) -->
+    <section class="dash-reveal focus-stage-card relative flex-1 rounded-2xl border border-slate-200/80 bg-slate-50 px-2 py-8 sm:p-6 flex flex-col items-center justify-center min-h-[56vh] sm:min-h-[62vh] overflow-hidden"
+             style="--delay: 60ms;"
+             aria-label="Current time">
+        <canvas id="rain" class="focus-rain-canvas" aria-hidden="true"></canvas>
+
+        <div class="relative z-10 scene w-full flex flex-col items-center justify-center">
+            <div class="stage" id="stage">
+                <div class="clock main" id="mainClock" role="timer" aria-label="Current time"></div>
+                <div class="ampm" id="ampm"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compact Bottom Timer Dock -->
+    <section id="timer"
+             class="dash-reveal timer focus-timer-dock w-full max-w-3xl mx-auto rounded-2xl border border-slate-200/80 bg-[#F8FAFC] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col md:flex-row items-center justify-between gap-3"
+             style="--delay: 120ms;"
+             aria-label="Focus countdown timer">
+
+        <!-- Presets + Small Countdown -->
+        <div class="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+            <div class="clock cd-clock" id="cd" role="timer" aria-label="Countdown remaining"></div>
+
+            <div class="flex items-center gap-1" role="group" aria-label="Quick duration presets">
+                <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors" data-minutes="15">15m</button>
+                <button type="button" class="preset-btn is-active px-2.5 py-1 rounded-lg text-xs font-medium border border-[#101114] bg-[#101114] text-white transition-colors" data-minutes="25">25m</button>
+                <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors" data-minutes="45">45m</button>
+                <button type="button" class="preset-btn px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors" data-minutes="60">60m</button>
+            </div>
+        </div>
+
+        <!-- Compact Controls -->
+        <div class="ctrl flex items-center gap-1.5 flex-wrap justify-center">
+            <button id="minus"
+                    type="button"
+                    class="min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-medium hover:bg-slate-100 active:scale-95 transition-[background-color,transform] duration-150"
+                    aria-label="Subtract 5 minutes">
+                −5
+            </button>
+            <button id="go"
+                    type="button"
+                    class="min-h-[38px] px-5 rounded-xl bg-[#101114] text-white text-xs font-semibold hover:bg-slate-800 active:scale-95 transition-[background-color,transform] duration-150">
+                Start
+            </button>
+            <button id="plus"
+                    type="button"
+                    class="min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-medium hover:bg-slate-100 active:scale-95 transition-[background-color,transform] duration-150"
+                    aria-label="Add 5 minutes">
+                +5
+            </button>
+            <button id="reset"
+                    type="button"
+                    class="min-h-[38px] px-3 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-medium hover:bg-slate-100 active:scale-95 transition-[background-color,transform] duration-150"
+                    aria-label="Reset timer">
+                Reset
+            </button>
+        </div>
+    </section>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
 <script src="{% static 'focus/js/focus.js' %}"></script>
-</body>
-</html>
+<script>
+(function() {
+  var presets = document.querySelectorAll('.preset-btn');
+  var minusBtn = document.getElementById('minus');
+  var plusBtn = document.getElementById('plus');
+  var resetBtn = document.getElementById('reset');
+
+  function readCdMinutes() {
+    var cd = document.getElementById('cd');
+    if (!cd) return 25;
+    var grps = cd.querySelectorAll('.grp');
+    if (!grps.length) return 25;
+    var digits = grps[0].querySelectorAll('.drum');
+    var tens = 0, ones = 0;
+    if (digits[0]) {
+      var m0 = digits[0].style.transform.match(/rotateX\((-?\d+)deg\)/);
+      if (m0) tens = ((Math.round(-parseInt(m0[1], 10) / 36) % 10) + 10) % 10;
+    }
+    if (digits[1]) {
+      var m1 = digits[1].style.transform.match(/rotateX\((-?\d+)deg\)/);
+      if (m1) ones = ((Math.round(-parseInt(m1[1], 10) / 36) % 10) + 10) % 10;
+    }
+    return tens * 10 + ones;
+  }
+
+  presets.forEach(function(p) {
+    p.addEventListener('click', function() {
+      var target = parseInt(p.getAttribute('data-minutes'), 10);
+      presets.forEach(function(x) {
+        x.classList.remove('is-active', 'bg-[#101114]', 'text-white', 'border-[#101114]');
+        x.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
+      });
+      p.classList.add('is-active', 'bg-[#101114]', 'text-white', 'border-[#101114]');
+      p.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
+
+      if (resetBtn) resetBtn.click();
+      var cur = readCdMinutes();
+      var steps = Math.round((target - cur) / 5);
+      for (var i = 0; i < Math.abs(steps); i++) {
+        if (steps > 0 && plusBtn) plusBtn.click();
+        if (steps < 0 && minusBtn) minusBtn.click();
+      }
+    });
+  });
+})();
+</script>
+{% endblock %}

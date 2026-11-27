@@ -2,50 +2,28 @@
 {% load static %}
 {% load widget_tweaks %}
 
-{% block title %}Profile & Settings | Winter Arc{% endblock %}
+{% block title %}Profile &amp; Settings | Winter Arc{% endblock %}
 
 {% block content %}
-<div class="page-container-narrow pt-8 sm:pt-10">
+<div class="p-5 sm:p-8 lg:p-10 max-w-3xl mx-auto space-y-8">
 
-    <!-- Back Navigation -->
-    <div class="mb-6">
-        <a href="{% url 'dashboard' %}" class="wa-back-link" aria-label="Back to Dashboard">
-            <span aria-hidden="true">←</span>
-            <span>Back to Dashboard</span>
-        </a>
-    </div>
-
-    <!-- Master Profile Plaque with Helmet Crest -->
-    <section class="relative border border-steel/30 bg-surface-elevated/95 backdrop-blur-xl p-6 sm:p-8 mb-8 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.5)] overflow-hidden" aria-labelledby="profile-title">
-        <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-crimson via-crimson-bright to-transparent"></div>
-        <div class="hidden sm:block absolute right-4 top-1/2 -translate-y-1/2 w-28 h-28 pointer-events-none select-none overflow-hidden opacity-25" aria-hidden="true">
-            <img src="{% static 'images/clean/loader_clean.webp' %}" 
-                 alt="" 
-                 class="w-full h-full object-contain"
-                 loading="eager"
-                 width="112"
-                 height="112">
+    <!-- Header -->
+    <header class="dash-reveal flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="--delay: 0ms;">
+        <div>
+            <h1 class="font-sans text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">Profile &amp; Settings</h1>
+            <p class="text-sm text-slate-600 mt-1">Manage your display name, bio, and timezone preferences.</p>
         </div>
-        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-                <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-crimson-light font-semibold">The Warrior's Seal · Identity</span>
-                <h1 id="profile-title" class="font-serif text-3xl sm:text-4xl text-bone leading-tight">Profile &amp; Settings</h1>
-                <p class="font-serif italic text-sm sm:text-base text-ice/80">
-                    Configure your identity, bio, and time preferences.
-                </p>
-            </div>
-            <div class="font-mono text-xs text-ice/80 border border-steel/30 px-3.5 py-1.5 self-start sm:self-auto bg-steel/10">
-                {{ user.username }}
-            </div>
-        </div>
-    </section>
+        <span class="inline-flex px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold text-slate-800 self-start sm:self-auto">
+            @{{ user.username }}
+        </span>
+    </header>
 
-    <div class="wa-form-card">
-        <form method="post" enctype="multipart/form-data" class="space-y-6" novalidate>
+    <div class="dash-reveal p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 space-y-6" style="--delay: 80ms;">
+        <form method="post" enctype="multipart/form-data" class="space-y-5" novalidate>
             {% csrf_token %}
 
             {% if form.non_field_errors %}
-                <div class="p-3.5 bg-crimson/10 border border-crimson/30 text-crimson-light text-sm" role="alert">
+                <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm" role="alert">
                     {{ form.non_field_errors }}
                 </div>
             {% endif %}
@@ -58,7 +36,7 @@
                     {% if field.field.widget.input_type == "select" or "select" in field.field.widget.template_name %}
                         {{ field|add_class:"wa-input cursor-pointer" }}
                     {% elif field.field.widget.input_type == "file" %}
-                        {{ field|add_class:"wa-input file:mr-4 file:py-1 file:px-3 file:border file:border-steel/40 file:text-xs file:font-mono file:bg-steel/20 file:text-bone hover:file:bg-steel/30" }}
+                        {{ field|add_class:"wa-input" }}
                     {% else %}
                         {{ field|add_class:"wa-input" }}
                     {% endif %}
@@ -71,11 +49,13 @@
                 </div>
             {% endfor %}
 
-            <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:gap-4 pt-6 border-t border-steel/20">
-                <a href="{% url 'dashboard' %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-2.5 text-center">
+            <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <a href="{% url 'dashboard' %}"
+                   class="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-xs font-semibold text-center hover:bg-slate-50 transition-colors">
                     Cancel
                 </a>
-                <button type="submit" class="btn-primary text-xs uppercase tracking-widest px-8 py-2.5 text-center">
+                <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-[#101114] text-white text-xs font-semibold text-center hover:bg-slate-800 transition-colors">
                     Save Changes
                 </button>
             </div>

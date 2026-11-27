@@ -27,7 +27,7 @@
             </p>
         </div>
         <div class="flex items-center gap-3 pt-4 sm:pt-0">
-            <a href="{% url 'arcs:preset_customize' preset.key %}" class="btn-primary text-xs uppercase tracking-widest px-6 py-3">
+            <a href="{% url 'arcs:preset_customize' preset.key %}" class="btn-primary text-xs tracking-wide px-6 py-3">
                 Customize Blueprint →
             </a>
         </div>
@@ -40,7 +40,7 @@
             <p class="font-serif text-xl sm:text-2xl text-bone mt-2 leading-relaxed">
                 “{{ preset.objective }}”
             </p>
-            <p class="font-mono text-[11px] text-ice/50 mt-3">
+            <p class="font-mono text-xs text-ice/50 mt-3">
                 Can be edited freely during the customization step.
             </p>
         </div>
@@ -51,17 +51,17 @@
         <div class="wa-card-inset">
             <span class="section-eyebrow">Recommended Duration</span>
             <div class="font-serif text-3xl text-bone mt-1">{{ preset.recommended_duration_days }} Days</div>
-            <div class="font-mono text-[11px] text-ice/50 mt-0.5">Flexible start and end dates</div>
+            <div class="font-mono text-xs text-ice/50 mt-0.5">Flexible start and end dates</div>
         </div>
         <div class="wa-card-inset">
             <span class="section-eyebrow">Suggested Goals</span>
             <div class="font-serif text-3xl text-crimson-light font-medium mt-1">{{ preset.goal_count }}</div>
-            <div class="font-mono text-[11px] text-ice/50 mt-0.5">Strategic milestones included</div>
+            <div class="font-mono text-xs text-ice/50 mt-0.5">Strategic milestones included</div>
         </div>
         <div class="wa-card-inset">
             <span class="section-eyebrow">Suggested Daily Habits</span>
             <div class="font-serif text-3xl text-bone mt-1">{{ preset.habit_count }}</div>
-            <div class="font-mono text-[11px] text-ice/50 mt-0.5">Daily execution beacons</div>
+            <div class="font-mono text-xs text-ice/50 mt-0.5">Daily execution beacons</div>
         </div>
     </div>
 
@@ -92,10 +92,10 @@
                     {% for goal in preset.goals %}
                         <div class="wa-card space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="badge-active text-[10px] uppercase">
+                                <span class="badge-active text-xs uppercase">
                                     {{ goal.category }}
                                 </span>
-                                <span class="font-mono text-[10px] text-ice/40">
+                                <span class="font-mono text-xs text-ice/40">
                                     Priority {{ goal.priority }}
                                 </span>
                             </div>
@@ -110,12 +110,12 @@
 
                             {% if goal.milestones %}
                                 <div class="border-t border-steel/15 pt-3 mt-3">
-                                    <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40 block mb-2">Milestones</span>
+                                    <span class="font-mono text-xs tracking-wide text-ice/40 block mb-2">Milestones</span>
                                     <ul class="space-y-1.5">
                                         {% for m in goal.milestones %}
                                             <li class="flex items-center gap-2 text-xs text-ice/80 font-sans">
                                                 <span class="w-1.5 h-1.5 bg-crimson rounded-full flex-shrink-0"></span>
-                                                <span class="font-mono text-[10px] text-ice/40">Day +{{ m.days_offset }}:</span>
+                                                <span class="font-mono text-xs text-ice/40">Day +{{ m.days_offset }}:</span>
                                                 <span>{{ m.title }}</span>
                                             </li>
                                         {% endfor %}
@@ -125,7 +125,7 @@
 
                             {% if goal.tasks %}
                                 <div class="border-t border-steel/15 pt-3 mt-3">
-                                    <span class="font-mono text-[10px] uppercase tracking-wider text-ice/40 block mb-2">Initial Setup Tasks</span>
+                                    <span class="font-mono text-xs tracking-wide text-ice/40 block mb-2">Initial Setup Tasks</span>
                                     <ul class="space-y-1.5">
                                         {% for t in goal.tasks %}
                                             <li class="flex items-center gap-2 text-xs text-ice/80 font-sans">
@@ -161,10 +161,10 @@
                     {% for habit in preset.habits %}
                         <div class="wa-card space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="badge-active text-[10px]">
+                                <span class="badge-active text-xs">
                                     {{ habit.frequency }}
                                 </span>
-                                <span class="font-mono text-[11px] text-crimson-light font-medium">
+                                <span class="font-mono text-xs text-crimson-light font-medium">
                                     {{ habit.target_label }}
                                 </span>
                             </div>
@@ -195,7 +195,7 @@
         </a>
         <div class="flex items-center gap-3 w-full sm:w-auto">
             <a href="{% url 'arcs:preset_customize' preset.key %}" 
-               class="btn-primary text-xs uppercase tracking-widest px-8 py-3 text-center w-full sm:w-auto">
+               class="btn-primary text-xs tracking-wide px-8 py-3 text-center w-full sm:w-auto">
                 Customize Blueprint & Set Dates →
             </a>
         </div>

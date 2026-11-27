@@ -31,10 +31,10 @@
 
         <form method="post" class="flex items-center justify-center gap-4 pt-4 border-t border-steel/20">
             {% csrf_token %}
-            <a href="{% url 'habits:detail' habit.pk %}" class="btn-secondary text-xs uppercase tracking-widest px-6 py-2.5">
+            <a href="{% url 'habits:detail' habit.pk %}" class="btn-secondary text-xs tracking-wide px-6 py-2.5">
                 Cancel
             </a>
-            <button type="submit" class="btn-danger text-xs uppercase tracking-widest px-6 py-2.5">
+            <button type="submit" class="btn-danger text-xs tracking-wide px-6 py-2.5">
                 Archive Habit
             </button>
         </form>

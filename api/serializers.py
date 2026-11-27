@@ -1,5 +1,7 @@
+import json
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
+from core.utils import validate_timezone_name
 from accounts.models import Profile
 from arcs.models import Arc
 from goals.models import Goal, Milestone
@@ -13,9 +15,32 @@ User = get_user_model()
 
 
 class ProfileSerializer(serializers.ModelSerializer):
+    MAX_AVATAR_BYTES = 5 * 1024 * 1024
+    MAX_PREFERENCES_BYTES = 16 * 1024
+
     class Meta:
         model = Profile
         fields = ['display_name', 'avatar', 'timezone', 'bio', 'preferences']
+
+    def validate_timezone(self, value):
+        tz = (value or '').strip()
+        if tz and not validate_timezone_name(tz):
+            raise serializers.ValidationError("Invalid IANA timezone name.")
+        return tz or 'Asia/Kolkata'
+
+    def validate_avatar(self, value):
+        if value and getattr(value, 'size', 0) > self.MAX_AVATAR_BYTES:
+            raise serializers.ValidationError("Avatar image must be 5 MB or smaller.")
+        return value
+
+    def validate_preferences(self, value):
+        if value is None:
+            return {}
+        if not isinstance(value, dict):
+            raise serializers.ValidationError("Preferences must be a JSON object.")
+        if len(json.dumps(value)) > self.MAX_PREFERENCES_BYTES:
+            raise serializers.ValidationError("Preferences payload is too large.")
+        return value
 
 
 class UserMeSerializer(serializers.ModelSerializer):
@@ -39,6 +64,12 @@ class ArcSerializer(serializers.ModelSerializer):
             'status', 'is_primary', 'timezone', 'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']
+
+    def validate_timezone(self, value):
+        tz = (value or '').strip()
+        if tz and not validate_timezone_name(tz):
+            raise serializers.ValidationError("Invalid IANA timezone name.")
+        return tz or 'UTC'
 
     def validate(self, data):
         start_date = data.get('start_date') or (self.instance.start_date if self.instance else None)

@@ -77,7 +77,7 @@
 
     <div class="relative z-10 flex flex-col min-h-screen">
         <!-- Public Navigation Header -->
-        <header class="fixed top-0 left-0 right-0 z-40 bg-ink/90 backdrop-blur-md border-b border-steel/20 transition-all duration-200">
+        <header class="fixed top-0 left-0 right-0 z-40 bg-ink/90 border-b border-steel/20 transition-colors duration-200">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-18 sm:h-20">
                     <!-- Brand Mark -->
@@ -91,23 +91,23 @@
                     <!-- Desktop Knowledge Navigation Links -->
                     <nav class="hidden lg:flex items-center gap-6" aria-label="Ecosystem navigation">
                         <a href="{% url 'winter_arc_pillar' %}" 
-                           class="text-xs uppercase tracking-widest font-mono font-medium transition-colors {% if request.path == '/winter-arc/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
+                           class="text-xs tracking-wide font-mono font-medium transition-colors {% if request.path == '/winter-arc/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
                             What is Winter Arc?
                         </a>
                         <a href="{% url 'winter_arc_rules' %}" 
-                           class="text-xs uppercase tracking-widest font-mono font-medium transition-colors {% if request.path == '/winter-arc/rules/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
+                           class="text-xs tracking-wide font-mono font-medium transition-colors {% if request.path == '/winter-arc/rules/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
                             Rules
                         </a>
                         <a href="{% url 'winter_arc_habits' %}" 
-                           class="text-xs uppercase tracking-widest font-mono font-medium transition-colors {% if request.path == '/winter-arc/habits/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
+                           class="text-xs tracking-wide font-mono font-medium transition-colors {% if request.path == '/winter-arc/habits/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
                             Habits
                         </a>
                         <a href="{% url 'winter_arc_templates' %}" 
-                           class="text-xs uppercase tracking-widest font-mono font-medium transition-colors {% if request.path == '/winter-arc/templates/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
+                           class="text-xs tracking-wide font-mono font-medium transition-colors {% if request.path == '/winter-arc/templates/' %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
                             Templates
                         </a>
                         <a href="{% url 'guides_index' %}" 
-                           class="text-xs uppercase tracking-widest font-mono font-medium transition-colors {% if '/guides/' in request.path %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
+                           class="text-xs tracking-wide font-mono font-medium transition-colors {% if '/guides/' in request.path %}text-crimson-light font-bold{% else %}text-ice/75 hover:text-bone{% endif %}">
                             Guides
                         </a>
                     </nav>
@@ -136,14 +136,14 @@
                         </button>
 
                         {% if user.is_authenticated %}
-                            <a href="{% url 'dashboard' %}" class="btn-primary text-xs uppercase tracking-widest px-4 py-2">
+                            <a href="{% url 'dashboard' %}" class="btn-primary text-xs tracking-wide px-4 py-2">
                                 Dashboard
                             </a>
                         {% else %}
-                            <a href="{% url 'login' %}" class="text-xs uppercase tracking-widest font-mono text-ice/80 hover:text-bone px-3 py-1.5 transition-colors">
+                            <a href="{% url 'login' %}" class="text-xs tracking-wide font-mono text-ice/80 hover:text-bone px-3 py-1.5 transition-colors">
                                 Log In
                             </a>
-                            <a href="{% url 'register' %}" class="btn-primary text-xs uppercase tracking-widest px-4 py-2">
+                            <a href="{% url 'register' %}" class="btn-primary text-xs tracking-wide px-4 py-2">
                                 Take the Oath
                             </a>
                         {% endif %}
@@ -178,23 +178,23 @@
             </div>
 
             <!-- Mobile Navigation Drawer -->
-            <div id="public-mobile-menu" class="hidden lg:hidden bg-ink/98 border-t border-steel/20 px-4 pt-4 pb-8 space-y-2 backdrop-blur-xl">
-                <a href="{% url 'winter_arc_pillar' %}" class="block text-bone text-sm font-mono uppercase tracking-wider py-2.5 border-b border-steel/15">What is Winter Arc?</a>
-                <a href="{% url 'winter_arc_rules' %}" class="block text-ice/80 hover:text-bone text-sm font-mono uppercase tracking-wider py-2.5 border-b border-steel/15">Rules &amp; Standards</a>
-                <a href="{% url 'winter_arc_habits' %}" class="block text-ice/80 hover:text-bone text-sm font-mono uppercase tracking-wider py-2.5 border-b border-steel/15">Habit Ideas</a>
-                <a href="{% url 'winter_arc_challenge' %}" class="block text-ice/80 hover:text-bone text-sm font-mono uppercase tracking-wider py-2.5 border-b border-steel/15">The 90-Day Challenge</a>
-                <a href="{% url 'winter_arc_templates' %}" class="block text-ice/80 hover:text-bone text-sm font-mono uppercase tracking-wider py-2.5 border-b border-steel/15">Templates &amp; Blueprints</a>
-                <a href="{% url 'guides_index' %}" class="block text-ice/80 hover:text-bone text-sm font-mono uppercase tracking-wider py-2.5 border-b border-steel/15">Guides Library</a>
+            <div id="public-mobile-menu" class="hidden lg:hidden bg-ink/98 border-t border-steel/20 px-4 pt-4 pb-8 space-y-2">
+                <a href="{% url 'winter_arc_pillar' %}" class="block text-bone text-sm font-mono tracking-wide py-2.5 border-b border-steel/15">What is Winter Arc?</a>
+                <a href="{% url 'winter_arc_rules' %}" class="block text-ice/80 hover:text-bone text-sm font-mono tracking-wide py-2.5 border-b border-steel/15">Rules &amp; Standards</a>
+                <a href="{% url 'winter_arc_habits' %}" class="block text-ice/80 hover:text-bone text-sm font-mono tracking-wide py-2.5 border-b border-steel/15">Habit Ideas</a>
+                <a href="{% url 'winter_arc_challenge' %}" class="block text-ice/80 hover:text-bone text-sm font-mono tracking-wide py-2.5 border-b border-steel/15">The 90-Day Challenge</a>
+                <a href="{% url 'winter_arc_templates' %}" class="block text-ice/80 hover:text-bone text-sm font-mono tracking-wide py-2.5 border-b border-steel/15">Templates &amp; Blueprints</a>
+                <a href="{% url 'guides_index' %}" class="block text-ice/80 hover:text-bone text-sm font-mono tracking-wide py-2.5 border-b border-steel/15">Guides Library</a>
                 <div class="pt-4 flex flex-col gap-3">
                     {% if user.is_authenticated %}
-                        <a href="{% url 'dashboard' %}" class="btn-primary w-full text-center text-xs uppercase tracking-widest py-3">
+                        <a href="{% url 'dashboard' %}" class="btn-primary w-full text-center text-xs tracking-wide py-3">
                             Go to Dashboard
                         </a>
                     {% else %}
-                        <a href="{% url 'register' %}" class="btn-primary w-full text-center text-xs uppercase tracking-widest py-3">
+                        <a href="{% url 'register' %}" class="btn-primary w-full text-center text-xs tracking-wide py-3">
                             Take the Oath — Start Arc
                         </a>
-                        <a href="{% url 'login' %}" class="w-full text-center text-xs uppercase tracking-widest font-mono text-ice/80 py-2 border border-steel/30">
+                        <a href="{% url 'login' %}" class="w-full text-center text-xs tracking-wide font-mono text-ice/80 py-2 border border-steel/30">
                             Log In
                         </a>
                     {% endif %}
